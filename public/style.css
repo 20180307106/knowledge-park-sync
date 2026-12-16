@@ -195,3 +195,5 @@ input:focus{outline:2px solid var(--sage);border-color:transparent}
 .countdown{position:fixed;inset:0;z-index:60;background:rgba(58,50,40,.72);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}
 .countdown #countdown-num{font-size:96px;font-weight:900;line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.4)}
 .countdown p{font-size:16px;margin-top:12px}
+.setup{border:2px dashed #c19a4b}
+.setup code{background:rgba(0,0,0,.06);padding:1px 6px;border-radius:6px;word-break:break-all}

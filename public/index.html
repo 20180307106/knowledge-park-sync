@@ -24,6 +24,13 @@
     <img src="assets/elephant-wave.webp" alt="绿团团" class="hero-elephant">
   </section>
 
+  <section id="setup-box" class="card setup hidden">
+    <h2>🛠️ 联机服务还没配置</h2>
+    <p>房主需要先免费开通一个 Supabase 项目，把 Project URL 和 anon key 填进 <code>public/config.js</code>，朋友才能异设备联机（不用绑银行卡）。步骤见仓库 README。</p>
+    <p>在配置好之前，可以先点下面的「本地演示」预览玩法：会有一位模拟玩家陪你跑完整局。</p>
+    <button id="demo-btn" class="btn primary big">本地演示（模拟玩家陪玩）</button>
+  </section>
+
   <div id="resume-box" class="card resume hidden">
     <p id="resume-text"></p>
     <button id="resume-btn" class="btn primary">回到房间</button>
@@ -46,7 +53,7 @@
     <label class="field"><span>房间码</span><input id="join-code" maxlength="6" placeholder="6 位房间码" autocomplete="off" autocapitalize="characters"></label>
     <button id="join-btn" class="btn primary big">加入房间</button>
   </section>
-  <p class="foot">只收集昵称，不收集任何个人信息。房间 2 小时无活动自动清理。</p>
+  <p class="foot">只收集昵称，不收集任何个人信息。房间链接 2 小时后过期，重新开一局即可。</p>
 </main>
 
 <main id="view-room" class="wrap hidden">
@@ -130,6 +137,7 @@
 </div>
 <div id="countdown" class="countdown hidden"><div><div id="countdown-num">3</div><p>各就各位，同一套题、同一个密码——看谁先逃出去！</p></div></div>
 <div id="toast" class="toast hidden"></div>
-<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
