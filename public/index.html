@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>知识游戏乐园 · 联机密室</title>
+<meta name="description" content="和朋友在各自手机上比赛密室逃脱：同题同密码各闯各的，右上角实时同步全员进度排名。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/zumi-cat.webp">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="assets/zumi-cat.webp" alt="祖米" class="brand-cat"><div><strong>知识游戏乐园</strong><span>联机密室 · 异设备同步</span></div></div>
+  <div id="conn-status" class="conn hidden"><span class="dot"></span><span id="conn-text">未连接</span></div>
+</header>
+
+<main id="view-landing" class="wrap">
+  <section class="hero card">
+    <div class="hero-text">
+      <h1>密室逃脱 · 邀请房间</h1>
+      <p>房主设置好主题、难度和知识包，生成邀请链接发给朋友。大家在各自手机上打开，进同一个房间：同一套题目、同一个密码，各闯各的互不影响，右上角进度窗口实时显示谁解了几个机关、找到几条线索、谁先逃出去！</p>
+      <div class="hero-badges"><span>2–6 人</span><span>不用登录</span><span>进度实时排名</span><span>刷新可重连</span></div>
+    </div>
+    <img src="assets/elephant-wave.webp" alt="绿团团" class="hero-elephant">
+  </section>
+
+  <div id="resume-box" class="card resume hidden">
+    <p id="resume-text"></p>
+    <button id="resume-btn" class="btn primary">回到房间</button>
+    <button id="resume-clear" class="btn ghost">不用了</button>
+  </div>
+
+  <section class="card">
+    <h2>🏠 创建房间（我是房主）</h2>
+    <label class="field"><span>你的昵称</span><input id="create-nickname" maxlength="10" placeholder="比如：阿珍" autocomplete="off"></label>
+    <div class="field"><span>密室主题</span><div id="theme-picker" class="theme-grid"></div></div>
+    <div class="field"><span>难度</span><div id="difficulty-picker" class="pill-row"></div></div>
+    <div class="field"><span>知识包（机关题）</span><div id="pack-picker" class="pill-row"></div></div>
+    <button id="create-btn" class="btn primary big">创建房间，邀请朋友来比赛</button>
+    <p class="hint">机关数、密码位数和提示次数随难度变化；地狱档带 12 分钟倒计时。</p>
+  </section>
+
+  <section class="card">
+    <h2>🔑 加入房间（朋友邀请我）</h2>
+    <label class="field"><span>你的昵称</span><input id="join-nickname" maxlength="10" placeholder="比如：小明" autocomplete="off"></label>
+    <label class="field"><span>房间码</span><input id="join-code" maxlength="6" placeholder="6 位房间码" autocomplete="off" autocapitalize="characters"></label>
+    <button id="join-btn" class="btn primary big">加入房间</button>
+  </section>
+  <p class="foot">只收集昵称，不收集任何个人信息。房间 2 小时无活动自动清理。</p>
+</main>
+
+<main id="view-room" class="wrap hidden">
+  <section class="room-bar card">
+    <div class="room-code-box">
+      <span class="room-code-label">房间码</span>
+      <strong id="room-code">------</strong>
+      <button id="copy-code" class="btn small">复制房间码</button>
+      <button id="copy-invite" class="btn small primary">复制邀请链接</button>
+    </div>
+    <div class="room-meta" id="room-meta"></div>
+    <button id="leave-btn" class="btn small ghost">离开房间</button>
+  </section>
+
+  <section id="lobby-panel" class="card hidden">
+    <h2>🎉 等待大厅</h2>
+    <p id="lobby-intro" class="intro"></p>
+    <div id="lobby-players" class="player-grid"></div>
+    <div class="lobby-actions">
+      <button id="ready-btn" class="btn big">我准备好了</button>
+      <button id="start-btn" class="btn primary big hidden">开始游戏</button>
+    </div>
+    <p id="lobby-hint" class="hint"></p>
+  </section>
+
+  <section id="game-panel" class="hidden">
+    <div class="game-grid">
+      <div class="scene-col">
+        <div class="card scene-card">
+          <div class="scene-head">
+            <strong id="scene-name"></strong>
+            <span id="timer" class="timer"></span>
+            <span id="team-score" class="score-chip"></span>
+          </div>
+          <div id="room-tabs" class="room-tabs"></div>
+          <div class="scene" id="scene">
+            <img id="scene-img" alt="密室场景">
+            <div id="hotspots"></div>
+          </div>
+          <p id="scene-desc" class="scene-desc"></p>
+          <div id="spot-detail" class="spot-detail hidden"></div>
+        </div>
+        <div id="question-card" class="card question hidden"></div>
+        <div id="finish-card" class="card finish hidden"></div>
+      </div>
+
+      <aside class="side-col">
+        <div class="card">
+          <h3>👥 我的成绩</h3>
+          <div id="game-players"></div>
+        </div>
+        <div class="card">
+          <h3>🔐 门锁</h3>
+          <div id="lock-box"></div>
+        </div>
+        <div class="card">
+          <h3>🧩 线索本</h3>
+          <div id="clue-box"></div>
+          <h3 class="mt">🎒 背包</h3>
+          <div id="inventory-box"></div>
+          <button id="hint-btn" class="btn small"></button>
+        </div>
+        <div class="card">
+          <h3>💬 快捷短语</h3>
+          <div id="phrase-row" class="phrase-row"></div>
+          <h3 class="mt">📜 队伍动态</h3>
+          <div id="feed" class="feed"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div id="progress-window" class="progress-window hidden">
+  <button id="progress-toggle" class="progress-head" aria-expanded="true">
+    <span id="progress-title">🏆 实时进度</span>
+    <span id="progress-summary"></span>
+    <span id="progress-chevron">▾</span>
+  </button>
+  <div id="progress-body"></div>
+</div>
+<div id="countdown" class="countdown hidden"><div><div id="countdown-num">3</div><p>各就各位，同一套题、同一个密码——看谁先逃出去！</p></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

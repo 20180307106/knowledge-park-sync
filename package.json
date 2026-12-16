@@ -1,0 +1,19 @@
+{
+  "name": "knowledge-park-sync",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "知识游戏乐园异设备进度同步试点：密室逃脱邀请房间（Render Free 单 Node 服务）",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/two-client.mjs",
+    "prestart": "node scripts/decode-assets.mjs",
+    "pretest": "node scripts/decode-assets.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
