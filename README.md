@@ -1,4 +1,4 @@
-# 知识游戏乐园 · 异设备进度同步试点（Vercel + Supabase 免绑卡版）
+# 知识游戏乐园 · 异设备进度同步试点（Netlify + Supabase 免绑卡版）
 
 Phase 1 玩法：**异设备不同步玩法 + 右上角进度同步窗口**。
 
@@ -18,7 +18,7 @@ Phase 1 玩法：**异设备不同步玩法 + 右上角进度同步窗口**。
 
 之前试过 Render 免费版，但它要求绑银行卡验证身份，所以换成两个都免绑卡的免费服务：
 
-- **Vercel Hobby（免费）**：托管静态网页；
+- **Netlify Free（免费）**：托管静态网页；
 - **Supabase Realtime（免费）**：只用 Broadcast + Presence 做房间实时同步，
   不建数据库表、不存玩家数据。
 
@@ -43,13 +43,13 @@ Phase 1 玩法：**异设备不同步玩法 + 右上角进度同步窗口**。
      千万不要复制 `service_role` key）
 5. 把这两个值填进仓库的 `public/config.js`（替换占位符），提交推送。
 
-### 2. 部署到 Vercel（免费，不用绑卡）
+### 2. 部署到 Netlify（免费，不用绑卡）
 
-1. 打开 https://vercel.com ，用 GitHub 账号登录（Hobby 免费计划）；
-2. **Add New → Project**，导入 GitHub 仓库 `knowledge-park-sync`；
-3. Framework Preset 选 **Other**，其余保持默认（仓库里的 `vercel.json`
-   已写好构建命令和输出目录），点 **Deploy**；
-4. 部署完成后得到一个 `https://knowledge-park-sync-xxxx.vercel.app` 链接，
+1. 打开 https://app.netlify.com/signup ，用 GitHub 账号注册/登录（Free 免费计划）；
+2. **Add new project → Import an existing project**，选 GitHub 仓库 `knowledge-park-sync`；
+3. 其余保持默认（仓库里的 `netlify.toml`
+   已写好构建命令和发布目录），点 **Deploy**；
+4. 部署完成后得到一个 `https://xxxx.netlify.app` 链接，
    这就是发给朋友的乐园链接。之后每次推送代码都会自动重新部署。
 
 ### 3. 玩
@@ -64,10 +64,10 @@ Phase 1 玩法：**异设备不同步玩法 + 右上角进度同步窗口**。
   恢复方法：登录 Supabase 控制台打开该项目，点 **Restore project**，
   等一两分钟即可（数据本来就不存，恢复后照常玩）。
   建议约朋友玩之前，房主先打开乐园链接建个房试一下能不能连上。
-- **Vercel Hobby**：免费，仅限个人/非商业用途；每月 100GB 流量，
-  本试点页面加图片约 2.4MB，正常玩远低于上限。
+- **Netlify Free**：免费，每月 300 credits 硬上限、不会自动扣费；
+  本试点页面加图片约 2.4MB，朋友局远低于上限。
 - 两边都不需要绑银行卡；如果页面要求绑卡，说明选错了付费计划，
-  退回选 Free / Hobby。
+  退回选 Free。
 
 ## 本地开发
 
@@ -81,7 +81,7 @@ npm test    # 双客户端模拟测试（内存假通道，不联网）
 
 图片在仓库里以 base64 文本存放（`public/assets/**/*.webp.b64`，
 因为代码推送通道只支持文本），构建时由 `scripts/decode-assets.mjs`
-解码回 `.webp`（Vercel 的 buildCommand 已自动执行）。
+解码回 `.webp`（Netlify 的 buildCommand 已自动执行）。
 
 ## 结构
 
@@ -93,7 +93,7 @@ public/sync.js      房间同步层（Supabase Broadcast+Presence / 假通道）
 public/data.js      五主题、四难度、三知识包题库
 public/config.js    Supabase 配置（填 Project URL + anon key）
 public/assets/      场景与角色图片（.webp.b64 文本存放）
-vercel.json         Vercel 构建配置
+netlify.toml        Netlify 构建配置
 test/two-client.mjs 双客户端模拟测试
 legacy-render/      旧 Render 版（需绑卡，已停用，仅留档）
 ```
