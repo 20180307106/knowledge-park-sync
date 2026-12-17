@@ -3,8 +3,8 @@
 //   SUPABASE_URL      = Project URL（形如 https://xxxx.supabase.co）
 //   SUPABASE_ANON_KEY = anon / publishable key（公开密钥，可以放在网页里）
 // 千万不要把 service_role key 或数据库密码写进这里。
-export const SUPABASE_URL = 'https://YOUR-PROJECT-REF.supabase.co';
-export const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLISHABLE-KEY';
+export const SUPABASE_URL = 'https://whofcegtlxoaqoronudi.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_aFRHpSkdmQwYAlkIdkW87Q_T4N4Bi3y';
 
 export const isConfigured = () =>
   !SUPABASE_URL.includes('YOUR-PROJECT-REF') && !SUPABASE_ANON_KEY.includes('YOUR-');
