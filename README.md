@@ -100,3 +100,16 @@ legacy-render/      旧 Render 版（需绑卡，已停用，仅留档）
 
 Phase 2 若要升级为全共享状态同步（大家操作同一局），把每人一份 run
 合并为一份 shared run 并通过 broadcast 同步操作即可，大厅/邀请/进度层不用重写。
+
+## 联机乐园（十一款）
+
+首页 `index.html` 是游客版十一款游戏的联机版：单人 / 同屏多人 / 邀请码异步 /
+**联机房间（真同步）**。联机房间里房主选游戏建房、发邀请链接，朋友各自设备进
+大厅准备后一起开始；掼蛋、麻将、UNO、狼人杀是真人同桌同一局（房主权威 +
+种子 + 动作日志重演，空位电脑补），其余游戏同种子各自玩、右上角实时进度窗。
+原来的联机密室试点保留在 `escape-sync.html`。
+
+构建：`python3 scripts/build-park.py`（从游客版单文件 HTML 生成 public/ 与 docs/
+双份，图片抽为 park-assets/*.webp.b64 运行时解码）。房间层源码在 `park-src/`。
+本地验证：`node test/park-room.mjs`、`node test/park-table-all.mjs`
+（双页面假通道；真 Supabase 大厅同步此前已验证）。

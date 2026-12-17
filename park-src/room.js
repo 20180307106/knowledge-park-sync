@@ -1,0 +1,819 @@
+/* ================= 联机房间（真同步，Supabase Realtime） =================
+   十一款游戏都能自由创建房间：房主选游戏与设置生成房间码+邀请链接，
+   朋友各自设备打开链接加入大厅，准备后房主开始。
+   开局复用邀请码局的种子机制（launchInvite）：同一颗种子 = 同一套题/
+   同一布局/同一副牌/同一身份，各玩各的、互不干扰；右上角进度窗通过
+   Supabase Broadcast 实时同步所有人的进度与排名。
+   牌类/狼人杀是同种子各自打电脑比成绩，不是真人同桌共享牌局，界面如实说明。
+   传输层可替换：真 Supabase / 假总线（本地测试）。 */
+(function(){
+"use strict";
+var CFG = window.PARK_SUPABASE || {};
+var MAX_PLAYERS = 9;
+var CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+var TABLE_GAMES = { guandan:1, mahjong:1, uno:1, werewolf:1 };
+
+function rid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); }
+function makeRoomCode(){
+  var s = "";
+  for(var i=0;i<6;i++) s += CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)];
+  return s;
+}
+function cleanName(n){ return String(n||"").trim().slice(0,8) || "玩家"; }
+
+/* ---------- 传输层 ---------- */
+function supabaseTransport(code){
+  var client = window.supabase.createClient(CFG.url, CFG.key);
+  var ch = client.channel("kps-park-" + code, {
+    config: { broadcast: { self:false }, presence: { key: undefined } }
+  });
+  var t = { msgCb:null, presCb:null, statusCb:null };
+  ch.on("broadcast", { event:"msg" }, function(m){ if(t.msgCb) t.msgCb(m.payload); });
+  ch.on("presence", { event:"sync" }, function(){
+    var st = ch.presenceState(), list = [];
+    Object.keys(st).forEach(function(k){ st[k].forEach(function(p){ list.push(p); }); });
+    if(t.presCb) t.presCb(list);
+  });
+  t.connect = function(me){
+    return new Promise(function(resolve, reject){
+      var settled = false;
+      ch.subscribe(function(status){
+        if(t.statusCb) t.statusCb(status);
+        if(status === "SUBSCRIBED"){
+          ch.track(me).then(function(){ if(!settled){ settled=true; resolve(); } });
+        } else if((status === "CHANNEL_ERROR" || status === "TIMED_OUT") && !settled){
+          settled = true; reject(new Error("连接实时服务失败，检查网络后重试"));
+        }
+      });
+    });
+  };
+  t.track = function(me){ return ch.track(me).catch(function(){}); };
+  t.send = function(payload){ ch.send({ type:"broadcast", event:"msg", payload:payload }); };
+  t.close = function(){ try{ ch.untrack(); }catch(e){} try{ ch.unsubscribe(); }catch(e){} };
+  return t;
+}
+/* 假总线：本地测试用（?fake=1，不连真服务）。同页多客户端走内存，
+   跨标签页走 BroadcastChannel，方便本地双开验证同桌牌局。 */
+var fakeBus = { peers:new Set() };
+function fakeTransport(code){
+  var t = { me:null, msgCb:null, presCb:null, statusCb:null };
+  var bc = null, seen = {}, hb = null;
+  function emitPres(){
+    var list = [], now = Date.now();
+    fakeBus.peers.forEach(function(p){ if(p.me) list.push(p.me); });
+    Object.keys(seen).forEach(function(id){
+      if(now - seen[id].at < 3500 && !list.some(function(x){ return x.id === id; }))
+        list.push(seen[id].me);
+    });
+    fakeBus.peers.forEach(function(p){ if(p.presCb) p.presCb(list.slice()); });
+    if(t.presCb) t.presCb(list.slice());
+  }
+  t.connect = function(me){
+    t.me = me; fakeBus.peers.add(t);
+    if(window.BroadcastChannel && code){
+      bc = new BroadcastChannel("park-fake-" + code);
+      bc.onmessage = function(e){
+        var d = e.data || {};
+        if(d.kind === "pres" && d.me && d.me.id !== t.me.id){ seen[d.me.id] = { me:d.me, at:Date.now() }; emitPres(); }
+        if(d.kind === "msg" && d.from !== t.me.id && t.msgCb) t.msgCb(d.payload);
+        if(d.kind === "bye" && d.id){ delete seen[d.id]; emitPres(); }
+      };
+      var beat = function(){ if(bc && t.me) bc.postMessage({ kind:"pres", me:t.me }); };
+      beat(); hb = setInterval(beat, 1000);
+    }
+    emitPres();
+    if(t.statusCb) t.statusCb("SUBSCRIBED");
+    return Promise.resolve();
+  };
+  t.track = function(me){
+    t.me = me; emitPres();
+    if(bc) bc.postMessage({ kind:"pres", me:me });
+    return Promise.resolve();
+  };
+  t.send = function(payload){
+    fakeBus.peers.forEach(function(p){
+      if(p !== t) setTimeout(function(){ if(p.msgCb) p.msgCb(payload); }, 0);
+    });
+    if(bc) bc.postMessage({ kind:"msg", from:t.me.id, payload:payload });
+  };
+  t.close = function(){
+    fakeBus.peers.delete(t);
+    if(hb) clearInterval(hb);
+    if(bc){ bc.postMessage({ kind:"bye", id:t.me && t.me.id }); bc.close(); }
+    emitPres();
+  };
+  return t;
+}
+var useFake = /[?&]fake=1/.test(location.search);
+
+/* ---------- 房间客户端 ---------- */
+function RoomClient(hooks){
+  this.hooks = hooks || {};
+  this.code = ""; this.me = null; this.players = [];
+  this.transport = null; this.cfg = null; this.phase = "idle";
+  this.prog = {}; /* id -> {n,fin,sc,tm,pr} */
+}
+RoomClient.prototype.presenceMe = function(){
+  return { id:this.me.id, name:this.me.name, host:this.me.host,
+           ready:this.me.ready, joinedAt:this.me.joinedAt };
+};
+RoomClient.prototype.hostId = function(){
+  var sorted = this.players.slice().sort(function(a,b){ return a.joinedAt - b.joinedAt; });
+  for(var i=0;i<sorted.length;i++) if(sorted[i].host) return sorted[i].id;
+  return sorted.length ? sorted[0].id : null;
+};
+RoomClient.prototype.isHost = function(){ return this.me && this.hostId() === this.me.id; };
+RoomClient.prototype.join = function(code, name, asHost){
+  var self = this;
+  this.code = code;
+  this.me = { id:rid(), name:cleanName(name), host:!!asHost,
+              ready:!!asHost, joinedAt:Date.now() };
+  this.phase = "lobby";
+  this.transport = useFake ? fakeTransport(code) : supabaseTransport(code);
+  this.transport.msgCb = function(m){ self.onMsg(m); };
+  this.transport.presCb = function(list){
+    /* 同 id 去重，保留最新 */
+    var byId = {};
+    list.forEach(function(p){ byId[p.id] = p; });
+    var players = Object.keys(byId).map(function(k){ return byId[k]; })
+      .sort(function(a,b){ return a.joinedAt - b.joinedAt; });
+    var sig = JSON.stringify(players.map(function(p){
+      return [p.id, p.name, p.host, p.ready]; }));
+    var changed = sig !== self._presSig;
+    self._presSig = sig;
+    self.players = players;
+    if(changed && self.hooks.onPlayers) self.hooks.onPlayers(self.players);
+    /* 新人进大厅时房主补发当前设置，免得他不知道要玩什么 */
+    if(self.isHost() && self.cfg && self.phase === "lobby"){
+      self.send({ t:"cfg", cfg:self.cfg });
+    }
+  };
+  this.transport.statusCb = function(s){ if(self.hooks.onStatus) self.hooks.onStatus(s); };
+  return this.transport.connect(this.presenceMe()).then(function(){
+    if(!asHost) self.send({ t:"hello", from:self.me.id });
+  });
+};
+RoomClient.prototype.send = function(m){
+  if(!this.transport) return;
+  m.from = this.me ? this.me.id : "";
+  this.transport.send(m);
+};
+RoomClient.prototype.setReady = function(ready){
+  this.me.ready = !!ready;
+  if(this.transport) this.transport.track(this.presenceMe());
+};
+RoomClient.prototype.setCfg = function(cfg){
+  this.cfg = cfg;
+  if(this.isHost()) this.send({ t:"cfg", cfg:cfg });
+};
+RoomClient.prototype.start = function(cfg, seats){
+  var startAt = Date.now() + 3000;
+  this.seats = seats || null;
+  this.send({ t:"start", cfg:cfg, seats:seats || null, startAt:startAt });
+  this.onMsg({ t:"start", cfg:cfg, seats:seats || null, startAt:startAt, from:this.me.id, self:true });
+};
+RoomClient.prototype.backToLobby = function(broadcast){
+  if(broadcast && this.isHost()) this.send({ t:"lobby" });
+  this.phase = "lobby"; this.prog = {};
+  if(this.hooks.onLobby) this.hooks.onLobby();
+};
+RoomClient.prototype.sendProgress = function(p){
+  this.prog[this.me.id] = p;
+  this.send({ t:"prog", p:p });
+};
+RoomClient.prototype.onMsg = function(m){
+  if(!m || (m.from === (this.me && this.me.id) && !m.self)) return;
+  if(m.t === "hello"){
+    if(this.isHost() && this.cfg) this.send({ t:"cfg", cfg:this.cfg });
+    if(this.isHost() && this.phase === "playing" && this.cfg){
+      this.send({ t:"playing", cfg:this.cfg, seats:this.seats || null });
+    }
+  } else if(m.t === "cfg"){
+    this.cfg = m.cfg;
+    if(this.hooks.onCfg) this.hooks.onCfg(m.cfg);
+  } else if(m.t === "start"){
+    this.cfg = m.cfg; this.seats = m.seats || null; this.phase = "playing"; this.prog = {};
+    if(this.hooks.onStart) this.hooks.onStart(m.cfg, m.startAt, m.seats || null);
+  } else if(m.t === "playing"){
+    this.cfg = m.cfg; this.seats = m.seats || null;
+    if(this.hooks.onCfg) this.hooks.onCfg(m.cfg, true, m.seats || null);
+  } else if(m.t === "act" || m.t === "applied" || m.t === "sync-req" || m.t === "sync"){
+    if(this.hooks.onTableMsg) this.hooks.onTableMsg(m);
+  } else if(m.t === "prog"){
+    if(m.p && m.p.id) this.prog[m.p.id] = m.p;
+    if(this.hooks.onProgress) this.hooks.onProgress(this.prog);
+  } else if(m.t === "lobby"){
+    this.phase = "lobby"; this.prog = {};
+    if(this.hooks.onLobby) this.hooks.onLobby();
+  }
+};
+RoomClient.prototype.leave = function(){
+  if(this.transport) this.transport.close();
+  this.transport = null; this.phase = "idle"; this.players = []; this.prog = {};
+};
+
+/* ---------- UI 状态 ---------- */
+var room = null;           /* 当前 RoomClient */
+var roomDraft = { game:"escape", pack:null, theme:0, level:1, memLevel:2, wwSize:1 };
+var joinCodeDraft = "";
+var progInterval = null;
+var countdownTimer = null;
+
+function draftCfg(seed){
+  return { g:roomDraft.game, p:roomDraft.pack || state.pack.key,
+    t:roomDraft.theme, l:roomDraft.level, m:roomDraft.memLevel,
+    ww:roomDraft.wwSize, h:cleanName(state.myName),
+    s: seed != null ? seed : Math.floor(realRandom() * 4294967295) };
+}
+function inviteLink(code){
+  return location.origin + location.pathname + "?room=" + code;
+}
+function honestNote(gameId){
+  if(TABLE_GAMES[gameId]) return "真人同桌同一局：同一副牌轮流出牌，彼此实时看到对方动作；空位由电脑补齐，手牌/身份只自己能看。";
+  if(gameId === "pet") return "大家同种子各自照顾绿团团七天，右上角进度窗实时同步成长进度比一比。";
+  return "大家同一套题目、同一布局各玩各的，右上角进度窗实时同步进度和排名。";
+}
+function seatCountFor(cfg){
+  if(cfg.g === "werewolf") return cfg.ww === 0 ? 6 : 9;
+  return 4;
+}
+var AI_NAMES = ["兔子·跳跳","熊猫·圆圆","浣熊·阿浣","红熊猫·阿红","青蛙·呱呱","猫头鹰·博士","狐狸·阿狐","小驰"];
+function buildSeats(cfg, players){
+  var n = seatCountFor(cfg), seats = [], i;
+  var humans = players.map(function(p){ return { name:p.name, human:true, id:p.id }; });
+  function ai(k){ return { name:AI_NAMES[k % AI_NAMES.length] + "（电脑）", human:false, id:null }; }
+  if(cfg.g === "guandan" && humans.length === 2){
+    seats = [humans[0], ai(0), humans[1], ai(1)]; /* 两位真人组队对家 */
+  } else if(cfg.g === "werewolf"){
+    seats = humans.slice();
+    while(seats.length < n) seats.push(ai(seats.length));
+    var a = (cfg.s >>> 0) || 1; /* 种子洗座位，身份随机 */
+    for(i = seats.length - 1; i > 0; i--){
+      a = (Math.imul(a, 1664525) + 1013904223) >>> 0;
+      var j = a % (i + 1), t = seats[i]; seats[i] = seats[j]; seats[j] = t;
+    }
+  } else {
+    seats = humans.slice();
+    while(seats.length < n) seats.push(ai(seats.length));
+  }
+  return seats.slice(0, n);
+}
+
+/* ---------- 房间设置区（首页 playerSetup） ---------- */
+function renderRoomSetup(){
+  var box = $("#playerSetup");
+  if(state.mode !== "room") return;
+  if(room && room.phase !== "idle"){ renderLobby(); return; }
+  if(!roomDraft.pack) roomDraft.pack = state.pack.key;
+  box.innerHTML = '<div class="setup inv-setup">'
+    + '<div class="inv-name"><label for="roomName">我的昵称</label>'
+    + '<input id="roomName" maxlength="8" placeholder="比如：小满" value="' + esc(state.myName || "") + '">'
+    + '<span class="hint">十一款游戏都能开房间：选好游戏创建房间，把邀请链接发给朋友，大家各自设备进同一个大厅，准备好一起开始。</span></div>'
+    + '<div class="inv-cols">'
+    + '<div class="inv-card"><h3>创建房间</h3><div id="roomCreate"></div></div>'
+    + '<div class="inv-card"><h3>加入朋友的房间</h3>'
+    + '<input id="roomJoinCode" maxlength="6" placeholder="输入 6 位房间码" value="' + esc(joinCodeDraft) + '" style="text-transform:uppercase">'
+    + '<div class="row-btns"><button class="btn" id="roomJoinBtn">加入房间</button></div>'
+    + '<div id="roomJoinMsg" class="inv-msg"></div>'
+    + '<p class="hint">朋友发的邀请链接点开会自动填好房间码，填昵称就能进。</p></div>'
+    + '</div>'
+    + '<p class="hint">想玩原来的联机密室试点（机关/线索细粒度进度）？<a href="escape-sync.html">点这里进联机密室</a>。</p>'
+    + '</div>';
+  var nameInput = $("#roomName");
+  nameInput.oninput = function(){ state.myName = nameInput.value; };
+  var c = $("#roomCreate");
+  function label(t){ var p = document.createElement("p"); p.className = "inv-label"; p.textContent = t; c.appendChild(p); }
+  label("选游戏");
+  c.appendChild(chipRow(GAMES.map(function(g){ return {label:g.name}; }),
+    GAMES.findIndex(function(g){ return g.id === roomDraft.game; }),
+    function(i){ roomDraft.game = GAMES[i].id; renderRoomSetup(); }));
+  label("选知识包");
+  c.appendChild(chipRow(PACKS.map(function(p){ return {label:p.name, sub:p.tagline}; }),
+    Math.max(0, PACKS.findIndex(function(p){ return p.key === roomDraft.pack; })),
+    function(i){ roomDraft.pack = PACKS[i].key; renderRoomSetup(); }));
+  if(roomDraft.game === "escape"){
+    label("选密室主题");
+    c.appendChild(chipRow(ESCAPE_THEMES.map(function(t){ return {label:t.name}; }), roomDraft.theme,
+      function(i){ roomDraft.theme = i; renderRoomSetup(); }));
+    label("选难度");
+    c.appendChild(chipRow(ESCAPE_LEVELS.map(function(l){ return {label:l.name + "档", sub:l.puzzles + " 机关 · " + l.pwLen + " 位密码"}; }), roomDraft.level,
+      function(i){ roomDraft.level = i; renderRoomSetup(); }));
+  }
+  if(roomDraft.game === "memory"){
+    label("选难度");
+    c.appendChild(chipRow(MEM_LEVELS.map(function(l){ return {label:l.name}; }), roomDraft.memLevel,
+      function(i){ roomDraft.memLevel = i; renderRoomSetup(); }));
+  }
+  if(roomDraft.game === "werewolf"){
+    label("选人数");
+    c.appendChild(chipRow([{label:"6 人简版", sub:"屠城"}, {label:"9 人标准版", sub:"屠边"}],
+      roomDraft.wwSize, function(i){ roomDraft.wwSize = i; renderRoomSetup(); }));
+  }
+  var note = document.createElement("p"); note.className = "hint";
+  note.textContent = honestNote(roomDraft.game);
+  c.appendChild(note);
+  var row = document.createElement("div"); row.className = "row-btns";
+  row.innerHTML = '<button class="btn rose" id="roomCreateBtn">创建房间</button>';
+  c.appendChild(row);
+  $("#roomCreateBtn").onclick = function(){ createRoom(); };
+  var joinInput = $("#roomJoinCode");
+  joinInput.oninput = function(){ joinCodeDraft = joinInput.value.toUpperCase(); };
+  $("#roomJoinBtn").onclick = function(){
+    var code = joinCodeDraft.trim().toUpperCase();
+    if(code.length !== 6){ $("#roomJoinMsg").innerHTML = '<span class="inv-err">房间码是 6 位，检查一下。</span>'; return; }
+    joinRoom(code);
+  };
+}
+
+/* ---------- 大厅 ---------- */
+function renderLobby(){
+  var box = $("#playerSetup");
+  if(!room || room.phase === "idle") return;
+  var isHost = room.isHost();
+  var cfg = room.cfg;
+  var players = room.players;
+  var allReady = players.length > 0 && players.every(function(p){ return p.ready; });
+  var rows = players.map(function(p){
+    var me = room.me && p.id === room.me.id;
+    return '<div class="rank-row"><span class="r-name">' + esc(p.name) + (me ? "（我）" : "")
+      + (p.id === room.hostId() ? ' <span class="room-badge">房主</span>' : "") + '</span>'
+      + '<span class="r-stat">' + (p.ready ? "已准备" : "未准备") + '</span></div>';
+  }).join("");
+  box.innerHTML = '<div class="setup inv-setup room-lobby">'
+    + '<div class="room-head"><h3>房间 ' + esc(room.code) + '</h3>'
+    + '<span class="hint">' + players.length + '/' + MAX_PLAYERS + ' 人 · 已连接</span></div>'
+    + '<p class="inv-label">这一局：' + (cfg ? esc(inviteDesc(cfg)) : "等房主选游戏…") + '</p>'
+    + (cfg ? '<p class="hint">' + esc(honestNote(cfg.g)) + '</p>' : "")
+    + '<div class="rank-list">' + (rows || '<p class="hint">正在连接…</p>') + '</div>'
+    + '<div id="roomHostCfg"></div>'
+    + '<div class="row-btns">'
+    + '<button class="btn" id="roomCopyLink">复制邀请链接</button>'
+    + (isHost
+        ? '<button class="btn rose" id="roomStartBtn"' + (allReady ? "" : " disabled") + '>开始游戏</button>'
+        : '<button class="btn rose" id="roomReadyBtn">' + (room.me.ready ? "取消准备" : "我准备好了") + '</button>')
+    + '<button class="btn ghost" id="roomLeaveBtn">离开房间</button>'
+    + '</div>'
+    + '<p class="hint">' + (isHost
+        ? (allReady ? "全员准备好了，点开始游戏！" : "等所有人都准备好就能开始（一个人也能先开局试玩）。")
+        : "房主开始后大家同时进入同一局。") + '</p>'
+    + '<div id="roomCountdown" class="room-countdown"></div>'
+    + '</div>';
+  $("#roomCopyLink").onclick = function(){
+    copyText("来知识游戏乐园联机房间一起玩「" + (cfg ? inviteDesc(cfg) : "游戏") + "」！打开链接填昵称就能进大厅（房间码 " + room.code + "）：" + inviteLink(room.code),
+      "邀请链接复制好啦，发给朋友吧");
+  };
+  $("#roomLeaveBtn").onclick = leaveRoom;
+  if(isHost){
+    renderHostCfg($("#roomHostCfg"));
+    var sb = $("#roomStartBtn");
+    if(sb) sb.onclick = function(){
+      var cfg = draftCfg();
+      if(TABLE_GAMES[cfg.g] && room.players.length > seatCountFor(cfg)){
+        toast("「" + gameById(cfg.g).name + "」最多 " + seatCountFor(cfg) + " 位真人同桌，现在 " + room.players.length + " 人，请换游戏或有人先离开");
+        return;
+      }
+      room.start(cfg, TABLE_GAMES[cfg.g] ? buildSeats(cfg, room.players) : null);
+    };
+  } else {
+    var rb = $("#roomReadyBtn");
+    if(rb) rb.onclick = function(){ room.setReady(!room.me.ready); renderLobby(); };
+  }
+}
+/* 房主在大厅里也能换游戏/设置，实时同步给全员 */
+function renderHostCfg(c){
+  if(!c) return;
+  c.innerHTML = "";
+  function label(t){ var p = document.createElement("p"); p.className = "inv-label"; p.textContent = t; c.appendChild(p); }
+  function sync(){ room.setCfg(draftCfg(room.cfg ? room.cfg.s : undefined)); renderLobby(); }
+  label("换游戏（房主）");
+  c.appendChild(chipRow(GAMES.map(function(g){ return {label:g.name}; }),
+    GAMES.findIndex(function(g){ return g.id === roomDraft.game; }),
+    function(i){ roomDraft.game = GAMES[i].id; sync(); }));
+  label("换知识包");
+  c.appendChild(chipRow(PACKS.map(function(p){ return {label:p.name}; }),
+    Math.max(0, PACKS.findIndex(function(p){ return p.key === roomDraft.pack; })),
+    function(i){ roomDraft.pack = PACKS[i].key; sync(); }));
+  if(roomDraft.game === "escape"){
+    label("密室主题");
+    c.appendChild(chipRow(ESCAPE_THEMES.map(function(t){ return {label:t.name}; }), roomDraft.theme,
+      function(i){ roomDraft.theme = i; sync(); }));
+    label("难度");
+    c.appendChild(chipRow(ESCAPE_LEVELS.map(function(l){ return {label:l.name + "档"}; }), roomDraft.level,
+      function(i){ roomDraft.level = i; sync(); }));
+  }
+  if(roomDraft.game === "memory"){
+    label("难度");
+    c.appendChild(chipRow(MEM_LEVELS.map(function(l){ return {label:l.name}; }), roomDraft.memLevel,
+      function(i){ roomDraft.memLevel = i; sync(); }));
+  }
+  if(roomDraft.game === "werewolf"){
+    label("人数");
+    c.appendChild(chipRow([{label:"6 人简版"}, {label:"9 人标准版"}], roomDraft.wwSize,
+      function(i){ roomDraft.wwSize = i; sync(); }));
+  }
+}
+
+function makeHooks(){
+  return {
+    onPlayers: function(){
+      if(state.mode === "room" && room && room.phase === "lobby" &&
+         !$("#homeView").classList.contains("hidden")) renderLobby();
+      syncFriendsFromProg();
+    },
+    onCfg: function(cfg, playing, seats){
+      if(playing && cfg && TABLE_GAMES[cfg.g] && seats && !tableSession){
+        toast("这一局已经开始了，正在帮你回到牌桌…");
+        room.phase = "playing";
+        launchTableGame(cfg, seats);
+        room.send({ t:"sync-req" });
+        return;
+      }
+      if(cfg){
+        roomDraft.game = cfg.g; roomDraft.pack = cfg.p;
+        roomDraft.theme = cfg.t|0; roomDraft.level = cfg.l|0;
+        roomDraft.memLevel = cfg.m|0; roomDraft.wwSize = cfg.ww|0;
+      }
+      if(playing) toast("这一局已经开始了，等房主下一局或回大厅");
+      if(state.mode === "room" && room && room.phase === "lobby" &&
+         !$("#homeView").classList.contains("hidden")) renderLobby();
+    },
+    onStart: function(cfg, startAt, seats){ startCountdown(cfg, startAt, seats); },
+    onTableMsg: function(m){ onTableMsg(m); },
+    onProgress: function(){ syncFriendsFromProg(); },
+    onLobby: function(){
+      stopProgressBroadcast(); tableSession = null;
+      unseedRandom(); hideProgressWindow();
+      state.invite = null; state.friends = [];
+      $("#gameView").classList.add("hidden");
+      $("#homeView").classList.remove("hidden");
+      state.mode = "room";
+      renderHome();
+      toast("已回大厅，房主可以换游戏再开一局");
+    },
+    onStatus: function(){}
+  };
+}
+function createRoom(){
+  if(!useFake && (!CFG.url || !CFG.key)){ toast("联机服务还没配置好"); return; }
+  room = new RoomClient(makeHooks());
+  var code = makeRoomCode();
+  room.join(code, state.myName, true).then(function(){
+    room.setCfg(draftCfg());
+    history.replaceState(null, "", "?room=" + code);
+    renderLobby();
+    toast("房间创建好了，把邀请链接发给朋友吧！");
+  }).catch(function(e){ toast(e.message || "创建房间失败"); room = null; renderRoomSetup(); });
+}
+function joinRoom(code){
+  if(!useFake && (!CFG.url || !CFG.key)){ toast("联机服务还没配置好"); return; }
+  room = new RoomClient(makeHooks());
+  room.join(code, state.myName, false).then(function(){
+    history.replaceState(null, "", "?room=" + code);
+    renderLobby();
+    toast("加入成功！等房主开始");
+  }).catch(function(e){
+    var m = $("#roomJoinMsg");
+    if(m) m.innerHTML = '<span class="inv-err">' + esc(e.message || "加入失败") + '</span>';
+    room = null;
+  });
+}
+function leaveRoom(){
+  stopProgressBroadcast();
+  if(room) room.leave();
+  room = null;
+  history.replaceState(null, "", location.pathname);
+  state.invite = null; state.friends = [];
+  hideProgressWindow();
+  renderHome();
+  toast("已离开房间");
+}
+
+/* ---------- 开局与进度广播 ---------- */
+function startCountdown(cfg, startAt, seats){
+  var delay = Math.max(0, (startAt || Date.now()) - Date.now());
+  var el = $("#roomCountdown");
+  var remain = Math.ceil(delay / 1000);
+  function tick(){
+    if(el) el.textContent = remain > 0 ? ("马上开始… " + remain) : "";
+    if(remain <= 0){
+      clearInterval(countdownTimer);
+      launchRoomGame(cfg, seats);
+      return;
+    }
+    remain--;
+  }
+  tick();
+  countdownTimer = setInterval(tick, 1000);
+}
+function launchRoomGame(cfg, seats){
+  if(TABLE_GAMES[cfg.g] && seats){ launchTableGame(cfg, seats); return; }
+  tableSession = null;
+  launchInvite(cfg);
+  $("#gamePackTag").textContent = state.pack.name + "包 · 联机房间 " + room.code
+    + " · 房主 " + (cfg.h || "朋友");
+  var tools = document.querySelector("#progWin .prog-tools");
+  if(tools) tools.classList.add("hidden");
+  var head = document.querySelector("#progWin .prog-head span");
+  if(head) head.textContent = "房间进度 · 实时";
+  startProgressBroadcast();
+  toast("开局啦！右上角实时看大家进度");
+}
+function myProg(finished, score){
+  var sc = score != null ? score
+    : (state.inviteDone ? state.inviteScore
+    : (tableSession ? tableSession.engine.myScore() : currentScoreGuess()));
+  return { id: room.me.id, n: cleanName(state.myName), fin: finished ? 1 : 0,
+    sc: Math.max(0, Math.round(sc)),
+    tm: Math.round((Date.now() - state.inviteStart) / 1000),
+    pr: finished ? "已完成"
+      : (tableSession ? tableSession.engine.progressText() : currentProgressText()) };
+}
+function startProgressBroadcast(){
+  stopProgressBroadcast();
+  function push(){ if(room && room.phase === "playing") room.sendProgress(myProg(state.inviteDone)); }
+  push();
+  progInterval = setInterval(push, 1500);
+}
+function stopProgressBroadcast(){
+  if(progInterval){ clearInterval(progInterval); progInterval = null; }
+}
+function syncFriendsFromProg(){
+  if(!room || room.phase !== "playing") return;
+  var friends = [];
+  Object.keys(room.prog).forEach(function(id){
+    if(room.me && id === room.me.id) return;
+    friends.push(room.prog[id]);
+  });
+  /* 还没报进度的在线玩家也显示出来 */
+  room.players.forEach(function(p){
+    if(room.me && p.id === room.me.id) return;
+    if(!room.prog[p.id]) friends.push({ n:p.name, fin:0, sc:0, tm:0, pr:"刚进局" });
+  });
+  state.friends = friends;
+  renderProgressWindow();
+}
+
+/* ---------- 结果页：房间排名 + 再来一局/回大厅 ---------- */
+var origInviteOnResult = inviteOnResult;
+inviteOnResult = function(panel, score){
+  if(!room || room.phase !== "playing"){ origInviteOnResult(panel, score); return; }
+  state.inviteDone = true; state.inviteScore = Math.round(score);
+  unseedRandom();
+  room.sendProgress(myProg(true, score));
+  renderProgressWindow();
+  var result = panel.querySelector(".result");
+  if(!result) return;
+  var box = document.createElement("div");
+  box.className = "inv-result";
+  var isHost = room.isHost();
+  box.innerHTML = '<h4>联机房间成绩</h4>'
+    + '<p>你的成绩已实时同步到全员的进度窗。' + (isHost
+        ? "你是房主，可以再来一局（新题目）或带大家回大厅换游戏。"
+        : "等房主再来一局，或先回大厅。") + '</p>'
+    + '<div class="rank-list" id="roomRankList"></div>'
+    + '<div class="row-btns">'
+    + (isHost ? '<button class="btn rose" id="roomAgainBtn">再来一局（全员）</button>'
+              + '<button class="btn" id="roomLobbyBtn">回大厅换游戏（全员）</button>'
+              : '<button class="btn" id="roomLobbyBtn">回大厅</button>')
+    + '</div>';
+  result.appendChild(box);
+  renderRoomRank();
+  var again = $("#roomAgainBtn");
+  if(again) again.onclick = function(){
+    var cfg = draftCfg();
+    room.start(cfg, TABLE_GAMES[cfg.g] ? buildSeats(cfg, room.players) : null);
+  };
+  var lobby = $("#roomLobbyBtn");
+  if(lobby) lobby.onclick = function(){ room.backToLobby(isHost); };
+  var replay = $("#replayBtn");
+  if(replay) replay.classList.add("hidden");
+};
+function renderRoomRank(){
+  var el = $("#roomRankList");
+  if(!el || !room) return;
+  var rows = Object.keys(room.prog).map(function(id){
+    var p = room.prog[id]; p.me = room.me && id === room.me.id; return p;
+  });
+  rows.sort(function(a,b){
+    if((b.fin?1:0) !== (a.fin?1:0)) return (b.fin?1:0) - (a.fin?1:0);
+    if((b.sc|0) !== (a.sc|0)) return (b.sc|0) - (a.sc|0);
+    return (a.tm|0) - (b.tm|0);
+  });
+  el.innerHTML = rows.map(function(r, i){
+    return '<div class="rank-row"><span class="r-no">' + (i+1) + '</span>'
+      + '<span class="r-name">' + esc(r.n || "玩家") + (r.me ? "（我）" : "") + '</span>'
+      + '<span class="r-stat">' + (r.fin ? "已完成 · 用时 " + fmtTime(r.tm|0)
+          : esc(r.pr || "进行中") + " · " + fmtTime(r.tm|0)) + '</span>'
+      + '<span class="r-score">★ ' + (r.sc|0) + '</span></div>';
+  }).join("") || '<p class="hint">等大家报成绩…</p>';
+}
+var origOnProgress = null;
+setInterval(function(){ if(room && room.phase === "playing") renderRoomRank(); }, 2000);
+
+
+/* ---------- 同桌牌局会话（掼蛋/麻将/UNO/狼人杀） ----------
+   房主权威：真人动作发给房主校验生效后广播 applied，各端同种子引擎重演；
+   电脑动作房主计算后同样广播。断线重连：向房主请求动作日志重演恢复。 */
+var tableSession = null;
+function launchTableGame(cfg, seats){
+  clearTimers();
+  state.mode = "room";
+  state.invite = cfg; state.invitePreset = cfg; state.inviteDone = false;
+  state.inviteStart = Date.now(); state.friends = [];
+  state.pack = packByKey(cfg.p) || state.pack;
+  state.game = cfg.g;
+  setGameScene(gameById(cfg.g));
+  $("#homeView").classList.add("hidden");
+  $("#gameView").classList.remove("hidden");
+  $("#gameTitle").textContent = gameById(cfg.g).name;
+  $("#gamePackTag").textContent = state.pack.name + "包 · 联机房间 " + room.code + " · 真人同桌";
+  window.scrollTo(0,0);
+  var mySeat = -1;
+  seats.forEach(function(s, i){ if(s.id && room.me && s.id === room.me.id) mySeat = i; });
+  var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:cfg });
+  tableSession = { cfg:cfg, seats:seats, mySeat:mySeat, engine:engine,
+                   log:[], seq:0, aiTimer:null, finished:false };
+  showProgressWindow();
+  var tools = document.querySelector("#progWin .prog-tools");
+  if(tools) tools.classList.add("hidden");
+  var head = document.querySelector("#progWin .prog-head span");
+  if(head) head.textContent = "房间进度 · 实时";
+  renderTable();
+  startProgressBroadcast();
+  toast(mySeat >= 0 ? "同桌开局啦！轮到你时桌面会提示" : "你正在观战这一局");
+  maybeAI();
+}
+function renderTable(){
+  if(!tableSession) return;
+  tableSession.engine.render($("#gamePanel"), function(action){
+    if(!tableSession || tableSession.finished) return;
+    if(room.isHost()) hostApply(tableSession.mySeat, action);
+    else room.send({ t:"act", seat:tableSession.mySeat, action:action });
+  });
+}
+function applyTableAction(seat, action){
+  var ts = tableSession;
+  if(!ts || ts.finished) return false;
+  if(ts.engine.actor() !== seat) return false;
+  if(!ts.engine.apply(action)) return false;
+  ts.log.push({ seat:seat, action:action });
+  ts.seq++;
+  renderTable();
+  if(room) room.sendProgress(myProg(false));
+  var done = ts.engine.done();
+  if(done){ finishTable(done); return true; }
+  return true;
+}
+function hostApply(seat, action){
+  var ts = tableSession;
+  if(!ts) return;
+  var seqBefore = ts.seq;
+  if(applyTableAction(seat, action)){
+    room.send({ t:"applied", seq:seqBefore, seat:seat, action:action });
+    maybeAI();
+  }
+}
+function maybeAI(){
+  var ts = tableSession;
+  if(!ts || !room || !room.isHost() || ts.finished) return;
+  var actor = ts.engine.actor();
+  if(actor < 0 || ts.seats[actor].human) return;
+  clearTimeout(ts.aiTimer);
+  ts.aiTimer = setTimeout(function(){
+    if(tableSession !== ts || ts.finished) return;
+    var action = ts.engine.aiAction();
+    if(action) hostApply(actor, action);
+  }, 800);
+}
+function finishTable(done){
+  var ts = tableSession;
+  ts.finished = true;
+  clearTimeout(ts.aiTimer);
+  var myScore = ts.mySeat >= 0 ? (done.scores[ts.mySeat] || 0) : 0;
+  showResult($("#gamePanel"), done.title, myScore, done.lines || [],
+    function(){ toast("等房主再来一局，或回大厅换游戏"); });
+}
+function onTableMsg(m){
+  if(m.t === "sync-req"){
+    if(room.isHost() && tableSession){
+      room.send({ t:"sync", to:m.from, cfg:tableSession.cfg,
+                  seats:tableSession.seats, log:tableSession.log });
+    }
+    return;
+  }
+  if(m.t === "sync"){
+    if(m.to !== (room.me && room.me.id)) return;
+    if(!tableSession || tableSession.cfg.s !== m.cfg.s) launchTableGame(m.cfg, m.seats);
+    var ts = tableSession;
+    /* 从头重演日志恢复牌局 */
+    ts.engine = window.ParkTable[ts.cfg.g]({ seed:ts.cfg.s, seats:ts.seats,
+                                             mySeat:ts.mySeat, cfg:ts.cfg });
+    ts.log = []; ts.seq = 0; ts.finished = false;
+    m.log.forEach(function(e){ applyTableAction(e.seat, e.action); });
+    renderTable();
+    toast("牌局已恢复，继续玩");
+    return;
+  }
+  if(!tableSession) return;
+  if(m.t === "act"){
+    if(!room.isHost()) return;
+    var seat = m.seat;
+    if(!tableSession.seats[seat] || tableSession.seats[seat].id !== m.from) return;
+    hostApply(seat, m.action);
+  } else if(m.t === "applied"){
+    if(room.isHost()) return;
+    if(m.seq !== tableSession.seq){
+      room.send({ t:"sync-req" }); /* 漏了动作，请求日志恢复 */
+      return;
+    }
+    applyTableAction(m.seat, m.action);
+  }
+}
+
+/* ---------- 与原页面衔接 ---------- */
+var origRenderHome = renderHome;
+renderHome = function(){
+  origRenderHome();
+  if(state.mode === "room"){
+    $("#modeDesc").textContent = "联机房间：十一款游戏都能开房间，朋友各自设备进同一个大厅，准备好一起开始，右上角实时看全员进度排名。";
+    $("#heroBubble").textContent = "联机房间开啦！选一款游戏创建房间，把邀请链接发给朋友吧。";
+    renderRoomSetup();
+    document.querySelectorAll("#gameGrid .card").forEach(function(card, i){
+      var g = GAMES[i];
+      var rule = document.createElement("p");
+      rule.className = "mp-rule";
+      rule.textContent = "联机房间：" + honestNote(g.id);
+      var btn = card.querySelector("button");
+      btn.textContent = "用这款开房间";
+      card.querySelector(".card-body").insertBefore(rule, btn);
+      btn.onclick = function(){
+        roomDraft.game = g.id;
+        if(room && room.phase === "lobby" && room.isHost()){
+          room.setCfg(draftCfg(room.cfg ? room.cfg.s : undefined));
+          renderLobby();
+        } else if(!room || room.phase === "idle"){
+          renderRoomSetup();
+        }
+        document.querySelector(".modebar").scrollIntoView({ behavior:"smooth", block:"start" });
+        toast("已选「" + g.name + "」，设置好点创建房间");
+      };
+    });
+  }
+};
+var origGoHome = goHome;
+goHome = function(){
+  if(room && room.phase === "playing"){
+    /* 局中回乐园 = 回大厅（不退房），其他人继续玩 */
+    room.backToLobby(false);
+    return;
+  }
+  origGoHome();
+};
+$("#backBtn").onclick = goHome;
+var origPlayModeHandler = null;
+$("#playModeSeg").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.playmode === "room"){
+    state.mode = "room";
+    renderHome();
+    toast("联机房间：选游戏创建房间，或输入房间码加入");
+  }
+});
+
+/* ---------- URL 入口 ---------- */
+(function initFromUrl(){
+  var q = new URLSearchParams(location.search);
+  var code = (q.get("room") || "").toUpperCase();
+  if(code && q.get("c")){
+    /* 旧联机密室试点邀请链接，保留可用 */
+    location.replace("escape-sync.html" + location.search);
+    return;
+  }
+  if(code){
+    joinCodeDraft = code;
+    state.mode = "room";
+    renderHome();
+    toast("已填好房间码 " + code + "，填个昵称点加入房间");
+    var ni = $("#roomName"); if(ni) ni.focus();
+  }
+})();
+
+/* 测试钩子（本地模拟验证用） */
+window.__parkRoom = { RoomClient:RoomClient, fakeBus:fakeBus,
+  getRoom:function(){ return room; }, draftCfg:draftCfg,
+  createRoom:createRoom, joinRoom:joinRoom, roomDraft:roomDraft,
+  getTable:function(){ return tableSession; },
+  /* 测试用：轮到我时用 AI 决策代替点击，走同一条动作通道 */
+  driveAI:function(){
+    if(!tableSession || tableSession.finished) return false;
+    if(tableSession.engine.actor() !== tableSession.mySeat) return false;
+    var seatObj = tableSession.seats[tableSession.mySeat];
+    var wasHuman = seatObj.human; seatObj.human = false;
+    var action = tableSession.engine.aiAction();
+    seatObj.human = wasHuman;
+    if(!action) return false;
+    if(room.isHost()) hostApply(tableSession.mySeat, action);
+    else room.send({ t:"act", seat:tableSession.mySeat, action:action });
+    return true;
+  } };
+})();

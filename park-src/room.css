@@ -1,0 +1,14 @@
+/* 联机房间层样式（沿用乐园变量） */
+.room-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.room-head h3{margin:0;font-size:20px}
+.room-badge{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--sage);color:var(--on-sage);font-size:12px;vertical-align:1px}
+.room-countdown{text-align:center;font-size:28px;font-weight:700;color:var(--rose);min-height:36px}
+.room-lobby .rank-list{margin:10px 0}
+#roomJoinCode{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:18px;letter-spacing:3px;text-align:center}
+#playModeSeg{flex-wrap:wrap}
+#playModeSeg button{white-space:normal}
+.btn[disabled]{opacity:.45;pointer-events:none}
+@media (max-width:560px){
+  .room-head h3{font-size:18px}
+  .room-countdown{font-size:22px}
+}
