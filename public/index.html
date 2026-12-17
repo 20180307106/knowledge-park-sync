@@ -137,6 +137,23 @@
 </div>
 <div id="countdown" class="countdown hidden"><div><div id="countdown-num">3</div><p>各就各位，同一套题、同一个密码——看谁先逃出去！</p></div></div>
 <div id="toast" class="toast hidden"></div>
+<script>
+// GitHub Pages 分支部署时仓库里只有 .webp.b64 文本：图片加载失败就取 b64 解码显示
+document.addEventListener('error', async (e) => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || img.dataset.b64Tried) return;
+  const src = img.getAttribute('src') || '';
+  if (!src.endsWith('.webp')) return;
+  img.dataset.b64Tried = '1';
+  try {
+    const t = await (await fetch(src + '.b64')).text();
+    const bin = atob(t.trim());
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    img.src = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' }));
+  } catch (_) {}
+}, true);
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script type="module" src="app.js"></script>
 </body>
