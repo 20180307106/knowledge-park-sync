@@ -197,7 +197,7 @@ RoomClient.prototype.onMsg = function(m){
   } else if(m.t === "playing"){
     this.cfg = m.cfg; this.seats = m.seats || null;
     if(this.hooks.onCfg) this.hooks.onCfg(m.cfg, true, m.seats || null);
-  } else if(m.t === "act" || m.t === "applied" || m.t === "sync-req" || m.t === "sync"){
+  } else if(m.t === "act" || m.t === "applied" || m.t === "sync-req" || m.t === "sync" || m.t === "quiz-clock"){
     if(this.hooks.onTableMsg) this.hooks.onTableMsg(m);
   } else if(m.t === "prog"){
     if(m.p && m.p.id) this.prog[m.p.id] = m.p;
@@ -230,7 +230,7 @@ function inviteLink(code){
 }
 function honestNote(gameId){
   if(gameId === "guandan" && roomDraft.gdQuiz)
-    return "知识答题掼蛋：真人同桌同一局，轮到谁谁先答一道知识题，答对才能出牌，答错只能【不要】；空位电脑补齐，电脑约七成答对。";
+    return "知识答题掼蛋：真人同桌同一局，轮到谁谁先答一道知识题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位；空位电脑补齐，电脑约七成答对。";
   if(TABLE_GAMES[gameId]) return "真人同桌同一局：同一副牌轮流出牌，彼此实时看到对方动作；空位由电脑补齐，手牌/身份只自己能看。";
   if(gameId === "pet") return "大家同种子各自照顾绿团团七天，右上角进度窗实时同步成长进度比一比。";
   return "大家同一套题目、同一布局各玩各的，右上角进度窗实时同步进度和排名。";
@@ -310,7 +310,7 @@ function renderRoomSetup(){
     label("选掼蛋版本");
     c.appendChild(chipRow([
       {label:"经典掼蛋", sub:"进贡+排行榜"},
-      {label:"知识答题掼蛋", sub:"答对才能出牌，答错只能不要"}],
+      {label:"知识答题掼蛋", sub:"30 秒答题，答对直接出牌，答错/超时自动不要"}],
       roomDraft.gdQuiz,
       function(i){ roomDraft.gdQuiz = i; renderRoomSetup(); }));
   }
@@ -631,6 +631,7 @@ setInterval(function(){ if(room && room.phase === "playing") renderRoomRank(); }
    房主权威：真人动作发给房主校验生效后广播 applied，各端同种子引擎重演；
    电脑动作房主计算后同样广播。断线重连：向房主请求动作日志重演恢复。 */
 var tableSession = null;
+var pendingQuizClock = null; /* 答题倒计时广播先于开局到达时暂存 */
 /* 知识答题掼蛋题库：种子+知识包确定性生成，各端题目/选项顺序一致，
    同局内按洗牌顺序出题不重复（整包轮完才 reshuffle 进入下一轮） */
 function buildQuizQuestions(cfg){
@@ -688,8 +689,13 @@ function launchTableGame(cfg, seats){
     quiz: cfg.g === "guandan" && cfg.qz ? 1 : 0,
     questions: cfg.g === "guandan" && cfg.qz ? buildQuizQuestions(cfg) : null });
   var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:engineCfg });
+  if(tableSession){ clearTimeout(tableSession.aiTimer);
+    clearTimeout(tableSession.quizTimer); clearInterval(tableSession.quizTick); }
   tableSession = { cfg:cfg, seats:seats, mySeat:mySeat, engine:engine,
-                   log:[], seq:0, aiTimer:null, finished:false };
+                   log:[], seq:0, aiTimer:null, finished:false,
+                   quizClock:null, quizTimer:null, quizTick:null };
+  if(pendingQuizClock){ tableSession.quizClock = pendingQuizClock;
+    pendingQuizClock = null; }
   showProgressWindow();
   var tools = document.querySelector("#progWin .prog-tools");
   if(tools) tools.classList.add("hidden");
@@ -698,6 +704,7 @@ function launchTableGame(cfg, seats){
   renderTable();
   startProgressBroadcast();
   toast(mySeat >= 0 ? "同桌开局啦！轮到你时桌面会提示" : "你正在观战这一局");
+  maybeQuizClock();
   maybeAI();
 }
 function renderTable(){
@@ -721,12 +728,81 @@ function applyTableAction(seat, action){
   if(done){ finishTable(done); return true; }
   return true;
 }
+/* ---------- 知识答题掼蛋 30 秒倒计时（房主权威） ----------
+   房主在每道题开始时定截止时刻并广播 quiz-clock，各端按同一截止
+   显示倒计时；超时由房主广播 {t:'quiz',choice:-1} 自动不要轮转，
+   截止后到达的答案一律按超时处理。断线恢复时 sync 携带当前
+   quizClock，已答/已超时的题靠动作日志重演，不会重复计时。 */
+function quizClockKey(info){ return info ? info.idx + ":" + info.seat : null; }
+function updateQuizCountdownDom(){
+  var ts = tableSession;
+  if(!ts || !ts.quizClock) return;
+  var remain = Math.max(0, ts.quizClock.deadline - Date.now());
+  var secs = Math.ceil(remain / 1000);
+  document.querySelectorAll("[data-gd-quiz-clock]").forEach(function(el){
+    el.textContent = secs;
+    el.style.color = secs <= 5 ? "#c0392b" : "";
+  });
+  document.querySelectorAll("[data-gd-quiz-bar]").forEach(function(el){
+    el.style.width = (remain / 300) + "%";
+    el.style.background = secs <= 5 ? "#c0392b" : "var(--sage,#5f7d5a)";
+  });
+}
+function maybeQuizClock(){
+  var ts = tableSession;
+  if(!ts || ts.finished || !ts.engine.quizInfo) return;
+  var info = ts.engine.quizInfo();
+  if(!info){
+    if(ts.quizClock){ ts.quizClock = null; clearTimeout(ts.quizTimer);
+      clearInterval(ts.quizTick); }
+    return;
+  }
+  var key = quizClockKey(info);
+  if(ts.quizClock && ts.quizClock.key === key){
+    updateQuizCountdownDom(); return;
+  }
+  if(!room || !room.isHost()){
+    /* 非房主等房主广播截止时刻；先按 30 秒本地显示兜底 */
+    if(!ts.quizClock || ts.quizClock.key !== key)
+      ts.quizClock = { key:key, seat:info.seat, idx:info.idx,
+                       deadline:Date.now() + 30000, provisional:true };
+    startQuizTick(); updateQuizCountdownDom();
+    return;
+  }
+  ts.quizClock = { key:key, seat:info.seat, idx:info.idx,
+                   deadline:Date.now() + 30000 };
+  room.send({ t:"quiz-clock", key:key, seat:info.seat, idx:info.idx,
+              deadline:ts.quizClock.deadline });
+  clearTimeout(ts.quizTimer);
+  ts.quizTimer = setTimeout(function(){
+    if(tableSession !== ts || ts.finished) return;
+    var cur = ts.engine.quizInfo && ts.engine.quizInfo();
+    if(!cur || quizClockKey(cur) !== key) return;
+    hostApply(info.seat, { t:"quiz", seat:info.seat, choice:-1 });
+  }, 30000);
+  startQuizTick(); updateQuizCountdownDom();
+}
+function startQuizTick(){
+  var ts = tableSession;
+  if(!ts || ts.quizTick) return;
+  ts.quizTick = setInterval(function(){
+    if(tableSession !== ts || ts.finished || !ts.quizClock){
+      clearInterval(ts.quizTick); ts.quizTick = null; return;
+    }
+    updateQuizCountdownDom();
+  }, 200);
+}
 function hostApply(seat, action){
   var ts = tableSession;
   if(!ts) return;
+  /* 截止后到达的答案按超时处理（房主时间为准） */
+  if(action && action.t === "quiz" && action.choice >= 0 && ts.quizClock
+      && ts.quizClock.seat === seat && Date.now() > ts.quizClock.deadline)
+    action = { t:"quiz", seat:seat, choice:-1 };
   var seqBefore = ts.seq;
   if(applyTableAction(seat, action)){
     room.send({ t:"applied", seq:seqBefore, seat:seat, action:action });
+    maybeQuizClock();
     maybeAI();
   }
 }
@@ -736,16 +812,19 @@ function maybeAI(){
   var actor = ts.engine.actor();
   if(actor < 0 || ts.seats[actor].human) return;
   clearTimeout(ts.aiTimer);
+  var quizInfo = ts.engine.quizInfo && ts.engine.quizInfo();
+  var delay = quizInfo ? 1400 + Math.random() * 2200 : 800;
   ts.aiTimer = setTimeout(function(){
     if(tableSession !== ts || ts.finished) return;
     var action = ts.engine.aiAction();
     if(action) hostApply(actor, action);
-  }, 800);
+  }, delay);
 }
 function finishTable(done){
   var ts = tableSession;
   ts.finished = true;
   clearTimeout(ts.aiTimer);
+  clearTimeout(ts.quizTimer); clearInterval(ts.quizTick);
   var myScore = ts.mySeat >= 0 ? (done.scores[ts.mySeat] || 0) : 0;
   showResult($("#gamePanel"), done.title, myScore, done.lines || [],
     function(){ toast("等房主再来一局，或回大厅换游戏"); });
@@ -754,7 +833,8 @@ function onTableMsg(m){
   if(m.t === "sync-req"){
     if(room.isHost() && tableSession){
       room.send({ t:"sync", to:m.from, cfg:tableSession.cfg,
-                  seats:tableSession.seats, log:tableSession.log });
+                  seats:tableSession.seats, log:tableSession.log,
+                  quizClock:tableSession.quizClock });
     }
     return;
   }
@@ -769,9 +849,19 @@ function onTableMsg(m){
         quiz: ts.cfg.g === "guandan" && ts.cfg.qz ? 1 : 0,
         questions: ts.cfg.g === "guandan" && ts.cfg.qz ? buildQuizQuestions(ts.cfg) : null }) });
     ts.log = []; ts.seq = 0; ts.finished = false;
+    clearTimeout(ts.quizTimer); clearInterval(ts.quizTick); ts.quizTick = null;
+    ts.quizClock = m.quizClock || null;
     m.log.forEach(function(e){ applyTableAction(e.seat, e.action); });
-    renderTable();
+    maybeQuizClock();
+    renderTable(); updateQuizCountdownDom();
     toast("牌局已恢复，继续玩");
+    return;
+  }
+  if(m.t === "quiz-clock"){
+    var clock = { key:m.key, seat:m.seat, idx:m.idx, deadline:m.deadline };
+    if(!tableSession){ pendingQuizClock = clock; return; }
+    tableSession.quizClock = clock;
+    startQuizTick(); updateQuizCountdownDom();
     return;
   }
   if(!tableSession) return;
@@ -787,6 +877,7 @@ function onTableMsg(m){
       return;
     }
     applyTableAction(m.seat, m.action);
+    maybeQuizClock();
   }
 }
 

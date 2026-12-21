@@ -17,8 +17,9 @@
           {t:'tribute',seat,id} 进贡（id 须为手中最大非逢人配）
           {t:'return',seat,id} 还贡（id 须为不超过 10 的非逢人配，
           无此牌才可还最小牌；不能把刚收到的贡牌原样退回）
-          {t:'quiz',seat,choice} 知识答题版：轮到谁谁先答题，答对解锁
-          出牌，答错强制不要（领出答错轮到下家领出）
+          {t:'quiz',seat,choice} 知识答题版：轮到谁谁先答题（30 秒倒计时，
+          房主权威计时），答对直接进入出牌，答错或超时（choice=-1）
+          自动不要并轮到下一位（领出答错/超时轮到下家领出）
      UNO  {t:'play',seat,id,color?,uno?} / {t:'draw',seat} / {t:'pass',seat}
 */
 (function(root){
@@ -138,8 +139,9 @@ root.ParkTable.guandan = function(rawCtx){
     : Math.max(0, seats.findIndex(function(x){ return x.human; }));
   /* 阶段机：play 出牌 / board 本局排行榜（等房主下一局）/ tribute 进贡还贡 */
   var phase = "play", prevOrder = null;
-  /* 知识答题掼蛋：cfg.quiz=1 时每回合先答题；题目 cfg.questions 由
-     房间层按种子+知识包生成，各端一致，答题动作广播重演。 */
+  /* 知识答题掼蛋：cfg.quiz=1 时每回合先答题（30 秒倒计时，房主权威
+     计时、超时广播 choice=-1）；题目 cfg.questions 由房间层按种子+
+     知识包生成，各端一致，答题动作广播重演。 */
   var quizMode = !!(ctx.cfg.quiz && Array.isArray(ctx.cfg.questions)
     && ctx.cfg.questions.length);
   var quizIdx = 0, quizPending = false, quizLast = null;
@@ -153,6 +155,7 @@ root.ParkTable.guandan = function(rawCtx){
   var tributePairs = [], tributeStep = 0, tributeLog = [], tributeAnti = false;
   var prevWeakest = -1, dealTries = 1; /* 均衡发牌：防同一玩家连续烂牌 */
   var selected = {}, hintNote = "";
+  var celebratedRound = -1;
   var lastEl = null, lastSend = null;
 
   function teamOf(s){ return s % 2; }
@@ -450,13 +453,15 @@ root.ParkTable.guandan = function(rawCtx){
       if(quizMode && quizPending){
         if(action.t !== "quiz") return false;
         var q = quizQuestion();
-        if(!q || !(action.choice >= 0 && action.choice < q.options.length))
+        if(!q || !(action.choice === -1
+            || (action.choice >= 0 && action.choice < q.options.length)))
           return false;
-        var correct = action.choice === q.answerIdx;
+        var timeout = action.choice === -1;
+        var correct = !timeout && action.choice === q.answerIdx;
         quizStats[current][correct ? "right" : "wrong"]++;
-        quizLast = { seat: current, correct: correct,
-          chosen: q.options[action.choice], answer: q.options[q.answerIdx],
-          prompt: q.prompt };
+        quizLast = { seat: current, correct: correct, timeout: timeout,
+          chosen: timeout ? null : q.options[action.choice],
+          answer: q.options[q.answerIdx], prompt: q.prompt };
         quizIdx++;
         quizPending = false;
         if(!correct) quizForcedPass(current);
@@ -488,6 +493,12 @@ root.ParkTable.guandan = function(rawCtx){
       if(over) return -1;
       if(phase === "board") return hostSeat;
       return current;
+    },
+    /* 房间层据此启动 30 秒倒计时（房主权威）；idx 为题目序号，
+       每答一题递增，作倒计时轮次标识，断线重演后不重复计时已答题 */
+    quizInfo: function(){
+      if(!quizMode || over || phase !== "play" || !quizPending) return null;
+      return { seat: current, idx: quizIdx, human: !!seats[current].human };
     },
     aiAction: function(){
       if(over) return null;
@@ -692,41 +703,74 @@ root.ParkTable.guandan = function(rawCtx){
           + lines + "</div>";
       }
       if(phase === "board" || over) html += boardHTML();
+      if((phase === "board" || over) && lastRound
+          && celebratedRound !== lastRound.roundNo){
+        celebratedRound = lastRound.roundNo;
+        var myPlace = lastRound.place[mySeat];
+        if(myPlace && typeof ParkCelebrate === "function")
+          setTimeout(function(){ ParkCelebrate(myPlace); }, 60);
+      }
       html += tributeLogHTML();
       if(quizMode && quizLast && phase === "play"){
+        /* 隐私：只有答题者本人能看到自己选的答案与正确答案，
+           其他人只看到结果状态 */
+        var ownResult = quizLast.seat === mySeat;
         html += '<div style="' + BOX + 'margin-bottom:8px;'
           + (quizLast.correct ? "" : "background:#fdecec;") + '">'
           + (quizLast.correct ? "✅ " : "❌ ")
           + "<b>" + escFn(seats[quizLast.seat].name) + "</b>"
           + (seats[quizLast.seat].human ? "" : "（电脑）")
-          + (quizLast.correct ? " 答对了，可以出牌。"
-              : " 答错了（选了「" + escFn(quizLast.chosen)
-                + "」，正确答案「" + escFn(quizLast.answer)
-                + "」），本轮只能【不要】。")
+          + (quizLast.correct ? " 答对了，直接出牌！"
+              : !ownResult
+                ? (quizLast.timeout ? " 答题超时" : " 答错了")
+                  + "，自动【不要】，轮到下一位。"
+                : quizLast.timeout
+                  ? " 答题超时（正确答案「" + escFn(quizLast.answer)
+                    + "」），自动【不要】，轮到下一位。"
+                  : " 答错了（选了「" + escFn(quizLast.chosen)
+                    + "」，正确答案「" + escFn(quizLast.answer)
+                    + "」），自动【不要】，轮到下一位。")
           + "</div>";
       }
       if(quizMode && quizPending && phase === "play"){
-        var qq = quizQuestion();
-        html += '<div style="' + BOX + 'margin-bottom:8px;">'
-          + '<div style="font-weight:800;margin-bottom:4px;">📚 知识答题 · '
-          + escFn(seats[current].name)
-          + (seats[current].human ? "" : "（电脑）")
-          + " 先答题，答对才能出牌，答错只能【不要】（不限时）</div>"
-          + '<div style="margin-bottom:8px;">' + escFn(qq.prompt) + "</div>"
-          + '<div style="display:flex;flex-direction:column;gap:6px;">'
-          + qq.options.map(function(opt, i){
-              return '<button type="button" data-gd-quiz="' + i + '" '
-                + (myQuiz ? "" : "disabled ")
-                + 'style="' + BTN + 'text-align:left;white-space:normal;'
-                + 'word-break:break-word;">'
-                + "ABCD"[i] + ". " + escFn(opt) + "</button>";
-            }).join("")
-          + "</div>"
-          + (myQuiz ? '<div style="margin-top:6px;color:var(--muted,#666);">'
-              + "选一个答案，答对解锁出牌。</div>"
-              : '<div style="margin-top:6px;color:var(--muted,#666);">等待 '
-              + escFn(seats[current].name) + " 答题…</div>")
-          + "</div>";
+        /* 隐私：只有答题者本人看到题目与选项；其他人只看到
+           「XX 正在答题…」+ 倒计时。题目由种子本地推导，
+           广播动作只含选项序号/结果，不含题目文本。 */
+        var clockHtml = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">'
+          + '<span style="font-weight:800;white-space:nowrap;">⏱ '
+          + '<span data-gd-quiz-clock>30</span> 秒</span>'
+          + '<span style="flex:1;height:8px;border-radius:99px;'
+          + 'background:var(--surface-muted,#eee);overflow:hidden;">'
+          + '<span data-gd-quiz-bar style="display:block;height:100%;width:100%;'
+          + 'background:var(--sage,#5f7d5a);"></span></span></div>';
+        if(myQuiz){
+          var qq = quizQuestion();
+          html += '<div style="' + BOX + 'margin-bottom:8px;">'
+            + '<div style="font-weight:800;margin-bottom:4px;">📚 知识答题 · '
+            + "轮到你答题：答对直接出牌，答错或超时自动【不要】轮到下一位</div>"
+            + clockHtml
+            + '<div style="margin-bottom:8px;">' + escFn(qq.prompt) + "</div>"
+            + '<div style="display:flex;flex-direction:column;gap:6px;">'
+            + qq.options.map(function(opt, i){
+                return '<button type="button" data-gd-quiz="' + i + '" '
+                  + 'style="' + BTN + 'text-align:left;white-space:normal;'
+                  + 'word-break:break-word;">'
+                  + "ABCD"[i] + ". " + escFn(opt) + "</button>";
+              }).join("")
+            + "</div>"
+            + '<div style="margin-top:6px;color:var(--muted,#666);">'
+            + "30 秒内选一个答案，答对直接进入出牌；超时自动【不要】。</div>"
+            + "</div>";
+        } else {
+          html += '<div style="' + BOX + 'margin-bottom:8px;">'
+            + '<div style="font-weight:800;margin-bottom:4px;">📚 知识答题</div>'
+            + clockHtml
+            + '<div style="color:var(--muted,#666);">'
+            + escFn(seats[current].name)
+            + (seats[current].human ? "" : "（电脑）")
+            + " 正在答题…（题目只有答题者本人能看到）</div>"
+            + "</div>";
+        }
       }
 
       html += '<div style="display:flex;gap:8px;margin-bottom:8px;">'
@@ -855,9 +899,9 @@ root.ParkTable.guandan = function(rawCtx){
         + "（双下两人合计）则抗贡免贡，头游先出。还贡不能还逢人配，也不能"
         + "把刚收到的贡牌原样退回。每局结束先看排行榜，房主点下一局。"
         + (quizMode
-            ? "本局是<b>知识答题掼蛋</b>：轮到谁出牌谁先答一道知识题（不限时），"
-              + "答对才能出牌，答错只能【不要】；领出者答错轮到下家领出。"
-              + "电脑约七成答对。"
+            ? "本局是<b>知识答题掼蛋</b>：轮到谁出牌谁先答一道知识题（30 秒倒计时），"
+              + "答对直接出牌，答错或超时自动【不要】并轮到下一位；"
+              + "领出者答错/超时轮到下家领出。电脑约七成答对。"
             : "")
         + "</details>";
 

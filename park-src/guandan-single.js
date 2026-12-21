@@ -174,14 +174,17 @@
     doTribute(pairs[0]);
   }
   /* ---------- 知识答题掼蛋（单人/同屏） ----------
-     轮到谁谁先答题：答对解锁出牌，答错强制【不要】；领出答错轮到
-     下家领出。电脑约 70% 答对，界面显示答题结果。 */
-  function gdQuizForcedPass(seatIdx){
+     轮到谁谁先答题（30 秒倒计时）：答对直接进入出牌，不再点确认；
+     答错或超时显示正确答案约 1.5 秒后自动【不要】轮到下一位；
+     领出答错/超时轮到下家领出。电脑约 70% 答对，思考时间在
+     倒计时内，界面显示倒计时与答题结果。 */
+  function gdQuizForcedPass(seatIdx, timeout){
     var target = (lastPlay && lastPlay.seat !== seatIdx) ? lastPlay.combo : null;
     quizAnswered = false;
     if(target){ applyPass(seatIdx); return; }
     lastActions[seatIdx] = { kind: "pass" };
-    pushLog(log, "<b>" + esc(seats[seatIdx].name) + "</b> 领出答错，只能不要，轮到下家领出");
+    pushLog(log, "<b>" + esc(seats[seatIdx].name) + "</b> 领出"
+      + (timeout ? "答题超时" : "答错") + "，自动不要，轮到下家领出");
     lastPlay = null; passes = 0;
     current = nextActive(seatIdx);
     advance();
@@ -189,60 +192,96 @@
   function gdQuizTurn(){
     var seatIdx = current;
     var q = makeQuestion(drawFreshItems("guandan-quiz", 1)[0], false);
-    function panelHTML(extra){
+    var settled = false, tickId = null;
+    var deadline = Date.now() + 30000;
+    function panelHTML(extra, hideQuestion){
       return tableHTML()
         + '<div class="result" style="text-align:left;">'
         + '<h3 style="margin:8px 0;font-size:20px;">📚 知识答题 · '
         + esc(seats[seatIdx].name) + (seats[seatIdx].human ? "" : "（电脑）")
         + " 先答题</h3>"
-        + "<p>答对才能出牌，答错只能【不要】"
-        + (lastPlay && lastPlay.seat !== seatIdx ? "" : "（领出答错轮到下家领出）")
-        + "，不限时。</p>"
-        + '<p class="q-text">' + esc(q.prompt) + "</p>" + extra + "</div>"
+        + "<p>30 秒内答题：答对直接出牌，答错或超时自动【不要】轮到下一位"
+        + (lastPlay && lastPlay.seat !== seatIdx ? "" : "（领出答错/超时轮到下家领出）")
+        + "。</p>"
+        + '<div style="display:flex;align-items:center;gap:8px;margin:8px 0;">'
+        + '<span style="font-weight:800;white-space:nowrap;">⏱ '
+        + '<span id="gdQuizClock">30</span> 秒</span>'
+        + '<span style="flex:1;height:8px;border-radius:99px;'
+        + 'background:var(--surface-muted,#eee);overflow:hidden;">'
+        + '<span id="gdQuizBar" style="display:block;height:100%;width:100%;'
+        + 'background:var(--sage,#5f7d5a);"></span></span></div>'
+        + (hideQuestion ? "" : '<p class="q-text">' + esc(q.prompt) + "</p>")
+        + extra + "</div>"
         + logHTML(log) + rulesHTML();
     }
-    function resultHTML(correct, chosen){
-      return "<p>" + (correct ? "✅ 答对了，可以出牌。"
-        : "❌ 答错了（选了「" + esc(chosen) + "」，正确答案「"
-          + esc(q.answer) + "」），本轮只能【不要】。") + "</p>"
-        + '<div class="row-btns"><button class="btn" id="gdQuizGo">'
-        + (correct ? "出牌" : "不要（强制）") + "</button></div>";
+    function stopClock(){ if(tickId){ clearInterval(tickId); tickId = null; } }
+    function startClock(){
+      stopClock();
+      tickId = setInterval(function(){
+        if(settled || over || current !== seatIdx){ stopClock(); return; }
+        var remain = Math.max(0, deadline - Date.now());
+        var secs = Math.ceil(remain / 1000);
+        var clockEl = $("#gdQuizClock"), barEl = $("#gdQuizBar");
+        if(clockEl){
+          clockEl.textContent = secs;
+          clockEl.style.color = secs <= 5 ? "#c0392b" : "";
+        }
+        if(barEl){
+          barEl.style.width = (remain / 300) + "%";
+          barEl.style.background = secs <= 5 ? "#c0392b" : "var(--sage,#5f7d5a)";
+        }
+        if(remain <= 0) finish(false, null, true);
+      }, 200);
     }
-    function finish(correct, chosen){
-      panel.innerHTML = panelHTML(resultHTML(correct, chosen));
-      $("#gdQuizGo").onclick = function(){
-        if(correct){ quizAnswered = true; advance(); }
-        else gdQuizForcedPass(seatIdx);
-      };
+    function finish(correct, chosen, timeout){
+      if(settled) return;
+      settled = true; stopClock();
+      if(correct){
+        pushLog(log, "✅ <b>" + esc(seats[seatIdx].name)
+          + "</b> 答对了，直接出牌。");
+        quizAnswered = true;
+        advance();
+        return;
+      }
+      /* 隐私：电脑答错/超时不显示题目与答案，只显示结果状态 */
+      panel.innerHTML = panelHTML("<p>" + (!seats[seatIdx].human
+        ? "❌ <b>" + esc(seats[seatIdx].name) + "</b>（电脑）"
+          + (timeout ? "答题超时" : "答错了")
+          + "，自动【不要】，轮到下一位。"
+        : timeout
+          ? "⏰ 答题超时（正确答案「" + esc(q.answer) + "」），自动【不要】，轮到下一位。"
+          : "❌ 答错了（选了「" + esc(chosen) + "」，正确答案「"
+            + esc(q.answer) + "」），自动【不要】，轮到下一位。") + "</p>",
+        !seats[seatIdx].human);
+      later(function(){
+        if(over || current !== seatIdx) return;
+        gdQuizForcedPass(seatIdx, timeout);
+      }, 1500);
     }
     if(seats[seatIdx].human){
       if(mp && humanCount(seats) > 1) viewer = seatIdx;
       panel.innerHTML = panelHTML('<div class="opts" id="gdQuizOpts"></div>');
       var box = $("#gdQuizOpts");
-      q.options.forEach(function(opt, i){
+      q.options.forEach(function(opt){
         var b = document.createElement("button");
         b.className = "opt";
-        b.textContent = "ABCD"[i] + ". " + opt;
-        b.onclick = function(){ finish(opt === q.answer, opt); };
+        b.textContent = "ABCD"[q.options.indexOf(opt)] + ". " + opt;
+        b.onclick = function(){ finish(opt === q.answer, opt, false); };
         box.appendChild(b);
       });
+      startClock();
     } else {
-      panel.innerHTML = panelHTML("<p>电脑答题中…（约七成答对）</p>"
-        + '<div class="opts">' + q.options.map(function(opt, i){
-            return '<button class="opt" disabled>' + "ABCD"[i] + ". "
-              + esc(opt) + "</button>";
-          }).join("") + "</div>");
+      /* 隐私：电脑答题只显示正在答题+倒计时，不显示题目与选项 */
+      panel.innerHTML = panelHTML("<p><b>" + esc(seats[seatIdx].name)
+        + "</b>（电脑）正在答题…（约七成答对，题目只有答题者本人能看到）</p>", true);
+      startClock();
       later(function(){
-        if(over || current !== seatIdx) return;
+        if(settled || over || current !== seatIdx) return;
         var correct = Math.random() < 0.7;
         var chosen = correct ? q.answer
           : q.options.filter(function(o){ return o !== q.answer; })[0];
-        finish(correct, chosen);
-        later(function(){
-          var go = $("#gdQuizGo");
-          if(go && current === seatIdx) go.click();
-        }, 900);
-      }, 900);
+        finish(correct, chosen, false);
+      }, 1400 + Math.random() * 2200);
     }
   }
   /* ---------- 均衡洗牌发牌（单人/同屏） ----------

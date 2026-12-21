@@ -1,0 +1,2637 @@
+{
+  "ja": [
+    {
+      "term": "あき",
+      "meaning": "秋天",
+      "question": "「あき」（aki）是什么意思？",
+      "answer": "秋天",
+      "distractors": [
+        "中午",
+        "夜晚",
+        "明天"
+      ],
+      "explanation": "秋は涼しいです。（秋天很凉爽。）",
+      "category": "日语",
+      "reading": "aki",
+      "example": "秋は涼しいです。（秋天很凉爽。）"
+    },
+    {
+      "term": "ひる",
+      "meaning": "中午",
+      "question": "「ひる」（hiru）是什么意思？",
+      "answer": "中午",
+      "distractors": [
+        "夜晚",
+        "明天",
+        "秋天"
+      ],
+      "explanation": "昼にご飯を食べます。（中午吃饭。）",
+      "category": "日语",
+      "reading": "hiru",
+      "example": "昼にご飯を食べます。（中午吃饭。）"
+    },
+    {
+      "term": "よる",
+      "meaning": "夜晚",
+      "question": "「よる」（yoru）是什么意思？",
+      "answer": "夜晚",
+      "distractors": [
+        "明天",
+        "昨天",
+        "中午"
+      ],
+      "explanation": "夜は静かです。（夜晚很安静。）",
+      "category": "日语",
+      "reading": "yoru",
+      "example": "夜は静かです。（夜晚很安静。）"
+    },
+    {
+      "term": "あした",
+      "meaning": "明天",
+      "question": "「あした」（ashita）是什么意思？",
+      "answer": "明天",
+      "distractors": [
+        "昨天",
+        "今天",
+        "夜晚"
+      ],
+      "explanation": "明日、友達に会います。（明天见朋友。）",
+      "category": "日语",
+      "reading": "ashita",
+      "example": "明日、友達に会います。（明天见朋友。）"
+    },
+    {
+      "term": "きのう",
+      "meaning": "昨天",
+      "question": "「きのう」（kinou）是什么意思？",
+      "answer": "昨天",
+      "distractors": [
+        "今天",
+        "车站",
+        "明天"
+      ],
+      "explanation": "昨日は雨でした。（昨天下雨了。）",
+      "category": "日语",
+      "reading": "kinou",
+      "example": "昨日は雨でした。（昨天下雨了。）"
+    },
+    {
+      "term": "きょう",
+      "meaning": "今天",
+      "question": "「きょう」（kyou）是什么意思？",
+      "answer": "今天",
+      "distractors": [
+        "车站",
+        "机场",
+        "昨天"
+      ],
+      "explanation": "今日は仕事があります。（今天有工作。）",
+      "category": "日语",
+      "reading": "kyou",
+      "example": "今日は仕事があります。（今天有工作。）"
+    },
+    {
+      "term": "えき",
+      "meaning": "车站",
+      "question": "「えき」（eki）是什么意思？",
+      "answer": "车站",
+      "distractors": [
+        "机场",
+        "医院",
+        "今天"
+      ],
+      "explanation": "駅はここから近いです。（车站离这里很近。）",
+      "category": "日语",
+      "reading": "eki",
+      "example": "駅はここから近いです。（车站离这里很近。）"
+    },
+    {
+      "term": "くうこう",
+      "meaning": "机场",
+      "question": "「くうこう」（kuukou）是什么意思？",
+      "answer": "机场",
+      "distractors": [
+        "医院",
+        "药",
+        "车站"
+      ],
+      "explanation": "空港へバスで行きます。（坐公交去机场。）",
+      "category": "日语",
+      "reading": "kuukou",
+      "example": "空港へバスで行きます。（坐公交去机场。）"
+    },
+    {
+      "term": "びょういん",
+      "meaning": "医院",
+      "question": "「びょういん」（byouin）是什么意思？",
+      "answer": "医院",
+      "distractors": [
+        "药",
+        "包",
+        "机场"
+      ],
+      "explanation": "病院で診察を受けます。（在医院接受诊察。）",
+      "category": "日语",
+      "reading": "byouin",
+      "example": "病院で診察を受けます。（在医院接受诊察。）"
+    },
+    {
+      "term": "くすり",
+      "meaning": "药",
+      "question": "「くすり」（kusuri）是什么意思？",
+      "answer": "药",
+      "distractors": [
+        "包",
+        "鞋子",
+        "医院"
+      ],
+      "explanation": "薬を飲んでください。（请吃药。）",
+      "category": "日语",
+      "reading": "kusuri",
+      "example": "薬を飲んでください。（请吃药。）"
+    },
+    {
+      "term": "かばん",
+      "meaning": "包",
+      "question": "「かばん」（kaban）是什么意思？",
+      "answer": "包",
+      "distractors": [
+        "鞋子",
+        "衣服",
+        "药"
+      ],
+      "explanation": "かばんに本を入れます。（把书放进包里。）",
+      "category": "日语",
+      "reading": "kaban",
+      "example": "かばんに本を入れます。（把书放进包里。）"
+    },
+    {
+      "term": "くつ",
+      "meaning": "鞋子",
+      "question": "「くつ」（kutsu）是什么意思？",
+      "answer": "鞋子",
+      "distractors": [
+        "衣服",
+        "房间",
+        "包"
+      ],
+      "explanation": "新しいくつを買いました。（买了新鞋。）",
+      "category": "日语",
+      "reading": "kutsu",
+      "example": "新しいくつを買いました。（买了新鞋。）"
+    },
+    {
+      "term": "ふく",
+      "meaning": "衣服",
+      "question": "「ふく」（fuku）是什么意思？",
+      "answer": "衣服",
+      "distractors": [
+        "房间",
+        "窗户",
+        "鞋子"
+      ],
+      "explanation": "服を着替えます。（换衣服。）",
+      "category": "日语",
+      "reading": "fuku",
+      "example": "服を着替えます。（换衣服。）"
+    },
+    {
+      "term": "へや",
+      "meaning": "房间",
+      "question": "「へや」（heya）是什么意思？",
+      "answer": "房间",
+      "distractors": [
+        "窗户",
+        "钥匙",
+        "衣服"
+      ],
+      "explanation": "部屋を掃除します。（打扫房间。）",
+      "category": "日语",
+      "reading": "heya",
+      "example": "部屋を掃除します。（打扫房间。）"
+    },
+    {
+      "term": "まど",
+      "meaning": "窗户",
+      "question": "「まど」（mado）是什么意思？",
+      "answer": "窗户",
+      "distractors": [
+        "钥匙",
+        "钱包",
+        "房间"
+      ],
+      "explanation": "窓を開けてください。（请打开窗户。）",
+      "category": "日语",
+      "reading": "mado",
+      "example": "窓を開けてください。（请打开窗户。）"
+    },
+    {
+      "term": "かぎ",
+      "meaning": "钥匙",
+      "question": "「かぎ」（kagi）是什么意思？",
+      "answer": "钥匙",
+      "distractors": [
+        "钱包",
+        "钱",
+        "窗户"
+      ],
+      "explanation": "かぎを忘れました。（忘带钥匙了。）",
+      "category": "日语",
+      "reading": "kagi",
+      "example": "かぎを忘れました。（忘带钥匙了。）"
+    },
+    {
+      "term": "さいふ",
+      "meaning": "钱包",
+      "question": "「さいふ」（saifu）是什么意思？",
+      "answer": "钱包",
+      "distractors": [
+        "钱",
+        "车票",
+        "钥匙"
+      ],
+      "explanation": "さいふの中にお金があります。（钱包里有钱。）",
+      "category": "日语",
+      "reading": "saifu",
+      "example": "さいふの中にお金があります。（钱包里有钱。）"
+    },
+    {
+      "term": "おかね",
+      "meaning": "钱",
+      "question": "「おかね」（okane）是什么意思？",
+      "answer": "钱",
+      "distractors": [
+        "车票",
+        "地图",
+        "钱包"
+      ],
+      "explanation": "お金を払います。（付钱。）",
+      "category": "日语",
+      "reading": "okane",
+      "example": "お金を払います。（付钱。）"
+    },
+    {
+      "term": "きっぷ",
+      "meaning": "车票",
+      "question": "「きっぷ」（kippu）是什么意思？",
+      "answer": "车票",
+      "distractors": [
+        "地图",
+        "工作",
+        "钱"
+      ],
+      "explanation": "きっぷを二枚ください。（请给我两张车票。）",
+      "category": "日语",
+      "reading": "kippu",
+      "example": "きっぷを二枚ください。（请给我两张车票。）"
+    },
+    {
+      "term": "ちず",
+      "meaning": "地图",
+      "question": "「ちず」（chizu）是什么意思？",
+      "answer": "地图",
+      "distractors": [
+        "工作",
+        "会议",
+        "车票"
+      ],
+      "explanation": "地図を見て道を確認します。（看地图确认路线。）",
+      "category": "日语",
+      "reading": "chizu",
+      "example": "地図を見て道を確認します。（看地图确认路线。）"
+    },
+    {
+      "term": "しごと",
+      "meaning": "工作",
+      "question": "「しごと」（shigoto）是什么意思？",
+      "answer": "工作",
+      "distractors": [
+        "会议",
+        "资料",
+        "地图"
+      ],
+      "explanation": "仕事は九時に始まります。（工作九点开始。）",
+      "category": "日语",
+      "reading": "shigoto",
+      "example": "仕事は九時に始まります。（工作九点开始。）"
+    },
+    {
+      "term": "かいぎ",
+      "meaning": "会议",
+      "question": "「かいぎ」（kaigi）是什么意思？",
+      "answer": "会议",
+      "distractors": [
+        "资料",
+        "计划；预定",
+        "工作"
+      ],
+      "explanation": "会議は三時からです。（会议从三点开始。）",
+      "category": "日语",
+      "reading": "kaigi",
+      "example": "会議は三時からです。（会议从三点开始。）"
+    },
+    {
+      "term": "しりょう",
+      "meaning": "资料",
+      "question": "「しりょう」（shiryou）是什么意思？",
+      "answer": "资料",
+      "distractors": [
+        "计划；预定",
+        "时间",
+        "会议"
+      ],
+      "explanation": "資料を送ってください。（请发送资料。）",
+      "category": "日语",
+      "reading": "shiryou",
+      "example": "資料を送ってください。（请发送资料。）"
+    },
+    {
+      "term": "よてい",
+      "meaning": "计划；预定",
+      "question": "「よてい」（yotei）是什么意思？",
+      "answer": "计划；预定",
+      "distractors": [
+        "时间",
+        "场所；地点",
+        "资料"
+      ],
+      "explanation": "明日の予定を確認します。（确认明天的计划。）",
+      "category": "日语",
+      "reading": "yotei",
+      "example": "明日の予定を確認します。（确认明天的计划。）"
+    },
+    {
+      "term": "じかん",
+      "meaning": "时间",
+      "question": "「じかん」（jikan）是什么意思？",
+      "answer": "时间",
+      "distractors": [
+        "场所；地点",
+        "道路",
+        "计划；预定"
+      ],
+      "explanation": "時間がありますか？（有时间吗？）",
+      "category": "日语",
+      "reading": "jikan",
+      "example": "時間がありますか？（有时间吗？）"
+    },
+    {
+      "term": "ばしょ",
+      "meaning": "场所；地点",
+      "question": "「ばしょ」（basho）是什么意思？",
+      "answer": "场所；地点",
+      "distractors": [
+        "道路",
+        "桥",
+        "时间"
+      ],
+      "explanation": "待ち合わせの場所を決めます。（决定碰头地点。）",
+      "category": "日语",
+      "reading": "basho",
+      "example": "待ち合わせの場所を決めます。（决定碰头地点。）"
+    },
+    {
+      "term": "みち",
+      "meaning": "道路",
+      "question": "「みち」（michi）是什么意思？",
+      "answer": "道路",
+      "distractors": [
+        "桥",
+        "森林",
+        "场所；地点"
+      ],
+      "explanation": "この道をまっすぐ行きます。（沿这条路直走。）",
+      "category": "日语",
+      "reading": "michi",
+      "example": "この道をまっすぐ行きます。（沿这条路直走。）"
+    },
+    {
+      "term": "はし",
+      "meaning": "桥",
+      "question": "「はし」（hashi）是什么意思？",
+      "answer": "桥",
+      "distractors": [
+        "森林",
+        "河流",
+        "道路"
+      ],
+      "explanation": "橋を渡ります。（过桥。）",
+      "category": "日语",
+      "reading": "hashi",
+      "example": "橋を渡ります。（过桥。）"
+    },
+    {
+      "term": "もり",
+      "meaning": "森林",
+      "question": "「もり」（mori）是什么意思？",
+      "answer": "森林",
+      "distractors": [
+        "河流",
+        "岛屿",
+        "桥"
+      ],
+      "explanation": "森を散歩します。（在森林里散步。）",
+      "category": "日语",
+      "reading": "mori",
+      "example": "森を散歩します。（在森林里散步。）"
+    },
+    {
+      "term": "かわ",
+      "meaning": "河流",
+      "question": "「かわ」（kawa）是什么意思？",
+      "answer": "河流",
+      "distractors": [
+        "岛屿",
+        "雪",
+        "森林"
+      ],
+      "explanation": "川の水は冷たいです。（河水很凉。）",
+      "category": "日语",
+      "reading": "kawa",
+      "example": "川の水は冷たいです。（河水很凉。）"
+    },
+    {
+      "term": "しま",
+      "meaning": "岛屿",
+      "question": "「しま」（shima）是什么意思？",
+      "answer": "岛屿",
+      "distractors": [
+        "雪",
+        "云",
+        "河流"
+      ],
+      "explanation": "島へ船で行きます。（坐船去岛上。）",
+      "category": "日语",
+      "reading": "shima",
+      "example": "島へ船で行きます。（坐船去岛上。）"
+    },
+    {
+      "term": "ゆき",
+      "meaning": "雪",
+      "question": "「ゆき」（yuki）是什么意思？",
+      "answer": "雪",
+      "distractors": [
+        "云",
+        "狗",
+        "岛屿"
+      ],
+      "explanation": "雪が降っています。（正在下雪。）",
+      "category": "日语",
+      "reading": "yuki",
+      "example": "雪が降っています。（正在下雪。）"
+    },
+    {
+      "term": "くも",
+      "meaning": "云",
+      "question": "「くも」（kumo）是什么意思？",
+      "answer": "云",
+      "distractors": [
+        "狗",
+        "马",
+        "雪"
+      ],
+      "explanation": "空に雲があります。（天上有云。）",
+      "category": "日语",
+      "reading": "kumo",
+      "example": "空に雲があります。（天上有云。）"
+    },
+    {
+      "term": "いぬ",
+      "meaning": "狗",
+      "question": "「いぬ」（inu）是什么意思？",
+      "answer": "狗",
+      "distractors": [
+        "马",
+        "云",
+        "雪"
+      ],
+      "explanation": "犬と散歩します。（和狗散步。）",
+      "category": "日语",
+      "reading": "inu",
+      "example": "犬と散歩します。（和狗散步。）"
+    },
+    {
+      "term": "うま",
+      "meaning": "马",
+      "question": "「うま」（uma）是什么意思？",
+      "answer": "马",
+      "distractors": [
+        "狗",
+        "云",
+        "雪"
+      ],
+      "explanation": "馬が走っています。（马在奔跑。）",
+      "category": "日语",
+      "reading": "uma",
+      "example": "馬が走っています。（马在奔跑。）"
+    }
+  ],
+  "ko": [
+    {
+      "term": "오늘",
+      "meaning": "今天",
+      "question": "「오늘」（oneul）是什么意思？",
+      "answer": "今天",
+      "distractors": [
+        "明天",
+        "昨天",
+        "车站"
+      ],
+      "explanation": "오늘은 날씨가 좋아요.（今天天气很好。）",
+      "category": "韩语",
+      "reading": "oneul",
+      "example": "오늘은 날씨가 좋아요.（今天天气很好。）"
+    },
+    {
+      "term": "내일",
+      "meaning": "明天",
+      "question": "「내일」（naeil）是什么意思？",
+      "answer": "明天",
+      "distractors": [
+        "昨天",
+        "车站",
+        "今天"
+      ],
+      "explanation": "내일 만나요.（明天见。）",
+      "category": "韩语",
+      "reading": "naeil",
+      "example": "내일 만나요.（明天见。）"
+    },
+    {
+      "term": "어제",
+      "meaning": "昨天",
+      "question": "「어제」（eoje）是什么意思？",
+      "answer": "昨天",
+      "distractors": [
+        "车站",
+        "机场",
+        "明天"
+      ],
+      "explanation": "어제 비가 왔어요.（昨天下雨了。）",
+      "category": "韩语",
+      "reading": "eoje",
+      "example": "어제 비가 왔어요.（昨天下雨了。）"
+    },
+    {
+      "term": "역",
+      "meaning": "车站",
+      "question": "「역」（yeok）是什么意思？",
+      "answer": "车站",
+      "distractors": [
+        "机场",
+        "医院",
+        "昨天"
+      ],
+      "explanation": "역이 가까워요.（车站很近。）",
+      "category": "韩语",
+      "reading": "yeok",
+      "example": "역이 가까워요.（车站很近。）"
+    },
+    {
+      "term": "공항",
+      "meaning": "机场",
+      "question": "「공항」（gonghang）是什么意思？",
+      "answer": "机场",
+      "distractors": [
+        "医院",
+        "药",
+        "车站"
+      ],
+      "explanation": "공항으로 버스를 타요.（坐公交去机场。）",
+      "category": "韩语",
+      "reading": "gonghang",
+      "example": "공항으로 버스를 타요.（坐公交去机场。）"
+    },
+    {
+      "term": "병원",
+      "meaning": "医院",
+      "question": "「병원」（byeongwon）是什么意思？",
+      "answer": "医院",
+      "distractors": [
+        "药",
+        "包",
+        "机场"
+      ],
+      "explanation": "병원에 가요.（去医院。）",
+      "category": "韩语",
+      "reading": "byeongwon",
+      "example": "병원에 가요.（去医院。）"
+    },
+    {
+      "term": "약",
+      "meaning": "药",
+      "question": "「약」（yak）是什么意思？",
+      "answer": "药",
+      "distractors": [
+        "包",
+        "鞋子",
+        "医院"
+      ],
+      "explanation": "약을 먹어요.（吃药。）",
+      "category": "韩语",
+      "reading": "yak",
+      "example": "약을 먹어요.（吃药。）"
+    },
+    {
+      "term": "가방",
+      "meaning": "包",
+      "question": "「가방」（gabang）是什么意思？",
+      "answer": "包",
+      "distractors": [
+        "鞋子",
+        "衣服",
+        "药"
+      ],
+      "explanation": "가방에 책을 넣어요.（把书放进包里。）",
+      "category": "韩语",
+      "reading": "gabang",
+      "example": "가방에 책을 넣어요.（把书放进包里。）"
+    },
+    {
+      "term": "신발",
+      "meaning": "鞋子",
+      "question": "「신발」（sinbal）是什么意思？",
+      "answer": "鞋子",
+      "distractors": [
+        "衣服",
+        "房间",
+        "包"
+      ],
+      "explanation": "새 신발을 샀어요.（买了新鞋。）",
+      "category": "韩语",
+      "reading": "sinbal",
+      "example": "새 신발을 샀어요.（买了新鞋。）"
+    },
+    {
+      "term": "옷",
+      "meaning": "衣服",
+      "question": "「옷」（ot）是什么意思？",
+      "answer": "衣服",
+      "distractors": [
+        "房间",
+        "钥匙",
+        "鞋子"
+      ],
+      "explanation": "옷을 갈아입어요.（换衣服。）",
+      "category": "韩语",
+      "reading": "ot",
+      "example": "옷을 갈아입어요.（换衣服。）"
+    },
+    {
+      "term": "방",
+      "meaning": "房间",
+      "question": "「방」（bang）是什么意思？",
+      "answer": "房间",
+      "distractors": [
+        "钥匙",
+        "钱包",
+        "衣服"
+      ],
+      "explanation": "방을 청소해요.（打扫房间。）",
+      "category": "韩语",
+      "reading": "bang",
+      "example": "방을 청소해요.（打扫房间。）"
+    },
+    {
+      "term": "열쇠",
+      "meaning": "钥匙",
+      "question": "「열쇠」（yeolsoe）是什么意思？",
+      "answer": "钥匙",
+      "distractors": [
+        "钱包",
+        "钱",
+        "房间"
+      ],
+      "explanation": "열쇠를 잊었어요.（忘带钥匙了。）",
+      "category": "韩语",
+      "reading": "yeolsoe",
+      "example": "열쇠를 잊었어요.（忘带钥匙了。）"
+    },
+    {
+      "term": "지갑",
+      "meaning": "钱包",
+      "question": "「지갑」（jigap）是什么意思？",
+      "answer": "钱包",
+      "distractors": [
+        "钱",
+        "票",
+        "钥匙"
+      ],
+      "explanation": "지갑 안에 돈이 있어요.（钱包里有钱。）",
+      "category": "韩语",
+      "reading": "jigap",
+      "example": "지갑 안에 돈이 있어요.（钱包里有钱。）"
+    },
+    {
+      "term": "돈",
+      "meaning": "钱",
+      "question": "「돈」（don）是什么意思？",
+      "answer": "钱",
+      "distractors": [
+        "票",
+        "地图",
+        "钱包"
+      ],
+      "explanation": "돈을 내요.（付钱。）",
+      "category": "韩语",
+      "reading": "don",
+      "example": "돈을 내요.（付钱。）"
+    },
+    {
+      "term": "표",
+      "meaning": "票",
+      "question": "「표」（pyo）是什么意思？",
+      "answer": "票",
+      "distractors": [
+        "地图",
+        "工作；事情",
+        "钱"
+      ],
+      "explanation": "표 두 장 주세요.（请给我两张票。）",
+      "category": "韩语",
+      "reading": "pyo",
+      "example": "표 두 장 주세요.（请给我两张票。）"
+    },
+    {
+      "term": "지도",
+      "meaning": "地图",
+      "question": "「지도」（jido）是什么意思？",
+      "answer": "地图",
+      "distractors": [
+        "工作；事情",
+        "会议",
+        "票"
+      ],
+      "explanation": "지도를 보고 길을 찾아요.（看地图找路。）",
+      "category": "韩语",
+      "reading": "jido",
+      "example": "지도를 보고 길을 찾아요.（看地图找路。）"
+    },
+    {
+      "term": "일",
+      "meaning": "工作；事情",
+      "question": "「일」（il）是什么意思？",
+      "answer": "工作；事情",
+      "distractors": [
+        "会议",
+        "资料",
+        "地图"
+      ],
+      "explanation": "일이 아홉 시에 시작해요.（工作九点开始。）",
+      "category": "韩语",
+      "reading": "il",
+      "example": "일이 아홉 시에 시작해요.（工作九点开始。）"
+    },
+    {
+      "term": "회의",
+      "meaning": "会议",
+      "question": "「회의」（hoeui）是什么意思？",
+      "answer": "会议",
+      "distractors": [
+        "资料",
+        "约定；约会",
+        "工作；事情"
+      ],
+      "explanation": "회의는 세 시부터예요.（会议从三点开始。）",
+      "category": "韩语",
+      "reading": "hoeui",
+      "example": "회의는 세 시부터예요.（会议从三点开始。）"
+    },
+    {
+      "term": "자료",
+      "meaning": "资料",
+      "question": "「자료」（jaryo）是什么意思？",
+      "answer": "资料",
+      "distractors": [
+        "约定；约会",
+        "时间",
+        "会议"
+      ],
+      "explanation": "자료를 보내 주세요.（请发送资料。）",
+      "category": "韩语",
+      "reading": "jaryo",
+      "example": "자료를 보내 주세요.（请发送资料。）"
+    },
+    {
+      "term": "약속",
+      "meaning": "约定；约会",
+      "question": "「약속」（yaksok）是什么意思？",
+      "answer": "约定；约会",
+      "distractors": [
+        "时间",
+        "场所；地点",
+        "资料"
+      ],
+      "explanation": "내일 약속이 있어요.（明天有约。）",
+      "category": "韩语",
+      "reading": "yaksok",
+      "example": "내일 약속이 있어요.（明天有约。）"
+    },
+    {
+      "term": "시간",
+      "meaning": "时间",
+      "question": "「시간」（sigan）是什么意思？",
+      "answer": "时间",
+      "distractors": [
+        "场所；地点",
+        "道路",
+        "约定；约会"
+      ],
+      "explanation": "시간이 있어요?（有时间吗？）",
+      "category": "韩语",
+      "reading": "sigan",
+      "example": "시간이 있어요?（有时间吗？）"
+    },
+    {
+      "term": "장소",
+      "meaning": "场所；地点",
+      "question": "「장소」（jangso）是什么意思？",
+      "answer": "场所；地点",
+      "distractors": [
+        "道路",
+        "桥",
+        "时间"
+      ],
+      "explanation": "만날 장소를 정해요.（决定碰头地点。）",
+      "category": "韩语",
+      "reading": "jangso",
+      "example": "만날 장소를 정해요.（决定碰头地点。）"
+    },
+    {
+      "term": "길",
+      "meaning": "道路",
+      "question": "「길」（gil）是什么意思？",
+      "answer": "道路",
+      "distractors": [
+        "桥",
+        "森林",
+        "场所；地点"
+      ],
+      "explanation": "이 길로 쭉 가세요.（沿这条路直走。）",
+      "category": "韩语",
+      "reading": "gil",
+      "example": "이 길로 쭉 가세요.（沿这条路直走。）"
+    },
+    {
+      "term": "다리",
+      "meaning": "桥",
+      "question": "「다리」（dari）是什么意思？",
+      "answer": "桥",
+      "distractors": [
+        "森林",
+        "河流",
+        "道路"
+      ],
+      "explanation": "다리를 건너요.（过桥。）",
+      "category": "韩语",
+      "reading": "dari",
+      "example": "다리를 건너요.（过桥。）"
+    },
+    {
+      "term": "숲",
+      "meaning": "森林",
+      "question": "「숲」（sup）是什么意思？",
+      "answer": "森林",
+      "distractors": [
+        "河流",
+        "岛屿",
+        "桥"
+      ],
+      "explanation": "숲에서 산책해요.（在森林里散步。）",
+      "category": "韩语",
+      "reading": "sup",
+      "example": "숲에서 산책해요.（在森林里散步。）"
+    },
+    {
+      "term": "강",
+      "meaning": "河流",
+      "question": "「강」（gang）是什么意思？",
+      "answer": "河流",
+      "distractors": [
+        "岛屿",
+        "雪",
+        "森林"
+      ],
+      "explanation": "강물이 차가워요.（河水很凉。）",
+      "category": "韩语",
+      "reading": "gang",
+      "example": "강물이 차가워요.（河水很凉。）"
+    },
+    {
+      "term": "섬",
+      "meaning": "岛屿",
+      "question": "「섬」（seom）是什么意思？",
+      "answer": "岛屿",
+      "distractors": [
+        "雪",
+        "云",
+        "河流"
+      ],
+      "explanation": "섬으로 배를 타고 가요.（坐船去岛上。）",
+      "category": "韩语",
+      "reading": "seom",
+      "example": "섬으로 배를 타고 가요.（坐船去岛上。）"
+    },
+    {
+      "term": "눈",
+      "meaning": "雪",
+      "question": "「눈」（nun）是什么意思？",
+      "answer": "雪",
+      "distractors": [
+        "云",
+        "狗",
+        "岛屿"
+      ],
+      "explanation": "눈이 와요.（下雪了。）",
+      "category": "韩语",
+      "reading": "nun",
+      "example": "눈이 와요.（下雪了。）"
+    },
+    {
+      "term": "구름",
+      "meaning": "云",
+      "question": "「구름」（gureum）是什么意思？",
+      "answer": "云",
+      "distractors": [
+        "狗",
+        "马",
+        "雪"
+      ],
+      "explanation": "하늘에 구름이 있어요.（天上有云。）",
+      "category": "韩语",
+      "reading": "gureum",
+      "example": "하늘에 구름이 있어요.（天上有云。）"
+    },
+    {
+      "term": "개",
+      "meaning": "狗",
+      "question": "「개」（gae）是什么意思？",
+      "answer": "狗",
+      "distractors": [
+        "马",
+        "食物",
+        "云"
+      ],
+      "explanation": "개와 산책해요.（和狗散步。）",
+      "category": "韩语",
+      "reading": "gae",
+      "example": "개와 산책해요.（和狗散步。）"
+    },
+    {
+      "term": "말",
+      "meaning": "马",
+      "question": "「말」（mal）是什么意思？",
+      "answer": "马",
+      "distractors": [
+        "食物",
+        "市场",
+        "狗"
+      ],
+      "explanation": "말이 달려요.（马在奔跑。）",
+      "category": "韩语",
+      "reading": "mal",
+      "example": "말이 달려요.（马在奔跑。）"
+    },
+    {
+      "term": "음식",
+      "meaning": "食物",
+      "question": "「음식」（eumsik）是什么意思？",
+      "answer": "食物",
+      "distractors": [
+        "市场",
+        "酒店",
+        "马"
+      ],
+      "explanation": "음식이 맛있어요.（食物很好吃。）",
+      "category": "韩语",
+      "reading": "eumsik",
+      "example": "음식이 맛있어요.（食物很好吃。）"
+    },
+    {
+      "term": "시장",
+      "meaning": "市场",
+      "question": "「시장」（sijang）是什么意思？",
+      "answer": "市场",
+      "distractors": [
+        "酒店",
+        "天气",
+        "食物"
+      ],
+      "explanation": "시장에서 과일을 사요.（在市场买水果。）",
+      "category": "韩语",
+      "reading": "sijang",
+      "example": "시장에서 과일을 사요.（在市场买水果。）"
+    },
+    {
+      "term": "호텔",
+      "meaning": "酒店",
+      "question": "「호텔」（hotel）是什么意思？",
+      "answer": "酒店",
+      "distractors": [
+        "天气",
+        "市场",
+        "食物"
+      ],
+      "explanation": "호텔에 묵어요.（住酒店。）",
+      "category": "韩语",
+      "reading": "hotel",
+      "example": "호텔에 묵어요.（住酒店。）"
+    },
+    {
+      "term": "날씨",
+      "meaning": "天气",
+      "question": "「날씨」（nalssi）是什么意思？",
+      "answer": "天气",
+      "distractors": [
+        "酒店",
+        "市场",
+        "食物"
+      ],
+      "explanation": "오늘 날씨가 맑아요.（今天天气晴朗。）",
+      "category": "韩语",
+      "reading": "nalssi",
+      "example": "오늘 날씨가 맑아요.（今天天气晴朗。）"
+    }
+  ],
+  "fr": [
+    {
+      "term": "demain",
+      "meaning": "明天",
+      "question": "「demain」（/də.mɛ̃/）是什么意思？",
+      "answer": "明天",
+      "distractors": [
+        "昨天",
+        "车站",
+        "机场"
+      ],
+      "explanation": "Demain, je travaille.（明天我工作。）",
+      "category": "法语",
+      "reading": "/də.mɛ̃/",
+      "example": "Demain, je travaille.（明天我工作。）"
+    },
+    {
+      "term": "hier",
+      "meaning": "昨天",
+      "question": "「hier」（/jɛʁ/）是什么意思？",
+      "answer": "昨天",
+      "distractors": [
+        "车站",
+        "机场",
+        "明天"
+      ],
+      "explanation": "Hier, il a plu.（昨天下雨了。）",
+      "category": "法语",
+      "reading": "/jɛʁ/",
+      "example": "Hier, il a plu.（昨天下雨了。）"
+    },
+    {
+      "term": "gare",
+      "meaning": "车站",
+      "question": "「gare」（/ɡaʁ/）是什么意思？",
+      "answer": "车站",
+      "distractors": [
+        "机场",
+        "医院",
+        "昨天"
+      ],
+      "explanation": "La gare est proche.（车站很近。）",
+      "category": "法语",
+      "reading": "/ɡaʁ/",
+      "example": "La gare est proche.（车站很近。）"
+    },
+    {
+      "term": "aéroport",
+      "meaning": "机场",
+      "question": "「aéroport」（/a.e.ʁɔ.pɔʁ/）是什么意思？",
+      "answer": "机场",
+      "distractors": [
+        "医院",
+        "药",
+        "车站"
+      ],
+      "explanation": "Je vais à l'aéroport.（我去机场。）",
+      "category": "法语",
+      "reading": "/a.e.ʁɔ.pɔʁ/",
+      "example": "Je vais à l'aéroport.（我去机场。）"
+    },
+    {
+      "term": "hôpital",
+      "meaning": "医院",
+      "question": "「hôpital」（/ɔ.pi.tal/）是什么意思？",
+      "answer": "医院",
+      "distractors": [
+        "药",
+        "包",
+        "机场"
+      ],
+      "explanation": "Il va à l'hôpital.（他去医院。）",
+      "category": "法语",
+      "reading": "/ɔ.pi.tal/",
+      "example": "Il va à l'hôpital.（他去医院。）"
+    },
+    {
+      "term": "médicament",
+      "meaning": "药",
+      "question": "「médicament」（/me.di.ka.mɑ̃/）是什么意思？",
+      "answer": "药",
+      "distractors": [
+        "包",
+        "鞋子",
+        "医院"
+      ],
+      "explanation": "Prenez ce médicament.（请服这种药。）",
+      "category": "法语",
+      "reading": "/me.di.ka.mɑ̃/",
+      "example": "Prenez ce médicament.（请服这种药。）"
+    },
+    {
+      "term": "sac",
+      "meaning": "包",
+      "question": "「sac」（/sak/）是什么意思？",
+      "answer": "包",
+      "distractors": [
+        "鞋子",
+        "衣服",
+        "药"
+      ],
+      "explanation": "Le livre est dans le sac.（书在包里。）",
+      "category": "法语",
+      "reading": "/sak/",
+      "example": "Le livre est dans le sac.（书在包里。）"
+    },
+    {
+      "term": "chaussures",
+      "meaning": "鞋子",
+      "question": "「chaussures」（/ʃo.syʁ/）是什么意思？",
+      "answer": "鞋子",
+      "distractors": [
+        "衣服",
+        "房间",
+        "包"
+      ],
+      "explanation": "J'ai acheté de nouvelles chaussures.（我买了新鞋。）",
+      "category": "法语",
+      "reading": "/ʃo.syʁ/",
+      "example": "J'ai acheté de nouvelles chaussures.（我买了新鞋。）"
+    },
+    {
+      "term": "vêtements",
+      "meaning": "衣服",
+      "question": "「vêtements」（/vɛt.mɑ̃/）是什么意思？",
+      "answer": "衣服",
+      "distractors": [
+        "房间",
+        "钥匙",
+        "鞋子"
+      ],
+      "explanation": "Je change de vêtements.（我换衣服。）",
+      "category": "法语",
+      "reading": "/vɛt.mɑ̃/",
+      "example": "Je change de vêtements.（我换衣服。）"
+    },
+    {
+      "term": "chambre",
+      "meaning": "房间",
+      "question": "「chambre」（/ʃɑ̃bʁ/）是什么意思？",
+      "answer": "房间",
+      "distractors": [
+        "钥匙",
+        "钱包",
+        "衣服"
+      ],
+      "explanation": "La chambre est propre.（房间很干净。）",
+      "category": "法语",
+      "reading": "/ʃɑ̃bʁ/",
+      "example": "La chambre est propre.（房间很干净。）"
+    },
+    {
+      "term": "clé",
+      "meaning": "钥匙",
+      "question": "「clé」（/kle/）是什么意思？",
+      "answer": "钥匙",
+      "distractors": [
+        "钱包",
+        "钱",
+        "房间"
+      ],
+      "explanation": "J'ai oublié ma clé.（我忘带钥匙了。）",
+      "category": "法语",
+      "reading": "/kle/",
+      "example": "J'ai oublié ma clé.（我忘带钥匙了。）"
+    },
+    {
+      "term": "portefeuille",
+      "meaning": "钱包",
+      "question": "「portefeuille」（/pɔʁ.tə.fœj/）是什么意思？",
+      "answer": "钱包",
+      "distractors": [
+        "钱",
+        "票",
+        "钥匙"
+      ],
+      "explanation": "L'argent est dans le portefeuille.（钱在钱包里。）",
+      "category": "法语",
+      "reading": "/pɔʁ.tə.fœj/",
+      "example": "L'argent est dans le portefeuille.（钱在钱包里。）"
+    },
+    {
+      "term": "argent",
+      "meaning": "钱",
+      "question": "「argent」（/aʁ.ʒɑ̃/）是什么意思？",
+      "answer": "钱",
+      "distractors": [
+        "票",
+        "地图；卡片",
+        "钱包"
+      ],
+      "explanation": "Je paie avec de l'argent.（我用现金付钱。）",
+      "category": "法语",
+      "reading": "/aʁ.ʒɑ̃/",
+      "example": "Je paie avec de l'argent.（我用现金付钱。）"
+    },
+    {
+      "term": "billet",
+      "meaning": "票",
+      "question": "「billet」（/bi.jɛ/）是什么意思？",
+      "answer": "票",
+      "distractors": [
+        "地图；卡片",
+        "工作",
+        "钱"
+      ],
+      "explanation": "Deux billets, s'il vous plaît.（请给我两张票。）",
+      "category": "法语",
+      "reading": "/bi.jɛ/",
+      "example": "Deux billets, s'il vous plaît.（请给我两张票。）"
+    },
+    {
+      "term": "carte",
+      "meaning": "地图；卡片",
+      "question": "「carte」（/kaʁt/）是什么意思？",
+      "answer": "地图；卡片",
+      "distractors": [
+        "工作",
+        "会议",
+        "票"
+      ],
+      "explanation": "Regarde la carte.（看地图。）",
+      "category": "法语",
+      "reading": "/kaʁt/",
+      "example": "Regarde la carte.（看地图。）"
+    },
+    {
+      "term": "travail",
+      "meaning": "工作",
+      "question": "「travail」（/tʁa.vaj/）是什么意思？",
+      "answer": "工作",
+      "distractors": [
+        "会议",
+        "文件；资料",
+        "地图；卡片"
+      ],
+      "explanation": "Le travail commence à neuf heures.（工作九点开始。）",
+      "category": "法语",
+      "reading": "/tʁa.vaj/",
+      "example": "Le travail commence à neuf heures.（工作九点开始。）"
+    },
+    {
+      "term": "réunion",
+      "meaning": "会议",
+      "question": "「réunion」（/ʁe.y.njɔ̃/）是什么意思？",
+      "answer": "会议",
+      "distractors": [
+        "文件；资料",
+        "预约；约会",
+        "工作"
+      ],
+      "explanation": "La réunion est à trois heures.（会议三点开始。）",
+      "category": "法语",
+      "reading": "/ʁe.y.njɔ̃/",
+      "example": "La réunion est à trois heures.（会议三点开始。）"
+    },
+    {
+      "term": "document",
+      "meaning": "文件；资料",
+      "question": "「document」（/dɔ.ky.mɑ̃/）是什么意思？",
+      "answer": "文件；资料",
+      "distractors": [
+        "预约；约会",
+        "时间",
+        "会议"
+      ],
+      "explanation": "Envoyez le document, s'il vous plaît.（请发送文件。）",
+      "category": "法语",
+      "reading": "/dɔ.ky.mɑ̃/",
+      "example": "Envoyez le document, s'il vous plaît.（请发送文件。）"
+    },
+    {
+      "term": "rendez-vous",
+      "meaning": "预约；约会",
+      "question": "「rendez-vous」（/ʁɑ̃.de.vu/）是什么意思？",
+      "answer": "预约；约会",
+      "distractors": [
+        "时间",
+        "场所；地点",
+        "文件；资料"
+      ],
+      "explanation": "J'ai un rendez-vous demain.（我明天有预约。）",
+      "category": "法语",
+      "reading": "/ʁɑ̃.de.vu/",
+      "example": "J'ai un rendez-vous demain.（我明天有预约。）"
+    },
+    {
+      "term": "temps",
+      "meaning": "时间",
+      "question": "「temps」（/tɑ̃/）是什么意思？",
+      "answer": "时间",
+      "distractors": [
+        "场所；地点",
+        "街道",
+        "预约；约会"
+      ],
+      "explanation": "Tu as du temps ?（你有时间吗？）",
+      "category": "法语",
+      "reading": "/tɑ̃/",
+      "example": "Tu as du temps ?（你有时间吗？）"
+    },
+    {
+      "term": "lieu",
+      "meaning": "场所；地点",
+      "question": "「lieu」（/ljø/）是什么意思？",
+      "answer": "场所；地点",
+      "distractors": [
+        "街道",
+        "桥",
+        "时间"
+      ],
+      "explanation": "Choisis un lieu de rendez-vous.（选一个碰头地点。）",
+      "category": "法语",
+      "reading": "/ljø/",
+      "example": "Choisis un lieu de rendez-vous.（选一个碰头地点。）"
+    },
+    {
+      "term": "rue",
+      "meaning": "街道",
+      "question": "「rue」（/ʁy/）是什么意思？",
+      "answer": "街道",
+      "distractors": [
+        "桥",
+        "森林",
+        "场所；地点"
+      ],
+      "explanation": "Traverse la rue.（过街道。）",
+      "category": "法语",
+      "reading": "/ʁy/",
+      "example": "Traverse la rue.（过街道。）"
+    },
+    {
+      "term": "pont",
+      "meaning": "桥",
+      "question": "「pont」（/pɔ̃/）是什么意思？",
+      "answer": "桥",
+      "distractors": [
+        "森林",
+        "河流",
+        "街道"
+      ],
+      "explanation": "Nous traversons le pont.（我们过桥。）",
+      "category": "法语",
+      "reading": "/pɔ̃/",
+      "example": "Nous traversons le pont.（我们过桥。）"
+    },
+    {
+      "term": "forêt",
+      "meaning": "森林",
+      "question": "「forêt」（/fɔ.ʁɛ/）是什么意思？",
+      "answer": "森林",
+      "distractors": [
+        "河流",
+        "岛屿",
+        "桥"
+      ],
+      "explanation": "Nous marchons dans la forêt.（我们在森林里散步。）",
+      "category": "法语",
+      "reading": "/fɔ.ʁɛ/",
+      "example": "Nous marchons dans la forêt.（我们在森林里散步。）"
+    },
+    {
+      "term": "rivière",
+      "meaning": "河流",
+      "question": "「rivière」（/ʁi.vjɛʁ/）是什么意思？",
+      "answer": "河流",
+      "distractors": [
+        "岛屿",
+        "雪",
+        "森林"
+      ],
+      "explanation": "L'eau de la rivière est froide.（河水很凉。）",
+      "category": "法语",
+      "reading": "/ʁi.vjɛʁ/",
+      "example": "L'eau de la rivière est froide.（河水很凉。）"
+    },
+    {
+      "term": "île",
+      "meaning": "岛屿",
+      "question": "「île」（/il/）是什么意思？",
+      "answer": "岛屿",
+      "distractors": [
+        "雪",
+        "云",
+        "河流"
+      ],
+      "explanation": "Nous allons sur l'île en bateau.（我们坐船去岛上。）",
+      "category": "法语",
+      "reading": "/il/",
+      "example": "Nous allons sur l'île en bateau.（我们坐船去岛上。）"
+    },
+    {
+      "term": "neige",
+      "meaning": "雪",
+      "question": "「neige」（/nɛʒ/）是什么意思？",
+      "answer": "雪",
+      "distractors": [
+        "云",
+        "狗",
+        "岛屿"
+      ],
+      "explanation": "Il y a de la neige.（有雪。）",
+      "category": "法语",
+      "reading": "/nɛʒ/",
+      "example": "Il y a de la neige.（有雪。）"
+    },
+    {
+      "term": "nuage",
+      "meaning": "云",
+      "question": "「nuage」（/nɥaʒ/）是什么意思？",
+      "answer": "云",
+      "distractors": [
+        "狗",
+        "马",
+        "雪"
+      ],
+      "explanation": "Il y a un nuage dans le ciel.（天上有一朵云。）",
+      "category": "法语",
+      "reading": "/nɥaʒ/",
+      "example": "Il y a un nuage dans le ciel.（天上有一朵云。）"
+    },
+    {
+      "term": "chien",
+      "meaning": "狗",
+      "question": "「chien」（/ʃjɛ̃/）是什么意思？",
+      "answer": "狗",
+      "distractors": [
+        "马",
+        "食物",
+        "云"
+      ],
+      "explanation": "Le chien court.（狗在奔跑。）",
+      "category": "法语",
+      "reading": "/ʃjɛ̃/",
+      "example": "Le chien court.（狗在奔跑。）"
+    },
+    {
+      "term": "cheval",
+      "meaning": "马",
+      "question": "「cheval」（/ʃə.val/）是什么意思？",
+      "answer": "马",
+      "distractors": [
+        "食物",
+        "市场",
+        "狗"
+      ],
+      "explanation": "Le cheval est grand.（这匹马很大。）",
+      "category": "法语",
+      "reading": "/ʃə.val/",
+      "example": "Le cheval est grand.（这匹马很大。）"
+    },
+    {
+      "term": "nourriture",
+      "meaning": "食物",
+      "question": "「nourriture」（/nu.ʁi.tyʁ/）是什么意思？",
+      "answer": "食物",
+      "distractors": [
+        "市场",
+        "酒店",
+        "马"
+      ],
+      "explanation": "La nourriture est délicieuse.（食物很好吃。）",
+      "category": "法语",
+      "reading": "/nu.ʁi.tyʁ/",
+      "example": "La nourriture est délicieuse.（食物很好吃。）"
+    },
+    {
+      "term": "marché",
+      "meaning": "市场",
+      "question": "「marché」（/maʁ.ʃe/）是什么意思？",
+      "answer": "市场",
+      "distractors": [
+        "酒店",
+        "天气预报",
+        "食物"
+      ],
+      "explanation": "J'achète des fruits au marché.（我在市场买水果。）",
+      "category": "法语",
+      "reading": "/maʁ.ʃe/",
+      "example": "J'achète des fruits au marché.（我在市场买水果。）"
+    },
+    {
+      "term": "hôtel",
+      "meaning": "酒店",
+      "question": "「hôtel」（/o.tɛl/）是什么意思？",
+      "answer": "酒店",
+      "distractors": [
+        "天气预报",
+        "城市",
+        "市场"
+      ],
+      "explanation": "Nous dormons à l'hôtel.（我们住酒店。）",
+      "category": "法语",
+      "reading": "/o.tɛl/",
+      "example": "Nous dormons à l'hôtel.（我们住酒店。）"
+    },
+    {
+      "term": "météo",
+      "meaning": "天气预报",
+      "question": "「météo」（/me.te.o/）是什么意思？",
+      "answer": "天气预报",
+      "distractors": [
+        "城市",
+        "酒店",
+        "市场"
+      ],
+      "explanation": "La météo annonce du soleil.（天气预报说晴天。）",
+      "category": "法语",
+      "reading": "/me.te.o/",
+      "example": "La météo annonce du soleil.（天气预报说晴天。）"
+    },
+    {
+      "term": "ville",
+      "meaning": "城市",
+      "question": "「ville」（/vil/）是什么意思？",
+      "answer": "城市",
+      "distractors": [
+        "天气预报",
+        "酒店",
+        "市场"
+      ],
+      "explanation": "Cette ville est grande.（这座城市很大。）",
+      "category": "法语",
+      "reading": "/vil/",
+      "example": "Cette ville est grande.（这座城市很大。）"
+    }
+  ],
+  "es": [
+    {
+      "term": "hoy",
+      "meaning": "今天",
+      "question": "「hoy」（/oi/）是什么意思？",
+      "answer": "今天",
+      "distractors": [
+        "昨天",
+        "车站",
+        "机场"
+      ],
+      "explanation": "Hoy hace sol.（今天阳光明媚。）",
+      "category": "西班牙语",
+      "reading": "/oi/",
+      "example": "Hoy hace sol.（今天阳光明媚。）"
+    },
+    {
+      "term": "ayer",
+      "meaning": "昨天",
+      "question": "「ayer」（/aˈʝeɾ/）是什么意思？",
+      "answer": "昨天",
+      "distractors": [
+        "车站",
+        "机场",
+        "今天"
+      ],
+      "explanation": "Ayer llovió.（昨天下雨了。）",
+      "category": "西班牙语",
+      "reading": "/aˈʝeɾ/",
+      "example": "Ayer llovió.（昨天下雨了。）"
+    },
+    {
+      "term": "estación",
+      "meaning": "车站",
+      "question": "「estación」（/estaˈθjon/）是什么意思？",
+      "answer": "车站",
+      "distractors": [
+        "机场",
+        "医院",
+        "昨天"
+      ],
+      "explanation": "La estación está cerca.（车站很近。）",
+      "category": "西班牙语",
+      "reading": "/estaˈθjon/",
+      "example": "La estación está cerca.（车站很近。）"
+    },
+    {
+      "term": "aeropuerto",
+      "meaning": "机场",
+      "question": "「aeropuerto」（/aeɾoˈpweɾto/）是什么意思？",
+      "answer": "机场",
+      "distractors": [
+        "医院",
+        "药",
+        "车站"
+      ],
+      "explanation": "Voy al aeropuerto.（我去机场。）",
+      "category": "西班牙语",
+      "reading": "/aeɾoˈpweɾto/",
+      "example": "Voy al aeropuerto.（我去机场。）"
+    },
+    {
+      "term": "hospital",
+      "meaning": "医院",
+      "question": "「hospital」（/ospiˈtal/）是什么意思？",
+      "answer": "医院",
+      "distractors": [
+        "药",
+        "包；袋子",
+        "机场"
+      ],
+      "explanation": "Va al hospital.（他去医院。）",
+      "category": "西班牙语",
+      "reading": "/ospiˈtal/",
+      "example": "Va al hospital.（他去医院。）"
+    },
+    {
+      "term": "medicina",
+      "meaning": "药",
+      "question": "「medicina」（/meðiˈθina/）是什么意思？",
+      "answer": "药",
+      "distractors": [
+        "包；袋子",
+        "鞋子",
+        "医院"
+      ],
+      "explanation": "Toma esta medicina.（服这种药。）",
+      "category": "西班牙语",
+      "reading": "/meðiˈθina/",
+      "example": "Toma esta medicina.（服这种药。）"
+    },
+    {
+      "term": "bolsa",
+      "meaning": "包；袋子",
+      "question": "「bolsa」（/ˈbolsa/）是什么意思？",
+      "answer": "包；袋子",
+      "distractors": [
+        "鞋子",
+        "衣服",
+        "药"
+      ],
+      "explanation": "El libro está en la bolsa.（书在袋子里。）",
+      "category": "西班牙语",
+      "reading": "/ˈbolsa/",
+      "example": "El libro está en la bolsa.（书在袋子里。）"
+    },
+    {
+      "term": "zapatos",
+      "meaning": "鞋子",
+      "question": "「zapatos」（/θaˈpatos/）是什么意思？",
+      "answer": "鞋子",
+      "distractors": [
+        "衣服",
+        "房间",
+        "包；袋子"
+      ],
+      "explanation": "Compré zapatos nuevos.（我买了新鞋。）",
+      "category": "西班牙语",
+      "reading": "/θaˈpatos/",
+      "example": "Compré zapatos nuevos.（我买了新鞋。）"
+    },
+    {
+      "term": "ropa",
+      "meaning": "衣服",
+      "question": "「ropa」（/ˈropa/）是什么意思？",
+      "answer": "衣服",
+      "distractors": [
+        "房间",
+        "钥匙",
+        "鞋子"
+      ],
+      "explanation": "Me cambio de ropa.（我换衣服。）",
+      "category": "西班牙语",
+      "reading": "/ˈropa/",
+      "example": "Me cambio de ropa.（我换衣服。）"
+    },
+    {
+      "term": "habitación",
+      "meaning": "房间",
+      "question": "「habitación」（/aβitaˈθjon/）是什么意思？",
+      "answer": "房间",
+      "distractors": [
+        "钥匙",
+        "钱包",
+        "衣服"
+      ],
+      "explanation": "La habitación está limpia.（房间很干净。）",
+      "category": "西班牙语",
+      "reading": "/aβitaˈθjon/",
+      "example": "La habitación está limpia.（房间很干净。）"
+    },
+    {
+      "term": "llave",
+      "meaning": "钥匙",
+      "question": "「llave」（/ˈʝaβe/）是什么意思？",
+      "answer": "钥匙",
+      "distractors": [
+        "钱包",
+        "钱",
+        "房间"
+      ],
+      "explanation": "Olvidé mi llave.（我忘带钥匙了。）",
+      "category": "西班牙语",
+      "reading": "/ˈʝaβe/",
+      "example": "Olvidé mi llave.（我忘带钥匙了。）"
+    },
+    {
+      "term": "cartera",
+      "meaning": "钱包",
+      "question": "「cartera」（/kaɾˈteɾa/）是什么意思？",
+      "answer": "钱包",
+      "distractors": [
+        "钱",
+        "票；钞票",
+        "钥匙"
+      ],
+      "explanation": "El dinero está en la cartera.（钱在钱包里。）",
+      "category": "西班牙语",
+      "reading": "/kaɾˈteɾa/",
+      "example": "El dinero está en la cartera.（钱在钱包里。）"
+    },
+    {
+      "term": "dinero",
+      "meaning": "钱",
+      "question": "「dinero」（/diˈneɾo/）是什么意思？",
+      "answer": "钱",
+      "distractors": [
+        "票；钞票",
+        "地图",
+        "钱包"
+      ],
+      "explanation": "Pago con dinero.（我付现金。）",
+      "category": "西班牙语",
+      "reading": "/diˈneɾo/",
+      "example": "Pago con dinero.（我付现金。）"
+    },
+    {
+      "term": "billete",
+      "meaning": "票；钞票",
+      "question": "「billete」（/biˈʝete/）是什么意思？",
+      "answer": "票；钞票",
+      "distractors": [
+        "地图",
+        "工作",
+        "钱"
+      ],
+      "explanation": "Dos billetes, por favor.（请给我两张票。）",
+      "category": "西班牙语",
+      "reading": "/biˈʝete/",
+      "example": "Dos billetes, por favor.（请给我两张票。）"
+    },
+    {
+      "term": "mapa",
+      "meaning": "地图",
+      "question": "「mapa」（/ˈmapa/）是什么意思？",
+      "answer": "地图",
+      "distractors": [
+        "工作",
+        "会议",
+        "票；钞票"
+      ],
+      "explanation": "Mira el mapa.（看地图。）",
+      "category": "西班牙语",
+      "reading": "/ˈmapa/",
+      "example": "Mira el mapa.（看地图。）"
+    },
+    {
+      "term": "trabajo",
+      "meaning": "工作",
+      "question": "「trabajo」（/tɾaˈβaxo/）是什么意思？",
+      "answer": "工作",
+      "distractors": [
+        "会议",
+        "文件；资料",
+        "地图"
+      ],
+      "explanation": "El trabajo empieza a las nueve.（工作九点开始。）",
+      "category": "西班牙语",
+      "reading": "/tɾaˈβaxo/",
+      "example": "El trabajo empieza a las nueve.（工作九点开始。）"
+    },
+    {
+      "term": "reunión",
+      "meaning": "会议",
+      "question": "「reunión」（/reuˈnjon/）是什么意思？",
+      "answer": "会议",
+      "distractors": [
+        "文件；资料",
+        "预约；约会",
+        "工作"
+      ],
+      "explanation": "La reunión es a las tres.（会议三点开始。）",
+      "category": "西班牙语",
+      "reading": "/reuˈnjon/",
+      "example": "La reunión es a las tres.（会议三点开始。）"
+    },
+    {
+      "term": "documento",
+      "meaning": "文件；资料",
+      "question": "「documento」（/dokuˈmento/）是什么意思？",
+      "answer": "文件；资料",
+      "distractors": [
+        "预约；约会",
+        "时间",
+        "会议"
+      ],
+      "explanation": "Envía el documento, por favor.（请发送文件。）",
+      "category": "西班牙语",
+      "reading": "/dokuˈmento/",
+      "example": "Envía el documento, por favor.（请发送文件。）"
+    },
+    {
+      "term": "cita",
+      "meaning": "预约；约会",
+      "question": "「cita」（/ˈθita/）是什么意思？",
+      "answer": "预约；约会",
+      "distractors": [
+        "时间",
+        "场所；地点",
+        "文件；资料"
+      ],
+      "explanation": "Tengo una cita mañana.（我明天有预约。）",
+      "category": "西班牙语",
+      "reading": "/ˈθita/",
+      "example": "Tengo una cita mañana.（我明天有预约。）"
+    },
+    {
+      "term": "tiempo",
+      "meaning": "时间",
+      "question": "「tiempo」（/ˈtjempo/）是什么意思？",
+      "answer": "时间",
+      "distractors": [
+        "场所；地点",
+        "街道",
+        "预约；约会"
+      ],
+      "explanation": "¿Tienes tiempo?（你有时间吗？）",
+      "category": "西班牙语",
+      "reading": "/ˈtjempo/",
+      "example": "¿Tienes tiempo?（你有时间吗？）"
+    },
+    {
+      "term": "lugar",
+      "meaning": "场所；地点",
+      "question": "「lugar」（/luˈɣaɾ/）是什么意思？",
+      "answer": "场所；地点",
+      "distractors": [
+        "街道",
+        "桥",
+        "时间"
+      ],
+      "explanation": "Elige un lugar para vernos.（选一个见面地点。）",
+      "category": "西班牙语",
+      "reading": "/luˈɣaɾ/",
+      "example": "Elige un lugar para vernos.（选一个见面地点。）"
+    },
+    {
+      "term": "calle",
+      "meaning": "街道",
+      "question": "「calle」（/ˈkaʝe/）是什么意思？",
+      "answer": "街道",
+      "distractors": [
+        "桥",
+        "森林",
+        "场所；地点"
+      ],
+      "explanation": "Cruza la calle.（过街道。）",
+      "category": "西班牙语",
+      "reading": "/ˈkaʝe/",
+      "example": "Cruza la calle.（过街道。）"
+    },
+    {
+      "term": "puente",
+      "meaning": "桥",
+      "question": "「puente」（/ˈpwente/）是什么意思？",
+      "answer": "桥",
+      "distractors": [
+        "森林",
+        "河流",
+        "街道"
+      ],
+      "explanation": "Cruzamos el puente.（我们过桥。）",
+      "category": "西班牙语",
+      "reading": "/ˈpwente/",
+      "example": "Cruzamos el puente.（我们过桥。）"
+    },
+    {
+      "term": "bosque",
+      "meaning": "森林",
+      "question": "「bosque」（/ˈboske/）是什么意思？",
+      "answer": "森林",
+      "distractors": [
+        "河流",
+        "岛屿",
+        "桥"
+      ],
+      "explanation": "Caminamos por el bosque.（我们在森林里散步。）",
+      "category": "西班牙语",
+      "reading": "/ˈboske/",
+      "example": "Caminamos por el bosque.（我们在森林里散步。）"
+    },
+    {
+      "term": "río",
+      "meaning": "河流",
+      "question": "「río」（/ˈrio/）是什么意思？",
+      "answer": "河流",
+      "distractors": [
+        "岛屿",
+        "雪",
+        "森林"
+      ],
+      "explanation": "El agua del río está fría.（河水很凉。）",
+      "category": "西班牙语",
+      "reading": "/ˈrio/",
+      "example": "El agua del río está fría.（河水很凉。）"
+    },
+    {
+      "term": "isla",
+      "meaning": "岛屿",
+      "question": "「isla」（/ˈisla/）是什么意思？",
+      "answer": "岛屿",
+      "distractors": [
+        "雪",
+        "云",
+        "河流"
+      ],
+      "explanation": "Vamos a la isla en barco.（我们坐船去岛上。）",
+      "category": "西班牙语",
+      "reading": "/ˈisla/",
+      "example": "Vamos a la isla en barco.（我们坐船去岛上。）"
+    },
+    {
+      "term": "nieve",
+      "meaning": "雪",
+      "question": "「nieve」（/ˈnjeβe/）是什么意思？",
+      "answer": "雪",
+      "distractors": [
+        "云",
+        "狗",
+        "岛屿"
+      ],
+      "explanation": "Hay nieve.（有雪。）",
+      "category": "西班牙语",
+      "reading": "/ˈnjeβe/",
+      "example": "Hay nieve.（有雪。）"
+    },
+    {
+      "term": "nube",
+      "meaning": "云",
+      "question": "「nube」（/ˈnuβe/）是什么意思？",
+      "answer": "云",
+      "distractors": [
+        "狗",
+        "马",
+        "雪"
+      ],
+      "explanation": "Hay una nube en el cielo.（天上有一朵云。）",
+      "category": "西班牙语",
+      "reading": "/ˈnuβe/",
+      "example": "Hay una nube en el cielo.（天上有一朵云。）"
+    },
+    {
+      "term": "perro",
+      "meaning": "狗",
+      "question": "「perro」（/ˈpero/）是什么意思？",
+      "answer": "狗",
+      "distractors": [
+        "马",
+        "食物；餐",
+        "云"
+      ],
+      "explanation": "El perro corre.（狗在奔跑。）",
+      "category": "西班牙语",
+      "reading": "/ˈpero/",
+      "example": "El perro corre.（狗在奔跑。）"
+    },
+    {
+      "term": "caballo",
+      "meaning": "马",
+      "question": "「caballo」（/kaˈβaʝo/）是什么意思？",
+      "answer": "马",
+      "distractors": [
+        "食物；餐",
+        "市场",
+        "狗"
+      ],
+      "explanation": "El caballo es grande.（这匹马很大。）",
+      "category": "西班牙语",
+      "reading": "/kaˈβaʝo/",
+      "example": "El caballo es grande.（这匹马很大。）"
+    },
+    {
+      "term": "comida",
+      "meaning": "食物；餐",
+      "question": "「comida」（/koˈmiða/）是什么意思？",
+      "answer": "食物；餐",
+      "distractors": [
+        "市场",
+        "酒店",
+        "马"
+      ],
+      "explanation": "La comida está deliciosa.（食物很好吃。）",
+      "category": "西班牙语",
+      "reading": "/koˈmiða/",
+      "example": "La comida está deliciosa.（食物很好吃。）"
+    },
+    {
+      "term": "mercado",
+      "meaning": "市场",
+      "question": "「mercado」（/meɾˈkaðo/）是什么意思？",
+      "answer": "市场",
+      "distractors": [
+        "酒店",
+        "气候；天气",
+        "食物；餐"
+      ],
+      "explanation": "Compro fruta en el mercado.（我在市场买水果。）",
+      "category": "西班牙语",
+      "reading": "/meɾˈkaðo/",
+      "example": "Compro fruta en el mercado.（我在市场买水果。）"
+    },
+    {
+      "term": "hotel",
+      "meaning": "酒店",
+      "question": "「hotel」（/oˈtel/）是什么意思？",
+      "answer": "酒店",
+      "distractors": [
+        "气候；天气",
+        "城市",
+        "市场"
+      ],
+      "explanation": "Dormimos en el hotel.（我们住酒店。）",
+      "category": "西班牙语",
+      "reading": "/oˈtel/",
+      "example": "Dormimos en el hotel.（我们住酒店。）"
+    },
+    {
+      "term": "clima",
+      "meaning": "气候；天气",
+      "question": "「clima」（/ˈklima/）是什么意思？",
+      "answer": "气候；天气",
+      "distractors": [
+        "城市",
+        "酒店",
+        "市场"
+      ],
+      "explanation": "El clima es agradable hoy.（今天天气宜人。）",
+      "category": "西班牙语",
+      "reading": "/ˈklima/",
+      "example": "El clima es agradable hoy.（今天天气宜人。）"
+    },
+    {
+      "term": "ciudad",
+      "meaning": "城市",
+      "question": "「ciudad」（/θjuˈðað/）是什么意思？",
+      "answer": "城市",
+      "distractors": [
+        "气候；天气",
+        "酒店",
+        "市场"
+      ],
+      "explanation": "Esta ciudad es grande.（这座城市很大。）",
+      "category": "西班牙语",
+      "reading": "/θjuˈðað/",
+      "example": "Esta ciudad es grande.（这座城市很大。）"
+    }
+  ],
+  "de": [
+    {
+      "term": "heute",
+      "meaning": "今天",
+      "question": "「heute」（/ˈhɔʏtə/）是什么意思？",
+      "answer": "今天",
+      "distractors": [
+        "昨天",
+        "车站",
+        "机场"
+      ],
+      "explanation": "Heute scheint die Sonne.（今天阳光明媚。）",
+      "category": "德语",
+      "reading": "/ˈhɔʏtə/",
+      "example": "Heute scheint die Sonne.（今天阳光明媚。）"
+    },
+    {
+      "term": "gestern",
+      "meaning": "昨天",
+      "question": "「gestern」（/ˈɡɛstɐn/）是什么意思？",
+      "answer": "昨天",
+      "distractors": [
+        "车站",
+        "机场",
+        "今天"
+      ],
+      "explanation": "Gestern hat es geregnet.（昨天下雨了。）",
+      "category": "德语",
+      "reading": "/ˈɡɛstɐn/",
+      "example": "Gestern hat es geregnet.（昨天下雨了。）"
+    },
+    {
+      "term": "Bahnhof",
+      "meaning": "车站",
+      "question": "「Bahnhof」（/ˈbaːnhoːf/）是什么意思？",
+      "answer": "车站",
+      "distractors": [
+        "机场",
+        "医院",
+        "昨天"
+      ],
+      "explanation": "Der Bahnhof ist in der Nähe.（车站很近。）",
+      "category": "德语",
+      "reading": "/ˈbaːnhoːf/",
+      "example": "Der Bahnhof ist in der Nähe.（车站很近。）"
+    },
+    {
+      "term": "Flughafen",
+      "meaning": "机场",
+      "question": "「Flughafen」（/ˈfluːkˌhaːfn̩/）是什么意思？",
+      "answer": "机场",
+      "distractors": [
+        "医院",
+        "药",
+        "车站"
+      ],
+      "explanation": "Ich fahre zum Flughafen.（我去机场。）",
+      "category": "德语",
+      "reading": "/ˈfluːkˌhaːfn̩/",
+      "example": "Ich fahre zum Flughafen.（我去机场。）"
+    },
+    {
+      "term": "Krankenhaus",
+      "meaning": "医院",
+      "question": "「Krankenhaus」（/ˈkʁaŋkn̩ˌhaʊs/）是什么意思？",
+      "answer": "医院",
+      "distractors": [
+        "药",
+        "包",
+        "机场"
+      ],
+      "explanation": "Er geht ins Krankenhaus.（他去医院。）",
+      "category": "德语",
+      "reading": "/ˈkʁaŋkn̩ˌhaʊs/",
+      "example": "Er geht ins Krankenhaus.（他去医院。）"
+    },
+    {
+      "term": "Medizin",
+      "meaning": "药",
+      "question": "「Medizin」（/mediˈtsiːn/）是什么意思？",
+      "answer": "药",
+      "distractors": [
+        "包",
+        "鞋子",
+        "医院"
+      ],
+      "explanation": "Nimm diese Medizin.（服这种药。）",
+      "category": "德语",
+      "reading": "/mediˈtsiːn/",
+      "example": "Nimm diese Medizin.（服这种药。）"
+    },
+    {
+      "term": "Tasche",
+      "meaning": "包",
+      "question": "「Tasche」（/ˈtaʃə/）是什么意思？",
+      "answer": "包",
+      "distractors": [
+        "鞋子",
+        "衣服",
+        "药"
+      ],
+      "explanation": "Das Buch ist in der Tasche.（书在包里。）",
+      "category": "德语",
+      "reading": "/ˈtaʃə/",
+      "example": "Das Buch ist in der Tasche.（书在包里。）"
+    },
+    {
+      "term": "Schuhe",
+      "meaning": "鞋子",
+      "question": "「Schuhe」（/ˈʃuːə/）是什么意思？",
+      "answer": "鞋子",
+      "distractors": [
+        "衣服",
+        "房间",
+        "包"
+      ],
+      "explanation": "Ich habe neue Schuhe gekauft.（我买了新鞋。）",
+      "category": "德语",
+      "reading": "/ˈʃuːə/",
+      "example": "Ich habe neue Schuhe gekauft.（我买了新鞋。）"
+    },
+    {
+      "term": "Kleidung",
+      "meaning": "衣服",
+      "question": "「Kleidung」（/ˈklaɪdʊŋ/）是什么意思？",
+      "answer": "衣服",
+      "distractors": [
+        "房间",
+        "钥匙",
+        "鞋子"
+      ],
+      "explanation": "Ich wechsle die Kleidung.（我换衣服。）",
+      "category": "德语",
+      "reading": "/ˈklaɪdʊŋ/",
+      "example": "Ich wechsle die Kleidung.（我换衣服。）"
+    },
+    {
+      "term": "Zimmer",
+      "meaning": "房间",
+      "question": "「Zimmer」（/ˈtsɪmɐ/）是什么意思？",
+      "answer": "房间",
+      "distractors": [
+        "钥匙",
+        "钱包",
+        "衣服"
+      ],
+      "explanation": "Das Zimmer ist sauber.（房间很干净。）",
+      "category": "德语",
+      "reading": "/ˈtsɪmɐ/",
+      "example": "Das Zimmer ist sauber.（房间很干净。）"
+    },
+    {
+      "term": "Schlüssel",
+      "meaning": "钥匙",
+      "question": "「Schlüssel」（/ˈʃlʏsl̩/）是什么意思？",
+      "answer": "钥匙",
+      "distractors": [
+        "钱包",
+        "钱",
+        "房间"
+      ],
+      "explanation": "Ich habe meinen Schlüssel vergessen.（我忘带钥匙了。）",
+      "category": "德语",
+      "reading": "/ˈʃlʏsl̩/",
+      "example": "Ich habe meinen Schlüssel vergessen.（我忘带钥匙了。）"
+    },
+    {
+      "term": "Geldbörse",
+      "meaning": "钱包",
+      "question": "「Geldbörse」（/ˈɡɛltˌbœʁzə/）是什么意思？",
+      "answer": "钱包",
+      "distractors": [
+        "钱",
+        "车票",
+        "钥匙"
+      ],
+      "explanation": "Das Geld ist in der Geldbörse.（钱在钱包里。）",
+      "category": "德语",
+      "reading": "/ˈɡɛltˌbœʁzə/",
+      "example": "Das Geld ist in der Geldbörse.（钱在钱包里。）"
+    },
+    {
+      "term": "Geld",
+      "meaning": "钱",
+      "question": "「Geld」（/ɡɛlt/）是什么意思？",
+      "answer": "钱",
+      "distractors": [
+        "车票",
+        "地图",
+        "钱包"
+      ],
+      "explanation": "Ich bezahle mit Geld.（我付现金。）",
+      "category": "德语",
+      "reading": "/ɡɛlt/",
+      "example": "Ich bezahle mit Geld.（我付现金。）"
+    },
+    {
+      "term": "Fahrkarte",
+      "meaning": "车票",
+      "question": "「Fahrkarte」（/ˈfaːɐ̯ˌkaʁtə/）是什么意思？",
+      "answer": "车票",
+      "distractors": [
+        "地图",
+        "工作",
+        "钱"
+      ],
+      "explanation": "Zwei Fahrkarten, bitte.（请给我两张车票。）",
+      "category": "德语",
+      "reading": "/ˈfaːɐ̯ˌkaʁtə/",
+      "example": "Zwei Fahrkarten, bitte.（请给我两张车票。）"
+    },
+    {
+      "term": "Landkarte",
+      "meaning": "地图",
+      "question": "「Landkarte」（/ˈlantˌkaʁtə/）是什么意思？",
+      "answer": "地图",
+      "distractors": [
+        "工作",
+        "会议",
+        "车票"
+      ],
+      "explanation": "Schau auf die Landkarte.（看地图。）",
+      "category": "德语",
+      "reading": "/ˈlantˌkaʁtə/",
+      "example": "Schau auf die Landkarte.（看地图。）"
+    },
+    {
+      "term": "Arbeit",
+      "meaning": "工作",
+      "question": "「Arbeit」（/ˈaʁbaɪt/）是什么意思？",
+      "answer": "工作",
+      "distractors": [
+        "会议",
+        "文件；资料",
+        "地图"
+      ],
+      "explanation": "Die Arbeit beginnt um neun Uhr.（工作九点开始。）",
+      "category": "德语",
+      "reading": "/ˈaʁbaɪt/",
+      "example": "Die Arbeit beginnt um neun Uhr.（工作九点开始。）"
+    },
+    {
+      "term": "Besprechung",
+      "meaning": "会议",
+      "question": "「Besprechung」（/bəˈʃpʁɛçʊŋ/）是什么意思？",
+      "answer": "会议",
+      "distractors": [
+        "文件；资料",
+        "预约；日程",
+        "工作"
+      ],
+      "explanation": "Die Besprechung ist um drei Uhr.（会议三点开始。）",
+      "category": "德语",
+      "reading": "/bəˈʃpʁɛçʊŋ/",
+      "example": "Die Besprechung ist um drei Uhr.（会议三点开始。）"
+    },
+    {
+      "term": "Dokument",
+      "meaning": "文件；资料",
+      "question": "「Dokument」（/dokuˈmɛnt/）是什么意思？",
+      "answer": "文件；资料",
+      "distractors": [
+        "预约；日程",
+        "时间",
+        "会议"
+      ],
+      "explanation": "Schick bitte das Dokument.（请发送文件。）",
+      "category": "德语",
+      "reading": "/dokuˈmɛnt/",
+      "example": "Schick bitte das Dokument.（请发送文件。）"
+    },
+    {
+      "term": "Termin",
+      "meaning": "预约；日程",
+      "question": "「Termin」（/tɛʁˈmiːn/）是什么意思？",
+      "answer": "预约；日程",
+      "distractors": [
+        "时间",
+        "场所；地点",
+        "文件；资料"
+      ],
+      "explanation": "Ich habe morgen einen Termin.（我明天有预约。）",
+      "category": "德语",
+      "reading": "/tɛʁˈmiːn/",
+      "example": "Ich habe morgen einen Termin.（我明天有预约。）"
+    },
+    {
+      "term": "Zeit",
+      "meaning": "时间",
+      "question": "「Zeit」（/tsaɪt/）是什么意思？",
+      "answer": "时间",
+      "distractors": [
+        "场所；地点",
+        "街道",
+        "预约；日程"
+      ],
+      "explanation": "Hast du Zeit?（你有时间吗？）",
+      "category": "德语",
+      "reading": "/tsaɪt/",
+      "example": "Hast du Zeit?（你有时间吗？）"
+    },
+    {
+      "term": "Ort",
+      "meaning": "场所；地点",
+      "question": "「Ort」（/ɔʁt/）是什么意思？",
+      "answer": "场所；地点",
+      "distractors": [
+        "街道",
+        "桥",
+        "时间"
+      ],
+      "explanation": "Wähle einen Ort für unser Treffen.（选一个见面地点。）",
+      "category": "德语",
+      "reading": "/ɔʁt/",
+      "example": "Wähle einen Ort für unser Treffen.（选一个见面地点。）"
+    },
+    {
+      "term": "Straße",
+      "meaning": "街道",
+      "question": "「Straße」（/ˈʃtʁaːsə/）是什么意思？",
+      "answer": "街道",
+      "distractors": [
+        "桥",
+        "森林",
+        "场所；地点"
+      ],
+      "explanation": "Überquere die Straße.（过街道。）",
+      "category": "德语",
+      "reading": "/ˈʃtʁaːsə/",
+      "example": "Überquere die Straße.（过街道。）"
+    },
+    {
+      "term": "Brücke",
+      "meaning": "桥",
+      "question": "「Brücke」（/ˈbʁʏkə/）是什么意思？",
+      "answer": "桥",
+      "distractors": [
+        "森林",
+        "河流",
+        "街道"
+      ],
+      "explanation": "Wir gehen über die Brücke.（我们过桥。）",
+      "category": "德语",
+      "reading": "/ˈbʁʏkə/",
+      "example": "Wir gehen über die Brücke.（我们过桥。）"
+    },
+    {
+      "term": "Wald",
+      "meaning": "森林",
+      "question": "「Wald」（/valt/）是什么意思？",
+      "answer": "森林",
+      "distractors": [
+        "河流",
+        "岛屿",
+        "桥"
+      ],
+      "explanation": "Wir spazieren im Wald.（我们在森林里散步。）",
+      "category": "德语",
+      "reading": "/valt/",
+      "example": "Wir spazieren im Wald.（我们在森林里散步。）"
+    },
+    {
+      "term": "Fluss",
+      "meaning": "河流",
+      "question": "「Fluss」（/flʊs/）是什么意思？",
+      "answer": "河流",
+      "distractors": [
+        "岛屿",
+        "雪",
+        "森林"
+      ],
+      "explanation": "Das Wasser im Fluss ist kalt.（河水很凉。）",
+      "category": "德语",
+      "reading": "/flʊs/",
+      "example": "Das Wasser im Fluss ist kalt.（河水很凉。）"
+    },
+    {
+      "term": "Insel",
+      "meaning": "岛屿",
+      "question": "「Insel」（/ˈɪnzl̩/）是什么意思？",
+      "answer": "岛屿",
+      "distractors": [
+        "雪",
+        "云",
+        "河流"
+      ],
+      "explanation": "Wir fahren mit dem Boot zur Insel.（我们坐船去岛上。）",
+      "category": "德语",
+      "reading": "/ˈɪnzl̩/",
+      "example": "Wir fahren mit dem Boot zur Insel.（我们坐船去岛上。）"
+    },
+    {
+      "term": "Schnee",
+      "meaning": "雪",
+      "question": "「Schnee」（/ʃneː/）是什么意思？",
+      "answer": "雪",
+      "distractors": [
+        "云",
+        "狗",
+        "岛屿"
+      ],
+      "explanation": "Es liegt Schnee.（地上有雪。）",
+      "category": "德语",
+      "reading": "/ʃneː/",
+      "example": "Es liegt Schnee.（地上有雪。）"
+    },
+    {
+      "term": "Wolke",
+      "meaning": "云",
+      "question": "「Wolke」（/ˈvɔlkə/）是什么意思？",
+      "answer": "云",
+      "distractors": [
+        "狗",
+        "马",
+        "雪"
+      ],
+      "explanation": "Eine Wolke ist am Himmel.（天上有一朵云。）",
+      "category": "德语",
+      "reading": "/ˈvɔlkə/",
+      "example": "Eine Wolke ist am Himmel.（天上有一朵云。）"
+    },
+    {
+      "term": "Hund",
+      "meaning": "狗",
+      "question": "「Hund」（/hʊnt/）是什么意思？",
+      "answer": "狗",
+      "distractors": [
+        "马",
+        "食物；餐",
+        "云"
+      ],
+      "explanation": "Der Hund läuft.（狗在奔跑。）",
+      "category": "德语",
+      "reading": "/hʊnt/",
+      "example": "Der Hund läuft.（狗在奔跑。）"
+    },
+    {
+      "term": "Pferd",
+      "meaning": "马",
+      "question": "「Pferd」（/pfeːɐ̯t/）是什么意思？",
+      "answer": "马",
+      "distractors": [
+        "食物；餐",
+        "市场",
+        "狗"
+      ],
+      "explanation": "Das Pferd ist groß.（这匹马很大。）",
+      "category": "德语",
+      "reading": "/pfeːɐ̯t/",
+      "example": "Das Pferd ist groß.（这匹马很大。）"
+    },
+    {
+      "term": "Essen",
+      "meaning": "食物；餐",
+      "question": "「Essen」（/ˈɛsn̩/）是什么意思？",
+      "answer": "食物；餐",
+      "distractors": [
+        "市场",
+        "酒店",
+        "马"
+      ],
+      "explanation": "Das Essen ist lecker.（食物很好吃。）",
+      "category": "德语",
+      "reading": "/ˈɛsn̩/",
+      "example": "Das Essen ist lecker.（食物很好吃。）"
+    },
+    {
+      "term": "Markt",
+      "meaning": "市场",
+      "question": "「Markt」（/maʁkt/）是什么意思？",
+      "answer": "市场",
+      "distractors": [
+        "酒店",
+        "天气",
+        "食物；餐"
+      ],
+      "explanation": "Ich kaufe Obst auf dem Markt.（我在市场买水果。）",
+      "category": "德语",
+      "reading": "/maʁkt/",
+      "example": "Ich kaufe Obst auf dem Markt.（我在市场买水果。）"
+    },
+    {
+      "term": "Hotel",
+      "meaning": "酒店",
+      "question": "「Hotel」（/hoˈtɛl/）是什么意思？",
+      "answer": "酒店",
+      "distractors": [
+        "天气",
+        "城市",
+        "市场"
+      ],
+      "explanation": "Wir übernachten im Hotel.（我们住酒店。）",
+      "category": "德语",
+      "reading": "/hoˈtɛl/",
+      "example": "Wir übernachten im Hotel.（我们住酒店。）"
+    },
+    {
+      "term": "Wetter",
+      "meaning": "天气",
+      "question": "「Wetter」（/ˈvɛtɐ/）是什么意思？",
+      "answer": "天气",
+      "distractors": [
+        "城市",
+        "酒店",
+        "市场"
+      ],
+      "explanation": "Das Wetter ist heute schön.（今天天气很好。）",
+      "category": "德语",
+      "reading": "/ˈvɛtɐ/",
+      "example": "Das Wetter ist heute schön.（今天天气很好。）"
+    },
+    {
+      "term": "Stadt",
+      "meaning": "城市",
+      "question": "「Stadt」（/ʃtat/）是什么意思？",
+      "answer": "城市",
+      "distractors": [
+        "天气",
+        "酒店",
+        "市场"
+      ],
+      "explanation": "Diese Stadt ist groß.（这座城市很大。）",
+      "category": "德语",
+      "reading": "/ʃtat/",
+      "example": "Diese Stadt ist groß.（这座城市很大。）"
+    }
+  ]
+}
