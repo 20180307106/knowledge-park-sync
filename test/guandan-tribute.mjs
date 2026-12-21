@@ -168,7 +168,76 @@ const questions = Array.from({length: 200}, (_, i) => ({
   const w2 = { t: 'quiz', seat: follower, choice: 2 };
   a.apply(w2); b.apply(w2);
   check('跟牌答错强制不要并轮转', a.actor() === (follower + 1) % 4);
-  check('答题结果界面显示正确答案', /答错了/.test(renderText(a)) && /正确答案/.test(renderText(a)));
+  check('答题结果界面显示状态（他人视角不露答案）', /答错了/.test(renderText(a)));
+}
+{
+  /* 30 秒倒计时流程：答对直达出牌、答错/超时自动不要轮转 */
+  const pair = makePair(97531, { quiz: 1, questions });
+  const [a, b] = pair;
+  const info = a.quizInfo();
+  check('quizInfo 暴露答题座位与题序', !!info && info.seat === a.actor() && info.idx === 0);
+  check('答题界面含 30 秒倒计时', /30/.test(renderText(a)) && /倒计时/.test(renderText(a)));
+  check('非法 choice 被拒', a.apply({ t: 'quiz', seat: a.actor(), choice: -2 }) === false
+    && a.apply({ t: 'quiz', seat: a.actor(), choice: 9 }) === false);
+  const leader = a.actor();
+  const timeout = { t: 'quiz', seat: leader, choice: -1 };
+  check('领出超时自动不要轮到下家答题', a.apply(timeout) && b.apply(timeout)
+    && a.actor() === (leader + 1) % 4 && a.actor() === b.actor()
+    && a.progressText().includes('答题中'));
+  check('超时界面显示正确答案与自动不要', /答题超时/.test(renderText(a))
+    && /正确答案/.test(renderText(a)) && /自动【不要】/.test(renderText(a)));
+  check('超时后题序递增（不重复计时）', a.quizInfo().idx === 1);
+  const right = { t: 'quiz', seat: a.actor(), choice: 0 };
+  const cur = a.actor();
+  check('答对直接进入出牌（同一人出牌、无额外步骤）',
+    a.apply(right) && b.apply(right) && a.actor() === cur
+    && a.quizInfo() === null && a.aiAction().t === 'play');
+  check('答对界面提示直接出牌', /答对了，直接出牌/.test(renderText(a)));
+  const play = a.aiAction(); a.apply(play); b.apply(play);
+  const follower = a.actor();
+  const t2 = { t: 'quiz', seat: follower, choice: -1 };
+  check('跟牌超时自动不要并轮转', a.apply(t2) && b.apply(t2)
+    && a.actor() === (follower + 1) % 4 && a.actor() === b.actor());
+  /* 连续超时不死循环：四人轮流超时后仍有人答题 */
+  for (let i = 0; i < 8; i++) {
+    const act = { t: 'quiz', seat: a.actor(), choice: -1 };
+    if (!a.apply(act) || !b.apply(act)) throw new Error('连续超时被拒');
+  }
+  check('连续超时轮转不死循环', !!a.quizInfo() && a.actor() === b.actor());
+}
+{
+  /* 答题隐私：他人界面无题目/选项/所选/正确答案，只显示状态+倒计时 */
+  const pair = makePair(11223, { quiz: 1, questions });
+  const [a, b] = pair; /* a=mySeat0, b=mySeat2 */
+  const leader = a.actor();
+  const own = leader === 0 ? a : leader === 2 ? b : null;
+  const other = leader === 0 ? b : a;
+  const ownTxt = own ? renderText(own) : '';
+  const otherTxt = renderText(other);
+  check('答题者本人能看到题目选项', !own || (/题目0/.test(ownTxt) && /对0/.test(ownTxt)));
+  check('他人界面无题目选项文本', !/题目0/.test(otherTxt) && !/对0/.test(otherTxt)
+    && !/错A0/.test(otherTxt));
+  check('他人界面只显示正在答题+倒计时', /正在答题/.test(otherTxt) && /30/.test(otherTxt));
+  const wrong = { t: 'quiz', seat: leader, choice: 1 };
+  a.apply(wrong); b.apply(wrong);
+  const otherAfter = renderText(other);
+  check('他人看不到所选答案与正确答案', !/正确答案/.test(otherAfter)
+    && !/选了/.test(otherAfter) && /答错了/.test(otherAfter));
+  if (own) check('本人能看到正确答案', /正确答案/.test(renderText(own)));
+  /* 电脑答题不露题：推进到电脑座位答题，检查真人视角 */
+  let aiQuizChecked = false;
+  for (let i = 0; i < 60 && !aiQuizChecked; i++) {
+    const info = a.quizInfo();
+    if (info && !seats[info.seat].human) {
+      const txt = renderText(a);
+      check('电脑答题不露题', !/题目\d+/.test(txt) && /正在答题/.test(txt));
+      aiQuizChecked = true;
+      break;
+    }
+    const act = a.aiAction();
+    if (!act || !a.apply(act) || !b.apply(act)) break;
+  }
+  check('覆盖到电脑答题场景', aiQuizChecked);
 }
 {
   /* 整局答题版双端重演：含排行榜+进贡，电脑答题走 aiAction */

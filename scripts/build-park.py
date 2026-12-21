@@ -7,7 +7,7 @@
 - 输出 public/ 与 docs/ 双份（docs 为 GitHub Pages 发布目录）。
 用法: python3 scripts/build-park.py [游客版HTML路径]
 """
-import hashlib, os, re, shutil, sys
+import hashlib, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
@@ -25,6 +25,29 @@ def repl(m):
     return "park-assets/" + assets[h][0]
 html = re.sub(r"data:image/webp;base64,([A-Za-z0-9+/=]+)", repl, html)
 print(f"images: {len(assets)} unique")
+
+# 1.5) 扩充知识包：英语商务为主 160 道，其余各包 85 道（park-src/extra-*.json）
+_m = re.search(r"PACKS = (\[.*?\]);\n", html, re.S)
+assert _m, "找不到 PACKS"
+_packs = json.loads(_m.group(1))
+_extra = {"en": json.load(open(os.path.join(ROOT, "park-src/extra-en.json"), encoding="utf-8"))}
+for _f in ("extra-langs.json", "extra-topics.json"):
+    _extra.update(json.load(open(os.path.join(ROOT, "park-src", _f), encoding="utf-8")))
+for _pack in _packs:
+    _add = _extra.get(_pack["key"], [])
+    _terms = {i["term"] for i in _pack["items"]}
+    for _i, _item in enumerate(_add):
+        assert _item["term"] not in _terms, f"题库重复 {_pack['key']} {_item['term']}"
+        assert len(_item["distractors"]) == 3 and _item["answer"] not in _item["distractors"]
+        _terms.add(_item["term"])
+        _item = dict(_item)
+        _item.setdefault("key", f"{_pack['key']}-x{_i}")
+        _item.setdefault("sourceKind", _pack["items"][0].get("sourceKind", "topic"))
+        _pack["items"].append(_item)
+    print("pack", _pack["key"], len(_pack["items"]))
+    if _pack["key"] == "en":
+        _pack["tagline"] = "商务英语为主 · 外贸职场"
+html = html[:_m.start(1)] + json.dumps(_packs, ensure_ascii=False) + html[_m.end(1):]
 
 # 2) 文案与模式按钮
 html = html.replace("<title>知识游戏乐园（游客版）</title>",
@@ -59,6 +82,10 @@ gd_patch(
     "头游还一张不超过 10 的牌，末游先出；双下末游贡头游、三游贡二游，各自还贡，末游先出；"
     "进贡方合计握有双大王（双下两人合计）则抗贡免贡，头游先出。"
     "还贡不能还逢人配，也不能把刚收到的贡牌原样退回。每局结束先看排行榜再进下一局。</details>")
+gd_patch(
+    "if(place[0]===1) myHeads++;",
+    "if(place[0]===1) myHeads++;\n"
+    "    if(window.ParkCelebrate) ParkCelebrate(place[0]); /* 头游烟火/末游嘘声 */")
 gd_patch(
     "leaderSeat = head; levelTeam = winTeam;",
     "leaderSeat = head; levelTeam = winTeam; prevOrder = order.slice();")
@@ -107,7 +134,7 @@ gd_patch(
     "  panel.innerHTML = '<div class=\"result\" style=\"text-align:left;\">'\n"
     "    + '<h3 style=\"margin:8px 0;font-size:20px;\">♠ 选掼蛋版本</h3>'\n"
     "    + '<p><b>经典掼蛋</b>：进贡、还贡、抗贡，每局结束看排行榜。开局有知识彩蛋答题得逢人配。</p>'\n"
-    "    + '<p><b>知识答题掼蛋</b>：轮到谁出牌谁先答一道' + esc(state.pack.name) + '包知识题（不限时），答对才能出牌，答错只能【不要】，领出答错轮到下家领出；电脑约七成答对。进贡与排行榜同样适用。</p>'\n"
+    "    + '<p><b>知识答题掼蛋</b>：轮到谁出牌谁先答一道' + esc(state.pack.name) + '包知识题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位，领出答错/超时轮到下家领出；电脑约七成答对。进贡与排行榜同样适用。</p>'\n"
     "    + '<div class=\"row-btns\"><button class=\"btn\" id=\"gdVerClassic\">经典掼蛋</button>'\n"
     "    + '<button class=\"btn rose\" id=\"gdVerQuiz\">知识答题掼蛋</button></div></div>';\n"
     "  $(\"#gdVerClassic\").onclick = function(){ $(\"#gameTitle\").textContent = \"掼蛋牌桌\"; startGuandan(mp, 0); };\n"
@@ -116,7 +143,7 @@ gd_patch(
 gd_patch("function startGuandan(mp){", "function startGuandan(mp, quiz){\n  var quizMode = !!quiz, quizAnswered = false;")
 gd_patch(
     "每局结束先看排行榜再进下一局。</details>\";",
-    "每局结束先看排行榜再进下一局。\" + (quizMode ? \"本局是<b>知识答题掼蛋</b>：轮到谁出牌谁先答一道知识题（不限时），答对才能出牌，答错只能【不要】；领出者答错轮到下家领出。电脑约七成答对。\" : \"\") + \"</details>\";")
+    "每局结束先看排行榜再进下一局。\" + (quizMode ? \"本局是<b>知识答题掼蛋</b>：轮到谁出牌谁先答一道知识题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】并轮到下一位；领出者答错/超时轮到下家领出。电脑约七成答对。\" : \"\") + \"</details>\";")
 gd_patch(
     "  function advance(){\n    if(over) return;\n    if(placements()){ settleRound(); return; }\n    var seat = seats[current];",
     "  function advance(){\n    if(over) return;\n"
@@ -172,7 +199,7 @@ key = re.search(r"SUPABASE_ANON_KEY\s*=\s*'([^']+)'", config).group(1)
 assert "YOUR-" not in url and "YOUR-" not in key, "Supabase 配置还是占位符"
 room_js = open(os.path.join(ROOT, "park-src/room.js"), encoding="utf-8").read()
 table_js = ""
-for name in ("table-guandan-uno.js", "table-mahjong-werewolf.js"):
+for name in ("celebrate.js", "table-guandan-uno.js", "table-mahjong-werewolf.js"):
     tp = os.path.join(ROOT, "park-src", name)
     if os.path.exists(tp):
         table_js += open(tp, encoding="utf-8").read() + "\n"
