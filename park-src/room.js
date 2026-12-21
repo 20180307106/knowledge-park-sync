@@ -106,6 +106,22 @@ function fakeTransport(code){
 }
 var useFake = /[?&]fake=1/.test(location.search);
 
+/* 客户端版本：2 = 支持知识答题轻松版（每局最多3道）规则协商。
+   旧页面 presence 无 v 字段，房主据此判断是否有人还没刷新。 */
+var CLIENT_V = 2;
+/* 下一局答题规则：同桌真人全部是新版页面才切轻松版，
+   只要有一人旧版/离线就保持旧规则，绝不崩局 */
+function decideQuizRule(players, seats){
+  var humans = (seats || []).filter(function(x){ return x.human && x.id; });
+  if(!humans.length) return "light3";
+  var byId = {};
+  (players || []).forEach(function(pl){ byId[pl.id] = pl; });
+  var allNew = humans.every(function(h){
+    return byId[h.id] && (byId[h.id].v | 0) >= CLIENT_V;
+  });
+  return allNew ? "light3" : "every";
+}
+
 /* ---------- 房间客户端 ---------- */
 function RoomClient(hooks){
   this.hooks = hooks || {};
@@ -115,7 +131,7 @@ function RoomClient(hooks){
 }
 RoomClient.prototype.presenceMe = function(){
   return { id:this.me.id, name:this.me.name, host:this.me.host,
-           ready:this.me.ready, joinedAt:this.me.joinedAt };
+           ready:this.me.ready, joinedAt:this.me.joinedAt, v:CLIENT_V };
 };
 RoomClient.prototype.hostId = function(){
   var sorted = this.players.slice().sort(function(a,b){ return a.joinedAt - b.joinedAt; });
@@ -126,8 +142,15 @@ RoomClient.prototype.isHost = function(){ return this.me && this.hostId() === th
 RoomClient.prototype.join = function(code, name, asHost){
   var self = this;
   this.code = code;
-  this.me = { id:rid(), name:cleanName(name), host:!!asHost,
-              ready:!!asHost, joinedAt:Date.now() };
+  var saved = null;
+  try{ saved = JSON.parse(sessionStorage.getItem("park-room-" + code) || "null"); }
+  catch(e){}
+  this.me = { id:(saved && saved.id) || rid(), name:cleanName(name),
+              host:!!asHost || !!(saved && saved.host),
+              ready:!!asHost, joinedAt:(saved && saved.joinedAt) || Date.now() };
+  try{ sessionStorage.setItem("park-room-" + code, JSON.stringify(
+    { id:this.me.id, host:this.me.host, joinedAt:this.me.joinedAt })); }
+  catch(e){}
   this.phase = "lobby";
   this.transport = useFake ? fakeTransport(code) : supabaseTransport(code);
   this.transport.msgCb = function(m){ self.onMsg(m); };
@@ -138,7 +161,7 @@ RoomClient.prototype.join = function(code, name, asHost){
     var players = Object.keys(byId).map(function(k){ return byId[k]; })
       .sort(function(a,b){ return a.joinedAt - b.joinedAt; });
     var sig = JSON.stringify(players.map(function(p){
-      return [p.id, p.name, p.host, p.ready]; }));
+      return [p.id, p.name, p.host, p.ready, p.v | 0]; }));
     var changed = sig !== self._presSig;
     self._presSig = sig;
     self.players = players;
@@ -167,6 +190,9 @@ RoomClient.prototype.setCfg = function(cfg){
   if(this.isHost()) this.send({ t:"cfg", cfg:cfg });
 };
 RoomClient.prototype.start = function(cfg, seats){
+  if(cfg && cfg.g === "guandan" && cfg.qz)
+    cfg = Object.assign({}, cfg,
+      { qr: decideQuizRule(this.players, seats || buildSeats(cfg, this.players)) });
   var startAt = Date.now() + 3000;
   this.seats = seats || null;
   this.send({ t:"start", cfg:cfg, seats:seats || null, startAt:startAt });
@@ -230,7 +256,7 @@ function inviteLink(code){
 }
 function honestNote(gameId){
   if(gameId === "guandan" && roomDraft.gdQuiz)
-    return "知识答题掼蛋：真人同桌同一局，轮到谁谁先答一道知识题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位；空位电脑补齐，电脑约七成答对。";
+    return "知识答题掼蛋：真人同桌同一局，每单局每人最多答 3 道题，游戏中随机时机出题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位，答满 3 道后正常出牌不再答题；空位电脑补齐，电脑同样最多 3 道、约七成答对。";
   if(TABLE_GAMES[gameId]) return "真人同桌同一局：同一副牌轮流出牌，彼此实时看到对方动作；空位由电脑补齐，手牌/身份只自己能看。";
   if(gameId === "pet") return "大家同种子各自照顾绿团团七天，右上角进度窗实时同步成长进度比一比。";
   return "大家同一套题目、同一布局各玩各的，右上角进度窗实时同步进度和排名。";
@@ -310,7 +336,7 @@ function renderRoomSetup(){
     label("选掼蛋版本");
     c.appendChild(chipRow([
       {label:"经典掼蛋", sub:"进贡+排行榜"},
-      {label:"知识答题掼蛋", sub:"30 秒答题，答对直接出牌，答错/超时自动不要"}],
+      {label:"知识答题掼蛋", sub:"每局每人最多 3 道 · 随机出题 · 答满正常玩"}],
       roomDraft.gdQuiz,
       function(i){ roomDraft.gdQuiz = i; renderRoomSetup(); }));
   }
@@ -354,6 +380,11 @@ function renderLobby(){
     + '<span class="hint">' + players.length + '/' + MAX_PLAYERS + ' 人 · 已连接</span></div>'
     + '<p class="inv-label">这一局：' + (cfg ? esc(inviteDesc(cfg)) : "等房主选游戏…") + '</p>'
     + (cfg ? '<p class="hint">' + esc(honestNote(cfg.g)) + '</p>' : "")
+    + (cfg && cfg.g === "guandan" && cfg.qz
+        && players.some(function(pl){ return (pl.v | 0) < CLIENT_V; })
+        ? '<p class="hint">有人还是旧版页面：这一局先按旧规则（每回合答题）玩，'
+          + '请他在局间刷新一次页面（房间码不变、同昵称重进），下一局自动切换轻松版。</p>'
+        : "")
     + '<div class="rank-list">' + (rows || '<p class="hint">正在连接…</p>') + '</div>'
     + '<div id="roomHostCfg"></div>'
     + '<div class="row-btns">'
@@ -684,9 +715,19 @@ function launchTableGame(cfg, seats){
   window.scrollTo(0,0);
   var mySeat = -1;
   seats.forEach(function(s, i){ if(s.id && room.me && s.id === room.me.id) mySeat = i; });
+  if(mySeat < 0 && room.me){
+    /* 刷新后 id 变了：按昵称认领原座位（原 id 已不在房间时） */
+    var presentIds = {};
+    room.players.forEach(function(pl){ presentIds[pl.id] = 1; });
+    seats.forEach(function(s, i){
+      if(mySeat < 0 && s.human && s.name === room.me.name
+          && !presentIds[s.id]){ s.id = room.me.id; mySeat = i; }
+    });
+  }
   var hostSeat = seats.findIndex(function(s){ return s.id && s.id === room.hostId(); });
   var engineCfg = Object.assign({}, cfg, { hostSeat: hostSeat >= 0 ? hostSeat : 0,
     quiz: cfg.g === "guandan" && cfg.qz ? 1 : 0,
+    quizRule: cfg.qr === "light3" ? "light3" : "every",
     questions: cfg.g === "guandan" && cfg.qz ? buildQuizQuestions(cfg) : null });
   var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:engineCfg });
   if(tableSession){ clearTimeout(tableSession.aiTimer);
@@ -722,6 +763,12 @@ function applyTableAction(seat, action){
   if(!ts.engine.apply(action)) return false;
   ts.log.push({ seat:seat, action:action });
   ts.seq++;
+  if(action.t === "next" && ts.cfg.g === "guandan" && ts.cfg.qz){
+    if(action.quizRule === "light3")
+      toast("新一局切换轻松版：每人最多答 3 道，随机出题，答满正常玩");
+    else if(action.quizRule === "every")
+      toast("有人还没刷新页面，这一局先按旧规则；局间刷新一次（房间码不变），下一局自动轻松版");
+  }
   renderTable();
   if(room) room.sendProgress(myProg(false));
   var done = ts.engine.done();
@@ -795,6 +842,11 @@ function startQuizTick(){
 function hostApply(seat, action){
   var ts = tableSession;
   if(!ts) return;
+  /* 下一局规则版本由房主按全员页面版本决定并随 next 广播：
+     全员新版切轻松版，有人旧版/离线保持旧规则不崩局 */
+  if(action && action.t === "next" && ts.cfg.g === "guandan" && ts.cfg.qz)
+    action = Object.assign({}, action,
+      { quizRule: decideQuizRule(room.players, ts.seats) });
   /* 截止后到达的答案按超时处理（房主时间为准） */
   if(action && action.t === "quiz" && action.choice >= 0 && ts.quizClock
       && ts.quizClock.seat === seat && Date.now() > ts.quizClock.deadline)
@@ -847,6 +899,7 @@ function onTableMsg(m){
     ts.engine = window.ParkTable[ts.cfg.g]({ seed:ts.cfg.s, seats:ts.seats,
       mySeat:ts.mySeat, cfg:Object.assign({}, ts.cfg, { hostSeat: hs >= 0 ? hs : 0,
         quiz: ts.cfg.g === "guandan" && ts.cfg.qz ? 1 : 0,
+        quizRule: ts.cfg.qr === "light3" ? "light3" : "every",
         questions: ts.cfg.g === "guandan" && ts.cfg.qz ? buildQuizQuestions(ts.cfg) : null }) });
     ts.log = []; ts.seq = 0; ts.finished = false;
     clearTimeout(ts.quizTimer); clearInterval(ts.quizTick); ts.quizTick = null;
@@ -868,7 +921,16 @@ function onTableMsg(m){
   if(m.t === "act"){
     if(!room.isHost()) return;
     var seat = m.seat;
-    if(!tableSession.seats[seat] || tableSession.seats[seat].id !== m.from) return;
+    if(!tableSession.seats[seat]) return;
+    if(tableSession.seats[seat].id !== m.from){
+      var sender = room.players.filter(function(pl){ return pl.id === m.from; })[0];
+      var presentIds = {};
+      room.players.forEach(function(pl){ presentIds[pl.id] = 1; });
+      if(sender && sender.name === tableSession.seats[seat].name
+          && !presentIds[tableSession.seats[seat].id])
+        tableSession.seats[seat].id = m.from; /* 刷新重进认领原座位 */
+      else return;
+    }
     hostApply(seat, m.action);
   } else if(m.t === "applied"){
     if(room.isHost()) return;
@@ -951,6 +1013,7 @@ $("#playModeSeg").addEventListener("click", function(e){
 
 /* 测试钩子（本地模拟验证用） */
 window.__parkRoom = { RoomClient:RoomClient, fakeBus:fakeBus,
+  decideQuizRule:decideQuizRule,
   getRoom:function(){ return room; }, draftCfg:draftCfg,
   createRoom:createRoom, joinRoom:joinRoom, roomDraft:roomDraft,
   getTable:function(){ return tableSession; },

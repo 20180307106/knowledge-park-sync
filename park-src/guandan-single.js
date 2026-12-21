@@ -174,10 +174,33 @@
     doTribute(pairs[0]);
   }
   /* ---------- 知识答题掼蛋（单人/同屏） ----------
-     轮到谁谁先答题（30 秒倒计时）：答对直接进入出牌，不再点确认；
-     答错或超时显示正确答案约 1.5 秒后自动【不要】轮到下一位；
-     领出答错/超时轮到下家领出。电脑约 70% 答对，思考时间在
-     倒计时内，界面显示倒计时与答题结果。 */
+     每单局每人最多答 3 道，游戏中随机时机出题：每局为每人预排
+     3 个「自己的第几个回合」触发点（第 2–5 / 8–13 / 15–21 回合
+     各随机一个），答满 3 道后本局正常出牌不再答题。答题 30 秒
+     倒计时：答对直接进入出牌，不再点确认；答错或超时显示正确
+     答案约 1.5 秒后自动【不要】轮到下一位；领出答错/超时轮到
+     下家领出。电脑同样最多 3 道、约 70% 答对，思考时间在倒计时
+     内，界面显示倒计时、答题进度与结果。 */
+  function gdQuizResetRound(){
+    quizCount = [0, 0, 0, 0];
+    quizTurnNo = [0, 0, 0, 0];
+    quizSchedule = [0, 1, 2, 3].map(function(){
+      return [2 + Math.floor(Math.random() * 4),
+              8 + Math.floor(Math.random() * 6),
+              15 + Math.floor(Math.random() * 7)];
+    });
+  }
+  /* 回合开始时判定是否随机触发答题；触发返回 true（已进入答题） */
+  function gdQuizMaybeTrigger(){
+    quizTurnNo[current]++;
+    if(quizCount[current] < 3
+        && quizSchedule[current].indexOf(quizTurnNo[current]) >= 0){
+      quizCount[current]++;
+      gdQuizTurn();
+      return true;
+    }
+    return false;
+  }
   function gdQuizForcedPass(seatIdx, timeout){
     var target = (lastPlay && lastPlay.seat !== seatIdx) ? lastPlay.combo : null;
     quizAnswered = false;
@@ -199,8 +222,8 @@
         + '<div class="result" style="text-align:left;">'
         + '<h3 style="margin:8px 0;font-size:20px;">📚 知识答题 · '
         + esc(seats[seatIdx].name) + (seats[seatIdx].human ? "" : "（电脑）")
-        + " 先答题</h3>"
-        + "<p>30 秒内答题：答对直接出牌，答错或超时自动【不要】轮到下一位"
+        + " 随机出题（本局第 " + quizCount[seatIdx] + "/3 道）</h3>"
+        + "<p>每局每人最多答 3 道，答满后正常玩。30 秒内答题：答对直接出牌，答错或超时自动【不要】轮到下一位"
         + (lastPlay && lastPlay.seat !== seatIdx ? "" : "（领出答错/超时轮到下家领出）")
         + "。</p>"
         + '<div style="display:flex;align-items:center;gap:8px;margin:8px 0;">'
@@ -238,7 +261,8 @@
       settled = true; stopClock();
       if(correct){
         pushLog(log, "✅ <b>" + esc(seats[seatIdx].name)
-          + "</b> 答对了，直接出牌。");
+          + "</b> 答对了，直接出牌。（本局已答 " + quizCount[seatIdx] + "/3"
+          + (quizCount[seatIdx] >= 3 ? "，答满✓本局不再答题" : "") + "）");
         quizAnswered = true;
         advance();
         return;

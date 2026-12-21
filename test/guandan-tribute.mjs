@@ -144,72 +144,96 @@ if (found.anti) {
 }
 
 
-/* ---- 知识答题掼蛋 ---- */
+/* ---- 知识答题掼蛋：每局每人最多 3 道，随机时机触发 ---- */
 const questions = Array.from({length: 200}, (_, i) => ({
   prompt: '题目' + i, options: ['对' + i, '错A' + i, '错B' + i, '错C' + i], answerIdx: 0 }));
-{
-  const pair = makePair(13579, { quiz: 1, questions });
+/* 双端推进到答题触发点（want 为座位号或谓词）；到排行榜/终局返回 null */
+function driveToQuiz(pair, want = null, maxSteps = 3000) {
   const [a, b] = pair;
-  check('答题版开局先答题（出牌被拒）',
-    a.apply({ t: 'play', seat: a.actor(), ids: [0] }) === false &&
-    a.progressText().includes('答题中'));
-  const leader = a.actor();
-  const wrong = { t: 'quiz', seat: leader, choice: 1 };
-  check('领出答错被接受且轮到下家', a.apply(wrong) && b.apply(wrong) &&
-    a.actor() === (leader + 1) % 4 && a.actor() === b.actor());
-  check('答错后下家也要先答题', a.progressText().includes('答题中'));
-  const right = { t: 'quiz', seat: a.actor(), choice: 0 };
-  check('答对解锁出牌', a.apply(right) && b.apply(right) &&
-    !a.progressText().includes('答题中'));
-  const play = a.aiAction();
-  check('答对后可出牌', play.t === 'play' && a.apply(play) && b.apply(play));
-  /* 跟牌答错强制不要：下一位答错后轮转且桌面牌不变 */
-  const follower = a.actor();
-  const w2 = { t: 'quiz', seat: follower, choice: 2 };
-  a.apply(w2); b.apply(w2);
-  check('跟牌答错强制不要并轮转', a.actor() === (follower + 1) % 4);
-  check('答题结果界面显示状态（他人视角不露答案）', /答错了/.test(renderText(a)));
+  for (let i = 0; i < maxSteps; i++) {
+    const info = a.quizInfo();
+    if (info && (want === null
+        || (typeof want === 'function' ? want(info.seat) : info.seat === want)))
+      return info;
+    if (a.done() || a.progressText().includes('看排行榜')) return null;
+    const act = a.aiAction();
+    if (!act || !a.apply(act) || !b.apply(act))
+      throw new Error('推进被拒 ' + JSON.stringify(act));
+    if (a.actor() !== b.actor()) throw new Error('双端行动者不一致');
+  }
+  return null;
 }
 {
-  /* 30 秒倒计时流程：答对直达出牌、答错/超时自动不要轮转 */
-  const pair = makePair(97531, { quiz: 1, questions });
+  const pair = makePair(13579, { quiz: 1, quizRule: 'light3', questions });
   const [a, b] = pair;
-  const info = a.quizInfo();
-  check('quizInfo 暴露答题座位与题序', !!info && info.seat === a.actor() && info.idx === 0);
-  check('答题界面含 30 秒倒计时', /30/.test(renderText(a)) && /倒计时/.test(renderText(a)));
-  check('非法 choice 被拒', a.apply({ t: 'quiz', seat: a.actor(), choice: -2 }) === false
-    && a.apply({ t: 'quiz', seat: a.actor(), choice: 9 }) === false);
-  const leader = a.actor();
-  const timeout = { t: 'quiz', seat: leader, choice: -1 };
-  check('领出超时自动不要轮到下家答题', a.apply(timeout) && b.apply(timeout)
-    && a.actor() === (leader + 1) % 4 && a.actor() === b.actor()
+  check('答题版开局不立即答题（随机触发）', a.quizInfo() === null
+    && !a.progressText().includes('答题中') && a.aiAction().t === 'play');
+  check('未触发时答题动作被拒',
+    a.apply({ t: 'quiz', seat: a.actor(), choice: 0 }) === false);
+  const st = a.quizState();
+  check('每人预排 3 个随机触发回合（2–5/8–13/15–21）',
+    st.schedule.every(x => x.length === 3
+      && x[0] >= 2 && x[0] <= 5 && x[1] >= 8 && x[1] <= 13
+      && x[2] >= 15 && x[2] <= 21), JSON.stringify(st.schedule));
+  check('界面显示答题进度 0/3 与还剩道数',
+    /答题 0\/3/.test(renderText(a)) && /本局答题 0\/3/.test(renderText(a))
+    && /还剩 3 道/.test(renderText(a)));
+  const info = driveToQuiz(pair);
+  check('游戏中随机触发答题', !!info && info.count === 1
     && a.progressText().includes('答题中'));
+  check('答题界面含 30 秒倒计时与第几道',
+    /30/.test(renderText(a)) && /倒计时/.test(renderText(a))
+    && /第 1\/3 道/.test(renderText(a)));
+  check('触发时出牌被拒（须先答题）',
+    a.apply({ t: 'play', seat: info.seat, ids: [0] }) === false);
+  const wrong = { t: 'quiz', seat: info.seat, choice: 1 };
+  check('答错自动不要并轮转', a.apply(wrong) && b.apply(wrong)
+    && a.actor() !== info.seat && a.actor() === b.actor());
+  check('答错结果界面显示状态', /答错了/.test(renderText(a))
+    && /本局已答 1\/3/.test(renderText(a)));
+  const info2 = driveToQuiz(pair);
+  const right = { t: 'quiz', seat: info2.seat, choice: 0 };
+  check('答对直接进入出牌（同一人、无额外步骤）',
+    a.apply(right) && b.apply(right) && a.actor() === info2.seat
+    && a.quizInfo() === null && ['play', 'pass'].includes(a.aiAction().t));
+  check('答对界面提示直接出牌', /答对了，直接出牌/.test(renderText(a)));
+}
+{
+  /* 30 秒倒计时：超时自动不要（本人视角看正确答案） */
+  const pair = makePair(97531, { quiz: 1, quizRule: 'light3', questions });
+  const [a, b] = pair;
+  const info = driveToQuiz(pair, 0);
+  check('轮到本人随机答题', !!info && info.seat === 0);
+  check('非法 choice 被拒', a.apply({ t: 'quiz', seat: 0, choice: -2 }) === false
+    && a.apply({ t: 'quiz', seat: 0, choice: 9 }) === false);
+  const timeout = { t: 'quiz', seat: 0, choice: -1 };
+  check('超时自动不要并轮转', a.apply(timeout) && b.apply(timeout)
+    && a.actor() !== 0 && a.actor() === b.actor());
   check('超时界面显示正确答案与自动不要', /答题超时/.test(renderText(a))
     && /正确答案/.test(renderText(a)) && /自动【不要】/.test(renderText(a)));
-  check('超时后题序递增（不重复计时）', a.quizInfo().idx === 1);
-  const right = { t: 'quiz', seat: a.actor(), choice: 0 };
-  const cur = a.actor();
-  check('答对直接进入出牌（同一人出牌、无额外步骤）',
-    a.apply(right) && b.apply(right) && a.actor() === cur
-    && a.quizInfo() === null && a.aiAction().t === 'play');
-  check('答对界面提示直接出牌', /答对了，直接出牌/.test(renderText(a)));
-  const play = a.aiAction(); a.apply(play); b.apply(play);
-  const follower = a.actor();
-  const t2 = { t: 'quiz', seat: follower, choice: -1 };
-  check('跟牌超时自动不要并轮转', a.apply(t2) && b.apply(t2)
-    && a.actor() === (follower + 1) % 4 && a.actor() === b.actor());
-  /* 连续超时不死循环：四人轮流超时后仍有人答题 */
-  for (let i = 0; i < 8; i++) {
-    const act = { t: 'quiz', seat: a.actor(), choice: -1 };
-    if (!a.apply(act) || !b.apply(act)) throw new Error('连续超时被拒');
+  check('超时计入本局答题数', a.quizState().counts[0] === 1);
+}
+{
+  /* 连续超时不死循环：一整局每人超时也打得完，答题数封顶 3 */
+  const pair = makePair(86420, { quiz: 1, quizRule: 'light3', questions });
+  const [a, b] = pair;
+  let guard = 0;
+  while (!a.progressText().includes('看排行榜') && guard++ < 4000) {
+    const info = a.quizInfo();
+    const act = info ? { t: 'quiz', seat: info.seat, choice: -1 } : a.aiAction();
+    if (!act || !a.apply(act) || !b.apply(act)) throw new Error('连续超时被拒');
   }
-  check('连续超时轮转不死循环', !!a.quizInfo() && a.actor() === b.actor());
+  const counts = a.quizState().counts;
+  check('连续超时轮转不死循环且整局打完',
+    a.progressText().includes('看排行榜') && counts.every(c => c <= 3),
+    JSON.stringify(counts));
 }
 {
   /* 答题隐私：他人界面无题目/选项/所选/正确答案，只显示状态+倒计时 */
-  const pair = makePair(11223, { quiz: 1, questions });
+  const pair = makePair(11223, { quiz: 1, quizRule: 'light3', questions });
   const [a, b] = pair; /* a=mySeat0, b=mySeat2 */
-  const leader = a.actor();
+  const info = driveToQuiz(pair);
+  const leader = info.seat;
   const own = leader === 0 ? a : leader === 2 ? b : null;
   const other = leader === 0 ? b : a;
   const ownTxt = own ? renderText(own) : '';
@@ -224,29 +248,147 @@ const questions = Array.from({length: 200}, (_, i) => ({
   check('他人看不到所选答案与正确答案', !/正确答案/.test(otherAfter)
     && !/选了/.test(otherAfter) && /答错了/.test(otherAfter));
   if (own) check('本人能看到正确答案', /正确答案/.test(renderText(own)));
-  /* 电脑答题不露题：推进到电脑座位答题，检查真人视角 */
-  let aiQuizChecked = false;
-  for (let i = 0; i < 60 && !aiQuizChecked; i++) {
-    const info = a.quizInfo();
-    if (info && !seats[info.seat].human) {
-      const txt = renderText(a);
-      check('电脑答题不露题', !/题目\d+/.test(txt) && /正在答题/.test(txt));
-      aiQuizChecked = true;
-      break;
-    }
-    const act = a.aiAction();
-    if (!act || !a.apply(act) || !b.apply(act)) break;
-  }
-  check('覆盖到电脑答题场景', aiQuizChecked);
+  const aiInfo = driveToQuiz(pair, s => !seats[s].human);
+  check('覆盖到电脑答题场景', !!aiInfo);
+  if (aiInfo) check('电脑答题不露题',
+    !/题目\d+/.test(renderText(a)) && /正在答题/.test(renderText(a)));
 }
 {
-  /* 整局答题版双端重演：含排行榜+进贡，电脑答题走 aiAction */
-  const pair = makePair(24680, { quiz: 1, questions });
-  const { log, seen } = drive(pair, s => s.board >= 1 && s.ret >= 1);
-  const quizActs = log.filter(x => x.t === 'quiz');
-  check('答题版整局+进贡双端重演', seen.board >= 1 && quizActs.length > 10,
-    'quiz=' + quizActs.length);
-  check('答题题目序号递增不重复（动作数与题序一致）', quizActs.length >= 10);
+  /* 整局：每人≤3、答满后不再出题、下一局计数重置、日志重演一致 */
+  const pair = makePair(24680, { quiz: 1, quizRule: 'light3', questions });
+  const [a, b] = pair;
+  const log = [], quizPerSeat = [0, 0, 0, 0], fullSeen = new Set();
+  let quizAfterFull = false, resetCounts = null, guard = 0;
+  while (guard++ < 6000) {
+    const info = a.quizInfo();
+    if (info && fullSeen.has(info.seat)) quizAfterFull = true;
+    if (a.done()) break;
+    if (resetCounts && a.progressText().includes('第 2 局')
+        && !a.progressText().includes('进贡')) break;
+    const act = a.aiAction();
+    if (!act) break;
+    if (!a.apply(act) || !b.apply(act)) throw new Error('整局动作被拒');
+    log.push(act);
+    if (act.t === 'quiz') {
+      quizPerSeat[act.seat]++;
+      if (quizPerSeat[act.seat] >= 3) fullSeen.add(act.seat);
+    }
+    if (act.t === 'next' && !resetCounts)
+      resetCounts = a.quizState().counts.slice();
+    if (a.actor() !== b.actor()) throw new Error('双端行动者不一致');
+  }
+  check('整局每人答题≤3 且多数答满', quizPerSeat.every(c => c <= 3)
+    && quizPerSeat.reduce((x, y) => x + y, 0) >= 8, JSON.stringify(quizPerSeat));
+  check('答满 3 道后本局不再出题', !quizAfterFull && fullSeen.size >= 2,
+    'full=' + [...fullSeen].join(','));
+  check('下一单局答题计数重置', !!resetCounts
+    && resetCounts.every(c => c === 0), JSON.stringify(resetCounts));
+  const replay = makePair(24680, { quiz: 1, quizRule: 'light3', questions });
+  for (const act of log) {
+    if (!replay[0].apply(act) || !replay[1].apply(act))
+      throw new Error('重演被拒 ' + JSON.stringify(act));
+  }
+  check('动作日志重演恢复一致（行动者/答题计数/进度）',
+    replay[0].actor() === a.actor()
+    && JSON.stringify(replay[0].quizState().counts)
+       === JSON.stringify(a.quizState().counts)
+    && replay[0].progressText() === a.progressText());
+}
+{
+  /* 统计：24 个种子整局答题数与触发时机分布 */
+  const counts = [], fracs = [];
+  for (let seed = 1; seed <= 24; seed++) {
+    const e = ParkTable.guandan({ seed: seed * 31337, seats, mySeat: 0,
+      cfg: { hostSeat: 0, quiz: 1, quizRule: 'light3', questions } });
+    let guard = 0, acts = 0; const trigAt = [];
+    while (!e.progressText().includes('看排行榜') && guard++ < 4000) {
+      const act = e.aiAction();
+      if (!act) break;
+      if (act.t === 'quiz') trigAt.push(acts);
+      if (act.t === 'play' || act.t === 'pass') acts++;
+      if (!e.apply(act)) throw new Error('统计局被拒');
+    }
+    counts.push(...e.quizState().counts);
+    trigAt.forEach(t => fracs.push(acts ? t / acts : 0));
+  }
+  const mean = counts.reduce((x, y) => x + y, 0) / counts.length;
+  const fullFrac = counts.filter(c => c === 3).length / counts.length;
+  fracs.sort((x, y) => x - y);
+  const median = fracs[Math.floor(fracs.length / 2)];
+  const p90 = fracs[Math.floor(fracs.length * 0.9)];
+  console.log('答题统计: 每人均值', mean.toFixed(2), '答满比例',
+    (fullFrac * 100).toFixed(0) + '%', '触发时机中位', median.toFixed(2),
+    'p90', p90.toFixed(2));
+  check('每人答题数封顶 3', Math.max(...counts) <= 3);
+  check('多数玩家答到接近 3 道（均值≥2.6、答满≥70%）',
+    mean >= 2.6 && fullFrac >= 0.7, `mean=${mean.toFixed(2)} full=${fullFrac}`);
+  check('触发时机分布合理（不挤开局、不拖局末）',
+    median >= 0.2 && median <= 0.65 && p90 <= 0.92,
+    `median=${median.toFixed(2)} p90=${p90.toFixed(2)}`);
+}
+
+{
+  /* 兼容：旧规则单局进行中（cfg 无 quizRule）→ 打完 → 下一局切轻松版 */
+  const pair = makePair(13579, { quiz: 1, questions }); /* 无 quizRule = 旧版 */
+  const [a, b] = pair;
+  check('旧房间开局按旧规则每回合答题', a.quizState().rule === 'every'
+    && !!a.quizInfo() && a.progressText().includes('答题中'));
+  check('旧规则界面提示下一局切换轻松版',
+    /旧规则/.test(renderText(a)) && /下一局切换轻松版/.test(renderText(a)));
+  const log = [];
+  let guard = 0;
+  while (!a.progressText().includes('看排行榜') && guard++ < 6000) {
+    const act = a.aiAction();
+    if (!act || !a.apply(act) || !b.apply(act)) throw new Error('旧规则局被拒');
+    log.push(act);
+  }
+  check('旧规则整局打完（每回合答题）',
+    log.filter(x => x.t === 'quiz').length > 12
+    && a.progressText().includes('看排行榜'));
+  /* 刷新重连：新引擎重演旧日志，状态一致不崩 */
+  const replay = makePair(13579, { quiz: 1, questions });
+  for (const act of log) {
+    if (!replay[0].apply(act) || !replay[1].apply(act))
+      throw new Error('旧日志重演被拒 ' + JSON.stringify(act));
+  }
+  check('刷新重连重演旧日志一致', replay[0].actor() === a.actor()
+    && replay[0].quizState().rule === 'every'
+    && replay[0].progressText() === a.progressText());
+  /* 房主广播 next+quizRule=light3（全员已刷新）→ 下一局轻松版 */
+  const next = { t: 'next', seat: 0, quizRule: 'light3' };
+  check('下一局切换轻松版', a.apply(next) && b.apply(next)
+    && a.quizState().rule === 'light3'
+    && a.quizState().counts.every(c => c === 0));
+  let guard2 = 0, quizActs2 = 0;
+  while (!a.progressText().includes('看排行榜') && guard2++ < 6000) {
+    const act = a.aiAction();
+    if (!act) break;
+    if (act.t === 'quiz') quizActs2++;
+    if (!a.apply(act) || !b.apply(act)) throw new Error('轻松版局被拒');
+  }
+  check('切换后整局每人≤3 道', a.quizState().counts.every(c => c <= 3)
+    && quizActs2 <= 12, JSON.stringify(a.quizState().counts));
+  /* 旧房主 next 不带 quizRule：保持旧规则不崩 */
+  const pair2 = makePair(97531, { quiz: 1, questions });
+  let g3 = 0;
+  while (!pair2[0].progressText().includes('看排行榜') && g3++ < 6000) {
+    const act = pair2[0].aiAction();
+    if (!act || !pair2[0].apply(act) || !pair2[1].apply(act)) break;
+  }
+  const nextOld = { t: 'next', seat: 0 };
+  check('旧房主 next 无规则字段保持旧规则',
+    pair2[0].apply(nextOld) && pair2[1].apply(nextOld)
+    && pair2[0].quizState().rule === 'every' && !!pair2[0].quizInfo()
+      || pair2[0].progressText().includes('进贡'));
+  /* 混合版本：旧引擎收到带 quizRule 的 next 不崩（未知字段忽略） */
+  const pair3 = makePair(11223, { quiz: 1, questions });
+  let g4 = 0;
+  while (!pair3[0].progressText().includes('看排行榜') && g4++ < 6000) {
+    const act = pair3[0].aiAction();
+    if (!act || !pair3[0].apply(act) || !pair3[1].apply(act)) break;
+  }
+  check('旧客户端收到未知 quizRule 字段不崩',
+    pair3[0].apply({ t: 'next', seat: 0, quizRule: 'every' }) === true);
 }
 
 /* ---- 均衡发牌统计：60 个种子四家强度 ---- */

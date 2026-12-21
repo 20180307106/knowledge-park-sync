@@ -140,20 +140,20 @@ gd_patch(
     "  panel.innerHTML = '<div class=\"result\" style=\"text-align:left;\">'\n"
     "    + '<h3 style=\"margin:8px 0;font-size:20px;\">♠ 选掼蛋版本</h3>'\n"
     "    + '<p><b>经典掼蛋</b>：进贡、还贡、抗贡，每局结束看排行榜。开局有知识彩蛋答题得逢人配。</p>'\n"
-    "    + '<p><b>知识答题掼蛋</b>：轮到谁出牌谁先答一道' + esc(state.pack.name) + '包知识题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位，领出答错/超时轮到下家领出；电脑约七成答对。进贡与排行榜同样适用。</p>'\n"
+    "    + '<p><b>知识答题掼蛋</b>：每单局每人最多答 3 道' + esc(state.pack.name) + '包知识题，游戏中随机时机出题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位，领出答错/超时轮到下家领出；答满 3 道后这一局不再答题，正常出牌。电脑同样最多 3 道、约七成答对。进贡与排行榜同样适用。</p>'\n"
     "    + '<div class=\"row-btns\"><button class=\"btn\" id=\"gdVerClassic\">经典掼蛋</button>'\n"
     "    + '<button class=\"btn rose\" id=\"gdVerQuiz\">知识答题掼蛋</button></div></div>';\n"
     "  $(\"#gdVerClassic\").onclick = function(){ $(\"#gameTitle\").textContent = \"掼蛋牌桌\"; startGuandan(mp, 0); };\n"
     "  $(\"#gdVerQuiz\").onclick = function(){ $(\"#gameTitle\").textContent = \"掼蛋牌桌 · 知识答题\"; startGuandan(mp, 1); };\n"
     "}")
-gd_patch("function startGuandan(mp){", "function startGuandan(mp, quiz){\n  var quizMode = !!quiz, quizAnswered = false;")
+gd_patch("function startGuandan(mp){", "function startGuandan(mp, quiz){\n  var quizMode = !!quiz, quizAnswered = false;\n  var quizCount = [0,0,0,0], quizTurnNo = [0,0,0,0], quizSchedule = [[],[],[],[]];")
 gd_patch(
     "每局结束先看排行榜再进下一局。</details>\";",
-    "每局结束先看排行榜再进下一局。\" + (quizMode ? \"本局是<b>知识答题掼蛋</b>：轮到谁出牌谁先答一道知识题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】并轮到下一位；领出者答错/超时轮到下家领出。电脑约七成答对。\" : \"\") + \"</details>\";")
+    "每局结束先看排行榜再进下一局。\" + (quizMode ? \"本局是<b>知识答题掼蛋</b>：每单局每人最多答 3 道题，游戏中随机时机出题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】并轮到下一位，领出者答错/超时轮到下家领出；答满 3 道后这一局不再答题，正常出牌。电脑同样最多 3 道、约七成答对。\" : \"\") + \"</details>\";")
 gd_patch(
     "  function advance(){\n    if(over) return;\n    if(placements()){ settleRound(); return; }\n    var seat = seats[current];",
     "  function advance(){\n    if(over) return;\n"
-    "    if(quizMode && !quizAnswered && !placements()){ gdQuizTurn(); return; }\n"
+    "    if(quizMode && !quizAnswered && !placements()){ if(gdQuizMaybeTrigger()) return; quizAnswered = true; }\n"
     "    if(placements()){ settleRound(); return; }\n    var seat = seats[current];")
 gd_patch(
     """    if(lastPlay && current===lastPlay.seat){ lastPlay = null; passes = 0; }
@@ -181,7 +181,7 @@ gd_patch(
   function settleRound(){""")
 gd_patch(
     '    gdTributeFlow(function(){\n    if(!mp){',
-    '    quizAnswered = false;\n    gdTributeFlow(function(){\n    if(!mp && !quizMode){')
+    '    quizAnswered = false; gdQuizResetRound(); /* 下一单局答题计数重置 */\n    gdTributeFlow(function(){\n    if(!mp && !quizMode){')
 gd_patch(
     '  if(cfg.g === "guandan") s += " · 四人组队打一局";',
     '  if(cfg.g === "guandan") s += cfg.qz ? " · 知识答题掼蛋" : " · 经典掼蛋";')
@@ -191,6 +191,18 @@ gd_patch(
 gd_patch(
     "    hands = [0,1,2,3].map(function(i){ return gdSortHand(deck.slice(i*27, i*27+27), level); });",
     "    hands = gdBalancedHands(deck); /* 每局重新随机洗牌 + 强度均衡 */")
+gd_patch(
+    '      + (finished.indexOf(idx)>=0 ? " · 已出完" : "") + "</div>"',
+    '      + (finished.indexOf(idx)>=0 ? " · 已出完" : "")'
+    '      + (quizMode ? " · 答题 " + quizCount[idx] + "/3" + (quizCount[idx]>=3 ? " 答满✓" : "") : "") + "</div>"')
+gd_patch(
+    '      + \'<span class="stat">两队级数 <b>\' + gdRankLabel(teamLevels[0]) + " : " + gdRankLabel(teamLevels[1]) + "</b></span>"\n'
+    '      + \'<span class="stat">得分 <b>\' + scoreEstimate() + "</b></span></div>";',
+    '      + \'<span class="stat">两队级数 <b>\' + gdRankLabel(teamLevels[0]) + " : " + gdRankLabel(teamLevels[1]) + "</b></span>"\n'
+    '      + \'<span class="stat">得分 <b>\' + scoreEstimate() + "</b></span>"'
+    '      + (quizMode ? \'<span class="stat">本局答题 <b>\' + quizCount[viewer] + "/3</b>"'
+    '          + (quizCount[viewer]>=3 ? " 答满✓正常玩" : " · 还剩 " + (3-quizCount[viewer]) + " 道") + "</span>" : "")'
+    '      + "</div>";')
 print("guandan balanced patch ok")
 print("guandan quiz patch ok")
 print("guandan single patch ok")

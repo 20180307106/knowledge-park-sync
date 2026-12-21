@@ -17,9 +17,11 @@
           {t:'tribute',seat,id} 进贡（id 须为手中最大非逢人配）
           {t:'return',seat,id} 还贡（id 须为不超过 10 的非逢人配，
           无此牌才可还最小牌；不能把刚收到的贡牌原样退回）
-          {t:'quiz',seat,choice} 知识答题版：轮到谁谁先答题（30 秒倒计时，
-          房主权威计时），答对直接进入出牌，答错或超时（choice=-1）
-          自动不要并轮到下一位（领出答错/超时轮到下家领出）
+          {t:'quiz',seat,choice} 知识答题版：规则按单局锁定——轻松版
+          每单局每人最多答 3 道、随机时机触发，旧版每回合答题（部署
+          前已开局的房间本局打完旧规则，下一局由房主在 {t:'next',
+          quizRule} 中广播切换；未知字段旧客户端忽略不崩）。答题 30 秒
+          倒计时房主权威计时，答对直接出牌，答错/超时自动不要轮转
      UNO  {t:'play',seat,id,color?,uno?} / {t:'draw',seat} / {t:'pass',seat}
 */
 (function(root){
@@ -139,18 +141,52 @@ root.ParkTable.guandan = function(rawCtx){
     : Math.max(0, seats.findIndex(function(x){ return x.human; }));
   /* 阶段机：play 出牌 / board 本局排行榜（等房主下一局）/ tribute 进贡还贡 */
   var phase = "play", prevOrder = null;
-  /* 知识答题掼蛋：cfg.quiz=1 时每回合先答题（30 秒倒计时，房主权威
-     计时、超时广播 choice=-1）；题目 cfg.questions 由房间层按种子+
-     知识包生成，各端一致，答题动作广播重演。 */
+  /* 知识答题掼蛋：cfg.quiz=1 时每单局每人最多答 3 道，随机时机触发
+     （30 秒倒计时，房主权威计时、超时广播 choice=-1）；题目
+     cfg.questions 由房间层按种子+知识包生成，各端一致，答题动作
+     广播重演。触发排期在每局发牌时由种子 RNG 为每人预排 3 个
+     「自己的第几个回合」触发点（第 2–5 / 8–13 / 15–21 回合各随机
+     一个，分布在前中后段、不挤开局也不拖局末），各端推导一致、
+     断线重演可恢复；答满 3 道后本局回合直接正常出牌。 */
   var quizMode = !!(ctx.cfg.quiz && Array.isArray(ctx.cfg.questions)
     && ctx.cfg.questions.length);
   var quizIdx = 0, quizPending = false, quizLast = null;
   var quizStats = [0, 1, 2, 3].map(function(){ return { right: 0, wrong: 0 }; });
+  /* 规则版本按单局锁定：cfg.quizRule='light3' 轻松版（每人最多 3 道
+     随机出题）；缺省/'every' 为旧版每回合答题——部署前已开局的房间
+     cfg 无此字段，刷新重连重演旧日志仍按旧规则打完本局，下一局由
+     房主在 next 动作里广播 quizRule 切换（全员新版才切轻松版）。 */
+  var quizRule = ctx.cfg.quizRule === "light3" ? "light3" : "every";
+  var quizCount = [0, 0, 0, 0];   /* 本局每人已答道数（轻松版上限 3） */
+  var quizTurnNo = [0, 0, 0, 0];  /* 本局每人已轮到的回合数 */
+  var quizSchedule = [[], [], [], []];
   function quizQuestion(){
     return quizMode ? ctx.cfg.questions[quizIdx % ctx.cfg.questions.length] : null;
   }
+  function resetQuizRound(){
+    quizCount = [0, 0, 0, 0];
+    quizTurnNo = [0, 0, 0, 0];
+    if(!quizMode || quizRule !== "light3"){
+      quizSchedule = [[], [], [], []]; return; }
+    quizSchedule = [0, 1, 2, 3].map(function(){
+      return [2 + Math.floor(rng() * 4),
+              8 + Math.floor(rng() * 6),
+              15 + Math.floor(rng() * 7)];
+    });
+  }
   function beginTurn(){
-    if(quizMode && phase === "play" && !over) quizPending = true;
+    quizPending = false;
+    if(!quizMode || phase !== "play" || over) return;
+    if(finished.indexOf(current) >= 0) return;
+    quizTurnNo[current]++;
+    if(quizRule === "every"){
+      quizCount[current]++;
+      quizPending = true;
+    } else if(quizCount[current] < 3
+        && quizSchedule[current].indexOf(quizTurnNo[current]) >= 0){
+      quizCount[current]++;
+      quizPending = true;
+    }
   }
   var tributePairs = [], tributeStep = 0, tributeLog = [], tributeAnti = false;
   var prevWeakest = -1, dealTries = 1; /* 均衡发牌：防同一玩家连续烂牌 */
@@ -320,6 +356,8 @@ root.ParkTable.guandan = function(rawCtx){
     selected = {}; hintNote = "";
     current = leaderSeat;
     quizPending = false;
+    quizLast = null;
+    resetQuizRound(); /* 下一单局答题计数重置、重新随机排期 */
   }
   function settleRound(){
     var order = placements();
@@ -404,6 +442,10 @@ root.ParkTable.guandan = function(rawCtx){
       if(over || !action || typeof action.t !== "string") return false;
       if(phase === "board"){
         if(action.t !== "next" || action.seat !== hostSeat) return false;
+        /* 房主广播下一局规则版本；旧房主不带此字段则保持当前规则，
+           旧客户端收到未知字段直接忽略，不崩局 */
+        if(action.quizRule === "light3" || action.quizRule === "every")
+          quizRule = action.quizRule;
         leaderSeat = prevOrder ? prevOrder[0] : leaderSeat;
         deal();
         setupTribute();
@@ -498,7 +540,14 @@ root.ParkTable.guandan = function(rawCtx){
        每答一题递增，作倒计时轮次标识，断线重演后不重复计时已答题 */
     quizInfo: function(){
       if(!quizMode || over || phase !== "play" || !quizPending) return null;
-      return { seat: current, idx: quizIdx, human: !!seats[current].human };
+      return { seat: current, idx: quizIdx, human: !!seats[current].human,
+               count: quizCount[current], counts: quizCount.slice() };
+    },
+    /* 本局答题进度（界面/验证用）：每人已答道数与触发排期 */
+    quizState: function(){
+      return { rule: quizRule, counts: quizCount.slice(),
+               turns: quizTurnNo.slice(),
+               schedule: quizSchedule.map(function(x){ return x.slice(); }) };
     },
     aiAction: function(){
       if(over) return null;
@@ -568,7 +617,9 @@ root.ParkTable.guandan = function(rawCtx){
       if(phase === "board") return "第 " + roundNo + " 局结束 · 看排行榜";
       if(phase === "tribute") return "第 " + roundNo + " 局 · 进贡还贡中";
       if(quizMode && quizPending)
-        return "第 " + roundNo + " 局 · " + seats[current].name + " 答题中";
+        return "第 " + roundNo + " 局 · " + seats[current].name
+          + " 答题中" + (quizRule === "light3"
+              ? "（第 " + quizCount[current] + "/3 道）" : "");
       var mine = finished.indexOf(mySeat);
       var head = mine >= 0
         ? "已出完（" + PLACE_NAME[mine + 1] + "）"
@@ -641,6 +692,9 @@ root.ParkTable.guandan = function(rawCtx){
           + '<div style="font-size:13px;color:var(--muted,#666);">还剩 <b>'
           + hands[idx].length + "</b> 张"
           + (finished.indexOf(idx) >= 0 && phase === "play" ? " · 已出完" : "")
+          + (quizMode && quizRule === "light3"
+              ? " · 答题 " + quizCount[idx] + "/3"
+                + (quizCount[idx] >= 3 ? " 答满✓" : "") : "")
           + (now && phase === "play" ? " · 出牌中"
              : now && phase === "tribute" ? " · 进贡/还贡中" : "") + "</div>"
           + '<div style="min-height:44px;margin-top:4px;">' + playHtml + "</div></div>";
@@ -654,6 +708,12 @@ root.ParkTable.guandan = function(rawCtx){
         + "<span>两队级数 <b>" + gdRankLabel(teamLevels[0]) + " : "
         + gdRankLabel(teamLevels[1]) + "</b></span>"
         + "<span>我的累计 <b>" + scores[mySeat] + "</b> 分</span>"
+        + (quizMode && quizRule === "light3"
+            ? "<span>本局答题 <b>" + quizCount[mySeat] + "/3</b>"
+              + (quizCount[mySeat] >= 3 ? " 答满✓正常玩"
+                 : " · 还剩 " + (3 - quizCount[mySeat]) + " 道") + "</span>"
+            : quizMode ? "<span>本局旧规则：每回合答题，下一局切换轻松版"
+              + "（每人最多 3 道）</span>" : "")
         + '<span style="color:var(--muted,#888);">均衡洗牌发牌</span></div>';
 
       function boardHTML(){
@@ -730,6 +790,10 @@ root.ParkTable.guandan = function(rawCtx){
                   : " 答错了（选了「" + escFn(quizLast.chosen)
                     + "」，正确答案「" + escFn(quizLast.answer)
                     + "」），自动【不要】，轮到下一位。")
+          + (quizRule === "light3"
+              ? "（本局已答 " + quizCount[quizLast.seat] + "/3"
+                + (quizCount[quizLast.seat] >= 3 ? "，答满✓本局不再答题" : "")
+                + "）" : "")
           + "</div>";
       }
       if(quizMode && quizPending && phase === "play"){
@@ -747,7 +811,13 @@ root.ParkTable.guandan = function(rawCtx){
           var qq = quizQuestion();
           html += '<div style="' + BOX + 'margin-bottom:8px;">'
             + '<div style="font-weight:800;margin-bottom:4px;">📚 知识答题 · '
-            + "轮到你答题：答对直接出牌，答错或超时自动【不要】轮到下一位</div>"
+            + (quizRule === "light3"
+                ? "随机出题轮到你（本局第 " + quizCount[mySeat] + "/3 道）："
+                  + "答对直接出牌，答错或超时自动【不要】轮到下一位；"
+                  + "每局最多答 3 道，答满后正常玩"
+                : "轮到你答题（本局旧规则）：答对直接出牌，答错或超时"
+                  + "自动【不要】轮到下一位；下一局切换轻松版，每人最多 3 道")
+            + "</div>"
             + clockHtml
             + '<div style="margin-bottom:8px;">' + escFn(qq.prompt) + "</div>"
             + '<div style="display:flex;flex-direction:column;gap:6px;">'
@@ -763,7 +833,10 @@ root.ParkTable.guandan = function(rawCtx){
             + "</div>";
         } else {
           html += '<div style="' + BOX + 'margin-bottom:8px;">'
-            + '<div style="font-weight:800;margin-bottom:4px;">📚 知识答题</div>'
+            + '<div style="font-weight:800;margin-bottom:4px;">📚 知识答题'
+            + (quizRule === "light3"
+                ? " · " + escFn(seats[current].name) + " 本局第 "
+                  + quizCount[current] + "/3 道" : "") + "</div>"
             + clockHtml
             + '<div style="color:var(--muted,#666);">'
             + escFn(seats[current].name)
@@ -899,9 +972,17 @@ root.ParkTable.guandan = function(rawCtx){
         + "（双下两人合计）则抗贡免贡，头游先出。还贡不能还逢人配，也不能"
         + "把刚收到的贡牌原样退回。每局结束先看排行榜，房主点下一局。"
         + (quizMode
-            ? "本局是<b>知识答题掼蛋</b>：轮到谁出牌谁先答一道知识题（30 秒倒计时），"
-              + "答对直接出牌，答错或超时自动【不要】并轮到下一位；"
-              + "领出者答错/超时轮到下家领出。电脑约七成答对。"
+            ? (quizRule === "light3"
+                ? "本局是<b>知识答题掼蛋（轻松版）</b>：每单局每人最多答 3 道题，"
+                  + "游戏中随机时机出题（30 秒倒计时），答对直接出牌，答错或"
+                  + "超时自动【不要】并轮到下一位，领出者答错/超时轮到下家"
+                  + "领出；答满 3 道后这一局不再答题，正常出牌。电脑同样最多"
+                  + " 3 道、约七成答对。"
+                : "本局是<b>知识答题掼蛋（旧规则）</b>：这一局按开局时的规则"
+                  + "每回合答题打完（30 秒倒计时，答对直接出牌，答错/超时"
+                  + "自动【不要】）；下一局自动切换轻松版——每人最多答 3 道、"
+                  + "随机出题、答满正常玩。没刷新页面的玩家请在局间刷新一次"
+                  + "（房间码不变，用同一昵称重进即可回到牌桌）。")
             : "")
         + "</details>";
 
