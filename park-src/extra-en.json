@@ -1,0 +1,1432 @@
+[
+  {
+    "term": "agenda",
+    "meaning": "议程",
+    "question": "Please check the ___ before the meeting; it lists what we will discuss.",
+    "answer": "agenda",
+    "distractors": [
+      "budget",
+      "contract",
+      "invoice"
+    ],
+    "explanation": "例句：Please check the agenda before the meeting.",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "meeting minutes",
+    "meaning": "会议纪要",
+    "question": "「meeting minutes」是什么意思？",
+    "answer": "会议纪要",
+    "distractors": [
+      "会议地点",
+      "会议主持人",
+      "会议邀请函"
+    ],
+    "explanation": "例句：She sent the meeting minutes after the call.",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "postpone",
+    "meaning": "推迟",
+    "question": "We need to ___ the meeting to Friday because the manager is away.",
+    "answer": "postpone",
+    "distractors": [
+      "cancel",
+      "attend",
+      "chair"
+    ],
+    "explanation": "postpone the meeting to Friday 表示把会议推迟到周五。",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "attendee",
+    "meaning": "与会者",
+    "question": "「attendee」是什么意思？",
+    "answer": "与会者",
+    "distractors": [
+      "演讲者",
+      "翻译员",
+      "赞助商"
+    ],
+    "explanation": "例句：Each attendee received a name badge.",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "brainstorm",
+    "meaning": "头脑风暴",
+    "question": "「brainstorm」是什么意思？",
+    "answer": "头脑风暴",
+    "distractors": [
+      "做预算",
+      "签合同",
+      "查库存"
+    ],
+    "explanation": "例句：Let's brainstorm ideas for the new product.",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "deadline",
+    "meaning": "截止日期",
+    "question": "The ___ for sending the quotation is Friday noon.",
+    "answer": "deadline",
+    "distractors": [
+      "holiday",
+      "birthday",
+      "weekend"
+    ],
+    "explanation": "例句：The deadline for the report is Monday.",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "follow up",
+    "meaning": "跟进",
+    "question": "Could you please ___ on this matter and update me tomorrow?",
+    "answer": "follow up",
+    "distractors": [
+      "break down",
+      "turn down",
+      "set off"
+    ],
+    "explanation": "follow up on a matter 表示跟进某事，礼貌请求对方后续反馈。",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "action item",
+    "meaning": "待办事项",
+    "question": "「action item」是什么意思？",
+    "answer": "待办事项",
+    "distractors": [
+      "会议茶歇",
+      "表决结果",
+      "参会名单"
+    ],
+    "explanation": "例句：Sending the quotation is my action item.",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "kick off",
+    "meaning": "启动；开始",
+    "question": "It's 9 a.m. and everyone is ready. Let's ___ the meeting.",
+    "answer": "kick off",
+    "distractors": [
+      "wrap up",
+      "call off",
+      "put off"
+    ],
+    "explanation": "kick off the meeting 表示开始会议。",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "wrap up",
+    "meaning": "总结；结束",
+    "question": "「wrap up」在会议中是什么意思？",
+    "answer": "总结；结束",
+    "distractors": [
+      "提前到场",
+      "记录迟到",
+      "安排座位"
+    ],
+    "explanation": "例句：Let's wrap up by confirming the next steps.",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "consensus",
+    "meaning": "共识",
+    "question": "「consensus」是什么意思？",
+    "answer": "共识",
+    "distractors": [
+      "分歧",
+      "投票箱",
+      "议程表"
+    ],
+    "explanation": "例句：We reached a consensus on the price.",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "reschedule",
+    "meaning": "改期",
+    "question": "Sorry, could we ___ our call to Thursday afternoon?",
+    "answer": "reschedule",
+    "distractors": [
+      "remind",
+      "confirm",
+      "record"
+    ],
+    "explanation": "reschedule our call to Thursday 表示把通话改到周四，是礼貌改期说法。",
+    "category": "商务英语-会议"
+  },
+  {
+    "term": "attachment",
+    "meaning": "附件",
+    "question": "I cannot open the ___ in your email; could you resend the file?",
+    "answer": "attachment",
+    "distractors": [
+      "signature",
+      "subject",
+      "recipient"
+    ],
+    "explanation": "例句：Please open the attachment to see the catalog.",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "CC",
+    "meaning": "抄送",
+    "question": "邮件里的「CC」是什么意思？",
+    "answer": "抄送",
+    "distractors": [
+      "密送",
+      "转发",
+      "回复全部"
+    ],
+    "explanation": "例句：Please CC my manager on this email.",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "subject line",
+    "meaning": "邮件主题行",
+    "question": "「subject line」是什么意思？",
+    "answer": "邮件主题行",
+    "distractors": [
+      "邮件正文",
+      "落款",
+      "附件名"
+    ],
+    "explanation": "例句：Write a clear subject line for your email.",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "in reply to",
+    "meaning": "回复（某邮件）",
+    "question": "___ your email of May 3, here are the prices you asked for.",
+    "answer": "In reply to",
+    "distractors": [
+      "Please find attached",
+      "Looking forward to",
+      "Sorry for the delay in"
+    ],
+    "explanation": "In reply to your email 是正式邮件开头，表示回复对方来信。",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "please find attached",
+    "meaning": "请查收附件",
+    "question": "___, the quotation for the LED drivers.",
+    "answer": "Please find attached",
+    "distractors": [
+      "I look forward to",
+      "Thank you for your patience",
+      "Sorry to trouble you"
+    ],
+    "explanation": "Please find attached 后接附件内容，是邮件礼貌用语。",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "looking forward to your reply",
+    "meaning": "期待您的回复",
+    "question": "邮件结尾「Looking forward to your reply」是什么意思？",
+    "answer": "期待您的回复",
+    "distractors": [
+      "请立即付款",
+      "附件已删除",
+      "会议已取消"
+    ],
+    "explanation": "这是邮件结尾礼貌用语，表示期待对方回复。",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "kindly note",
+    "meaning": "请注意",
+    "question": "___ that the prices are valid for 30 days.",
+    "answer": "Kindly note",
+    "distractors": [
+      "Kindly attached",
+      "Kindly looking",
+      "Kindly reply to"
+    ],
+    "explanation": "Kindly note that... 礼貌提醒对方注意某事项。",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "as requested",
+    "meaning": "按您的要求",
+    "question": "You asked for our catalog yesterday. ___, I have attached it.",
+    "answer": "As requested",
+    "distractors": [
+      "As a result",
+      "In contrast",
+      "On the other hand"
+    ],
+    "explanation": "As requested 表示按对方要求办理。",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "do not hesitate to contact us",
+    "meaning": "请随时联系我们",
+    "question": "「Please do not hesitate to contact us」是什么意思？",
+    "answer": "请随时联系我们",
+    "distractors": [
+      "请勿联系我们",
+      "请删除此邮件",
+      "请确认收货"
+    ],
+    "explanation": "这是邮件礼貌用语，邀请对方随时联系。",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "sorry for the delay",
+    "meaning": "抱歉回复晚了",
+    "question": "邮件开头想为回复晚了道歉，应说：___ in replying.",
+    "answer": "Sorry for the delay",
+    "distractors": [
+      "Thanks for the order",
+      "Welcome to our booth",
+      "Congratulations on"
+    ],
+    "explanation": "Sorry for the delay in replying 是礼貌致歉开场。",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "best regards",
+    "meaning": "此致敬意；祝好",
+    "question": "邮件落款「Best regards」是什么意思？",
+    "answer": "此致敬意；祝好",
+    "distractors": [
+      "紧急通知",
+      "附件说明",
+      "付款提醒"
+    ],
+    "explanation": "Best regards 是正式邮件常用礼貌落款。",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "forward an email",
+    "meaning": "转发邮件",
+    "question": "「forward an email」是什么意思？",
+    "answer": "转发邮件",
+    "distractors": [
+      "删除邮件",
+      "打印邮件",
+      "加密邮件"
+    ],
+    "explanation": "例句：Please forward this email to the sales team.",
+    "category": "商务英语-邮件"
+  },
+  {
+    "term": "negotiate",
+    "meaning": "谈判；协商",
+    "question": "We can ___ the price if your order quantity is large.",
+    "answer": "negotiate",
+    "distractors": [
+      "deliver",
+      "inspect",
+      "pack"
+    ],
+    "explanation": "例句：We can negotiate the price for large orders.",
+    "category": "商务英语-谈判"
+  },
+  {
+    "term": "compromise",
+    "meaning": "妥协",
+    "question": "「compromise」是什么意思？",
+    "answer": "妥协",
+    "distractors": [
+      "拒绝",
+      "投诉",
+      "退款"
+    ],
+    "explanation": "例句：Both sides made a compromise.",
+    "category": "商务英语-谈判"
+  },
+  {
+    "term": "terms and conditions",
+    "meaning": "条款与条件",
+    "question": "「terms and conditions」是什么意思？",
+    "answer": "条款与条件",
+    "distractors": [
+      "产品目录",
+      "公司简介",
+      "运输路线"
+    ],
+    "explanation": "例句：Please read the terms and conditions carefully.",
+    "category": "商务英语-谈判"
+  },
+  {
+    "term": "discount",
+    "meaning": "折扣",
+    "question": "「discount」是什么意思？",
+    "answer": "折扣",
+    "distractors": [
+      "运费",
+      "关税",
+      "定金"
+    ],
+    "explanation": "例句：We offer a 5% discount for bulk orders.",
+    "category": "商务英语-谈判"
+  },
+  {
+    "term": "bulk order",
+    "meaning": "大批量订单",
+    "question": "If you place a ___, we can offer a better unit price.",
+    "answer": "bulk order",
+    "distractors": [
+      "sample order",
+      "single carton",
+      "trial pack"
+    ],
+    "explanation": "bulk order 指大批量订单，通常可争取更低单价。",
+    "category": "商务英语-谈判"
+  },
+  {
+    "term": "meet halfway",
+    "meaning": "各让一步",
+    "question": "Your price is high and ours is low. Can we ___?",
+    "answer": "meet halfway",
+    "distractors": [
+      "break even",
+      "call it off",
+      "sign up"
+    ],
+    "explanation": "meet halfway 表示双方各让一步。",
+    "category": "商务英语-谈判"
+  },
+  {
+    "term": "bottom line",
+    "meaning": "底线；最低限度",
+    "question": "This is our ___ price; we cannot go any lower.",
+    "answer": "bottom line",
+    "distractors": [
+      "retail",
+      "market",
+      "listed"
+    ],
+    "explanation": "bottom line price 指底线价格。",
+    "category": "商务英语-谈判"
+  },
+  {
+    "term": "concession",
+    "meaning": "让步",
+    "question": "「concession」在谈判中是什么意思？",
+    "answer": "让步",
+    "distractors": [
+      "僵局",
+      "报价单",
+      "交货期"
+    ],
+    "explanation": "例句：A small concession can help close the deal.",
+    "category": "商务英语-谈判"
+  },
+  {
+    "term": "win-win",
+    "meaning": "双赢的",
+    "question": "「win-win」是什么意思？",
+    "answer": "双赢的",
+    "distractors": [
+      "单方面获利的",
+      "亏损的",
+      "延期的"
+    ],
+    "explanation": "例句：We are looking for a win-win solution.",
+    "category": "商务英语-谈判"
+  },
+  {
+    "term": "counteroffer",
+    "meaning": "还价；反报价",
+    "question": "「counteroffer」是什么意思？",
+    "answer": "还价；反报价",
+    "distractors": [
+      "接受报价",
+      "取消订单",
+      "支付尾款"
+    ],
+    "explanation": "例句：The buyer made a counteroffer of $2.50.",
+    "category": "商务英语-谈判"
+  },
+  {
+    "term": "quotation",
+    "meaning": "报价单",
+    "question": "I will send you a ___ with unit prices tomorrow.",
+    "answer": "quotation",
+    "distractors": [
+      "packing list",
+      "bill of lading",
+      "warranty card"
+    ],
+    "explanation": "例句：I will send you a quotation today.",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "unit price",
+    "meaning": "单价",
+    "question": "「unit price」是什么意思？",
+    "answer": "单价",
+    "distractors": [
+      "总重量",
+      "箱数",
+      "体积"
+    ],
+    "explanation": "例句：The unit price is $3.20 per piece.",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "MOQ",
+    "meaning": "最小起订量",
+    "question": "「MOQ」是什么意思？",
+    "answer": "最小起订量",
+    "distractors": [
+      "最大库存量",
+      "平均交货期",
+      "产品毛重"
+    ],
+    "explanation": "MOQ 是 minimum order quantity 的缩写。",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "lead time",
+    "meaning": "交货周期；生产周期",
+    "question": "Our ___ is 25 days after receiving the deposit.",
+    "answer": "lead time",
+    "distractors": [
+      "warranty",
+      "payment term",
+      "validity"
+    ],
+    "explanation": "例句：Our lead time is 25 days after deposit.",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "sample",
+    "meaning": "样品",
+    "question": "Could you send us two ___ for testing before we order?",
+    "answer": "samples",
+    "distractors": [
+      "invoices",
+      "cartons",
+      "contracts"
+    ],
+    "explanation": "send samples for testing 表示寄样品供测试。",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "proforma invoice",
+    "meaning": "形式发票",
+    "question": "「proforma invoice」是什么意思？",
+    "answer": "形式发票",
+    "distractors": [
+      "商业发票",
+      "海关发票",
+      "运费发票"
+    ],
+    "explanation": "形式发票常用于确认订单和付款安排。",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "purchase order",
+    "meaning": "采购订单",
+    "question": "「purchase order」是什么意思？",
+    "answer": "采购订单",
+    "distractors": [
+      "销售合同",
+      "询价邮件",
+      "出货通知"
+    ],
+    "explanation": "例句：Please send us your purchase order.",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "deposit",
+    "meaning": "定金",
+    "question": "We start production after receiving a 30% ___.",
+    "answer": "deposit",
+    "distractors": [
+      "discount",
+      "refund",
+      "commission"
+    ],
+    "explanation": "receive a deposit 表示收到定金后安排生产。",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "balance payment",
+    "meaning": "尾款",
+    "question": "「balance payment」是什么意思？",
+    "answer": "尾款",
+    "distractors": [
+      "首付款",
+      "运费",
+      "样品费"
+    ],
+    "explanation": "例句：The balance payment is due before shipment.",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "OEM",
+    "meaning": "贴牌代工",
+    "question": "「OEM」服务是什么意思？",
+    "answer": "贴牌代工",
+    "distractors": [
+      "自主品牌零售",
+      "跨境直播",
+      "海外仓储"
+    ],
+    "explanation": "OEM 指按客户品牌和要求代工生产。",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "ODM",
+    "meaning": "原厂设计代工",
+    "question": "「ODM」服务是什么意思？",
+    "answer": "原厂设计代工",
+    "distractors": [
+      "只卖现货",
+      "只做物流",
+      "只做售后"
+    ],
+    "explanation": "ODM 指工厂提供设计，客户贴牌销售。",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "specification",
+    "meaning": "规格参数",
+    "question": "Please check the ___: input 220V, output 24V, IP67.",
+    "answer": "specifications",
+    "distractors": [
+      "certificates",
+      "packaging photos",
+      "shipping marks"
+    ],
+    "explanation": "specifications 指产品规格参数。",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "waterproof rating",
+    "meaning": "防水等级",
+    "question": "IP67 describes the ___ of this LED power supply.",
+    "answer": "waterproof rating",
+    "distractors": [
+      "input voltage",
+      "cable length",
+      "working temperature"
+    ],
+    "explanation": "waterproof rating 指防水等级，如 IP67、IP68。",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "warranty",
+    "meaning": "保修期；保修",
+    "question": "This LED driver comes with a 3-year ___.",
+    "answer": "warranty",
+    "distractors": [
+      "discount",
+      "shipment",
+      "catalog"
+    ],
+    "explanation": "例句：This driver comes with a 3-year warranty.",
+    "category": "商务英语-报价订单"
+  },
+  {
+    "term": "shipment",
+    "meaning": "货物；发货",
+    "question": "「shipment」是什么意思？",
+    "answer": "货物；发货",
+    "distractors": [
+      "询盘",
+      "样品",
+      "展会"
+    ],
+    "explanation": "例句：The shipment will leave Shenzhen next week.",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "freight",
+    "meaning": "运费；货运",
+    "question": "Sea ___ is usually cheaper than air freight for heavy goods.",
+    "answer": "freight",
+    "distractors": [
+      "duty",
+      "insurance",
+      "tax"
+    ],
+    "explanation": "例句：Sea freight is cheaper than air freight.",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "FOB",
+    "meaning": "离岸价",
+    "question": "「FOB Shenzhen」是什么意思？",
+    "answer": "离岸价（深圳港交货）",
+    "distractors": [
+      "到岸价（含运保）",
+      "含税零售价",
+      "出厂含税价"
+    ],
+    "explanation": "FOB 指卖方在指定港口交货的价格术语。",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "CIF",
+    "meaning": "到岸价",
+    "question": "「CIF Hamburg」是什么意思？",
+    "answer": "到岸价（成本加运费保险）",
+    "distractors": [
+      "离岸价",
+      "工厂交货价",
+      "清关后交货价"
+    ],
+    "explanation": "CIF 包含成本、保险费和运费。",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "customs clearance",
+    "meaning": "清关",
+    "question": "「customs clearance」是什么意思？",
+    "answer": "清关",
+    "distractors": [
+      "验厂",
+      "装柜",
+      "打样"
+    ],
+    "explanation": "例句：Customs clearance may take two days.",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "packing list",
+    "meaning": "装箱单",
+    "question": "「packing list」是什么意思？",
+    "answer": "装箱单",
+    "distractors": [
+      "报价单",
+      "采购单",
+      "保修单"
+    ],
+    "explanation": "装箱单列明每箱数量、重量和体积。",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "bill of lading",
+    "meaning": "提单",
+    "question": "「bill of lading」是什么意思？",
+    "answer": "提单",
+    "distractors": [
+      "装箱单",
+      "形式发票",
+      "原产地证"
+    ],
+    "explanation": "提单是海运提货的重要单据。",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "carton",
+    "meaning": "纸箱",
+    "question": "Each ___ contains 50 pieces.",
+    "answer": "carton",
+    "distractors": [
+      "pallet",
+      "container",
+      "warehouse"
+    ],
+    "explanation": "carton 指装货的纸箱。",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "gross weight",
+    "meaning": "毛重",
+    "question": "「gross weight」是什么意思？",
+    "answer": "毛重",
+    "distractors": [
+      "净重",
+      "体积重",
+      "单件重量"
+    ],
+    "explanation": "毛重是货物加包装的总重量。",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "delivery date",
+    "meaning": "交货日期",
+    "question": "Could you please confirm the ___ for this order?",
+    "answer": "delivery date",
+    "distractors": [
+      "expiry date",
+      "production batch",
+      "serial number"
+    ],
+    "explanation": "confirm the delivery date 是礼貌确认交货日期。",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "warehouse",
+    "meaning": "仓库",
+    "question": "The goods are stored in our ___ before shipment.",
+    "answer": "warehouse",
+    "distractors": [
+      "showroom",
+      "office",
+      "customs"
+    ],
+    "explanation": "例句：The goods are stored in our warehouse.",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "tracking number",
+    "meaning": "物流单号",
+    "question": "Here is the ___ so you can check where your parcel is.",
+    "answer": "tracking number",
+    "distractors": [
+      "invoice number",
+      "model number",
+      "batch number"
+    ],
+    "explanation": "tracking number 用于查询包裹物流状态。",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "export",
+    "meaning": "出口",
+    "question": "We ___ LED power supplies to Europe.",
+    "answer": "export",
+    "distractors": [
+      "import",
+      "retail",
+      "install"
+    ],
+    "explanation": "export to Europe 表示出口到欧洲。",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "import duty",
+    "meaning": "进口关税",
+    "question": "「import duty」是什么意思？",
+    "answer": "进口关税",
+    "distractors": [
+      "出口退税",
+      "增值税发票",
+      "港口费"
+    ],
+    "explanation": "例句：Import duty is paid by the buyer.",
+    "category": "商务英语-物流外贸"
+  },
+  {
+    "term": "target market",
+    "meaning": "目标市场",
+    "question": "「target market」是什么意思？",
+    "answer": "目标市场",
+    "distractors": [
+      "批发市场",
+      "股票市场",
+      "人才市场"
+    ],
+    "explanation": "例句：Our target market is outdoor lighting brands in Europe.",
+    "category": "商务英语-市场营销"
+  },
+  {
+    "term": "brand awareness",
+    "meaning": "品牌知名度",
+    "question": "「brand awareness」是什么意思？",
+    "answer": "品牌知名度",
+    "distractors": [
+      "品牌注册费",
+      "产品合格率",
+      "客户投诉率"
+    ],
+    "explanation": "例句：Social media can raise brand awareness.",
+    "category": "商务英语-市场营销"
+  },
+  {
+    "term": "launch a product",
+    "meaning": "发布新产品",
+    "question": "We will ___ at the lighting fair next month.",
+    "answer": "launch a new product",
+    "distractors": [
+      "recall a product",
+      "discontinue a product",
+      "repair a product"
+    ],
+    "explanation": "launch a new product 表示发布新产品。",
+    "category": "商务英语-市场营销"
+  },
+  {
+    "term": "social media marketing",
+    "meaning": "社交媒体营销",
+    "question": "「social media marketing」是什么意思？",
+    "answer": "社交媒体营销",
+    "distractors": [
+      "电话销售",
+      "上门推销",
+      "展会搭建"
+    ],
+    "explanation": "例句：Short videos are part of social media marketing.",
+    "category": "商务英语-市场营销"
+  },
+  {
+    "term": "conversion rate",
+    "meaning": "转化率",
+    "question": "「conversion rate」在电商中是什么意思？",
+    "answer": "转化率",
+    "distractors": [
+      "退货率",
+      "点击成本",
+      "库存周转天数"
+    ],
+    "explanation": "转化率指访客变成买家的比例。",
+    "category": "商务英语-市场营销"
+  },
+  {
+    "term": "advertisement",
+    "meaning": "广告",
+    "question": "「advertisement」是什么意思？",
+    "answer": "广告",
+    "distractors": [
+      "说明书",
+      "合同",
+      "发票"
+    ],
+    "explanation": "例句：This advertisement highlights waterproof performance.",
+    "category": "商务英语-市场营销"
+  },
+  {
+    "term": "customer feedback",
+    "meaning": "客户反馈",
+    "question": "We collect ___ to improve our products.",
+    "answer": "customer feedback",
+    "distractors": [
+      "raw materials",
+      "shipping cartons",
+      "office supplies"
+    ],
+    "explanation": "collect customer feedback 表示收集客户反馈。",
+    "category": "商务英语-市场营销"
+  },
+  {
+    "term": "promote",
+    "meaning": "推广",
+    "question": "How do you ___ your products online?",
+    "answer": "promote",
+    "distractors": [
+      "pack",
+      "inspect",
+      "deliver"
+    ],
+    "explanation": "promote products online 表示在线推广产品。",
+    "category": "商务英语-市场营销"
+  },
+  {
+    "term": "competitor",
+    "meaning": "竞争对手",
+    "question": "Our ___ lowered its price, so we need a better offer.",
+    "answer": "competitor",
+    "distractors": [
+      "supplier",
+      "partner",
+      "distributor"
+    ],
+    "explanation": "例句：Our competitor lowered its price.",
+    "category": "商务英语-市场营销"
+  },
+  {
+    "term": "market research",
+    "meaning": "市场调研",
+    "question": "「market research」是什么意思？",
+    "answer": "市场调研",
+    "distractors": [
+      "市场摊位",
+      "销售提成",
+      "广告预算"
+    ],
+    "explanation": "例句：Market research helps us choose the right price.",
+    "category": "商务英语-市场营销"
+  },
+  {
+    "term": "complaint",
+    "meaning": "投诉",
+    "question": "We received a ___ about late delivery from a customer.",
+    "answer": "complaint",
+    "distractors": [
+      "compliment",
+      "inquiry",
+      "repeat order"
+    ],
+    "explanation": "例句：We received a complaint about late delivery.",
+    "category": "商务英语-客户服务"
+  },
+  {
+    "term": "refund",
+    "meaning": "退款",
+    "question": "「refund」是什么意思？",
+    "answer": "退款",
+    "distractors": [
+      "补货",
+      "维修",
+      "换包装"
+    ],
+    "explanation": "例句：We will issue a refund within five days.",
+    "category": "商务英语-客户服务"
+  },
+  {
+    "term": "replacement",
+    "meaning": "换货；替换品",
+    "question": "If the driver is faulty, we will send a free ___.",
+    "answer": "replacement",
+    "distractors": [
+      "quotation",
+      "catalog",
+      "invoice"
+    ],
+    "explanation": "send a replacement 表示寄替换品换货。",
+    "category": "商务英语-客户服务"
+  },
+  {
+    "term": "after-sales service",
+    "meaning": "售后服务",
+    "question": "「after-sales service」是什么意思？",
+    "answer": "售后服务",
+    "distractors": [
+      "售前咨询",
+      "物流保险",
+      "产品设计"
+    ],
+    "explanation": "例句：Good after-sales service builds trust.",
+    "category": "商务英语-客户服务"
+  },
+  {
+    "term": "apologize for the inconvenience",
+    "meaning": "为造成的不便道歉",
+    "question": "客服邮件中为不便道歉应说：We ___ .",
+    "answer": "apologize for the inconvenience",
+    "distractors": [
+      "appreciate your order",
+      "confirm your payment",
+      "welcome your visit"
+    ],
+    "explanation": "这是客户服务礼貌致歉表达。",
+    "category": "商务英语-客户服务"
+  },
+  {
+    "term": "troubleshoot",
+    "meaning": "排查故障",
+    "question": "「troubleshoot」是什么意思？",
+    "answer": "排查故障",
+    "distractors": [
+      "批量生产",
+      "重新报价",
+      "安排发货"
+    ],
+    "explanation": "例句：Let's troubleshoot why the light does not turn on.",
+    "category": "商务英语-客户服务"
+  },
+  {
+    "term": "user manual",
+    "meaning": "用户手册",
+    "question": "「user manual」是什么意思？",
+    "answer": "用户手册",
+    "distractors": [
+      "宣传册",
+      "价格表",
+      "装箱单"
+    ],
+    "explanation": "例句：Please read the user manual before installation.",
+    "category": "商务英语-客户服务"
+  },
+  {
+    "term": "technical support",
+    "meaning": "技术支持",
+    "question": "「technical support」是什么意思？",
+    "answer": "技术支持",
+    "distractors": [
+      "财务审计",
+      "市场推广",
+      "仓储管理"
+    ],
+    "explanation": "例句：Our technical support team replies within 24 hours.",
+    "category": "商务英语-客户服务"
+  },
+  {
+    "term": "customer satisfaction",
+    "meaning": "客户满意度",
+    "question": "「customer satisfaction」是什么意思？",
+    "answer": "客户满意度",
+    "distractors": [
+      "客户数量",
+      "客户地址",
+      "客户等级"
+    ],
+    "explanation": "例句：Customer satisfaction is our top priority.",
+    "category": "商务英语-客户服务"
+  },
+  {
+    "term": "response time",
+    "meaning": "响应时间",
+    "question": "「response time」在客服中是什么意思？",
+    "answer": "响应时间",
+    "distractors": [
+      "维修费用",
+      "退货期限",
+      "发货重量"
+    ],
+    "explanation": "例句：A short response time makes customers happier.",
+    "category": "商务英语-客户服务"
+  },
+  {
+    "term": "colleague",
+    "meaning": "同事",
+    "question": "My ___ will join the video call with the buyer.",
+    "answer": "colleague",
+    "distractors": [
+      "customer",
+      "boss",
+      "competitor"
+    ],
+    "explanation": "例句：My colleague will join the call.",
+    "category": "商务英语-职场沟通"
+  },
+  {
+    "term": "supervisor",
+    "meaning": "主管",
+    "question": "「supervisor」是什么意思？",
+    "answer": "主管",
+    "distractors": [
+      "实习生",
+      "访客",
+      "供应商"
+    ],
+    "explanation": "例句：Please ask your supervisor for approval.",
+    "category": "商务英语-职场沟通"
+  },
+  {
+    "term": "workload",
+    "meaning": "工作量",
+    "question": "「workload」是什么意思？",
+    "answer": "工作量",
+    "distractors": [
+      "工资",
+      "假期",
+      "办公桌"
+    ],
+    "explanation": "例句：Her workload increased this month.",
+    "category": "商务英语-职场沟通"
+  },
+  {
+    "term": "efficient",
+    "meaning": "高效的",
+    "question": "「efficient」是什么意思？",
+    "answer": "高效的",
+    "distractors": [
+      "迟到的",
+      "昂贵的",
+      "复杂的"
+    ],
+    "explanation": "例句：This is a more efficient way to reply to emails.",
+    "category": "商务英语-职场沟通"
+  },
+  {
+    "term": "cooperate",
+    "meaning": "合作",
+    "question": "We need to ___ with the factory to solve this issue.",
+    "answer": "cooperate",
+    "distractors": [
+      "compete",
+      "argue",
+      "delay"
+    ],
+    "explanation": "cooperate with 表示与某方合作。",
+    "category": "商务英语-职场沟通"
+  },
+  {
+    "term": "priority",
+    "meaning": "优先事项",
+    "question": "「priority」是什么意思？",
+    "answer": "优先事项",
+    "distractors": [
+      "备选方案",
+      "会议记录",
+      "工作地点"
+    ],
+    "explanation": "例句：Replying to this customer is my top priority.",
+    "category": "商务英语-职场沟通"
+  },
+  {
+    "term": "budget",
+    "meaning": "预算",
+    "question": "Our marketing ___ is limited this year.",
+    "answer": "budget",
+    "distractors": [
+      "profit",
+      "revenue",
+      "inventory"
+    ],
+    "explanation": "例句：The marketing budget is limited.",
+    "category": "商务英语-财务"
+  },
+  {
+    "term": "invoice",
+    "meaning": "发票",
+    "question": "「invoice」是什么意思？",
+    "answer": "发票",
+    "distractors": [
+      "收据夹",
+      "报价单",
+      "合同"
+    ],
+    "explanation": "例句：Please send the invoice after shipment.",
+    "category": "商务英语-财务"
+  },
+  {
+    "term": "profit",
+    "meaning": "利润",
+    "question": "「profit」是什么意思？",
+    "answer": "利润",
+    "distractors": [
+      "成本",
+      "营收",
+      "债务"
+    ],
+    "explanation": "例句：Lower costs can increase profit.",
+    "category": "商务英语-财务"
+  },
+  {
+    "term": "cost",
+    "meaning": "成本",
+    "question": "「cost」是什么意思？",
+    "answer": "成本",
+    "distractors": [
+      "售价",
+      "利润",
+      "折扣"
+    ],
+    "explanation": "例句：Material cost went up this year.",
+    "category": "商务英语-财务"
+  },
+  {
+    "term": "revenue",
+    "meaning": "营收；收入",
+    "question": "「revenue」是什么意思？",
+    "answer": "营收；收入",
+    "distractors": [
+      "支出",
+      "库存",
+      "负债"
+    ],
+    "explanation": "例句：Revenue grew by 10% last year.",
+    "category": "商务英语-财务"
+  },
+  {
+    "term": "payment terms",
+    "meaning": "付款条件",
+    "question": "「payment terms」是什么意思？",
+    "answer": "付款条件",
+    "distractors": [
+      "交货地点",
+      "包装方式",
+      "保修条款"
+    ],
+    "explanation": "例句：Our payment terms are 30% deposit and 70% before shipment.",
+    "category": "商务英语-财务"
+  },
+  {
+    "term": "exchange rate",
+    "meaning": "汇率",
+    "question": "The ___ changed, so the dollar price needs updating.",
+    "answer": "exchange rate",
+    "distractors": [
+      "interest rate",
+      "unemployment rate",
+      "click rate"
+    ],
+    "explanation": "exchange rate 指汇率，会影响美元报价。",
+    "category": "商务英语-财务"
+  },
+  {
+    "term": "environment",
+    "meaning": "环境",
+    "question": "「environment」是什么意思？",
+    "answer": "环境",
+    "distractors": [
+      "政府",
+      "经济",
+      "人口"
+    ],
+    "explanation": "例句：We should protect the environment.",
+    "category": "通用英语"
+  },
+  {
+    "term": "technology",
+    "meaning": "技术",
+    "question": "「technology」是什么意思？",
+    "answer": "技术",
+    "distractors": [
+      "传统",
+      "文学",
+      "地理"
+    ],
+    "explanation": "例句：Technology changes our daily life.",
+    "category": "通用英语"
+  },
+  {
+    "term": "culture",
+    "meaning": "文化",
+    "question": "「culture」是什么意思？",
+    "answer": "文化",
+    "distractors": [
+      "气候",
+      "农业",
+      "交通"
+    ],
+    "explanation": "例句：Food is part of culture.",
+    "category": "通用英语"
+  },
+  {
+    "term": "education",
+    "meaning": "教育",
+    "question": "「education」是什么意思？",
+    "answer": "教育",
+    "distractors": [
+      "娱乐",
+      "医疗",
+      "旅游"
+    ],
+    "explanation": "例句：Education opens new doors.",
+    "category": "通用英语"
+  },
+  {
+    "term": "travel",
+    "meaning": "旅行",
+    "question": "I love to ___ to new cities.",
+    "answer": "travel",
+    "distractors": [
+      "cook",
+      "paint",
+      "swim"
+    ],
+    "explanation": "travel to new cities 表示去新城市旅行。",
+    "category": "通用英语"
+  },
+  {
+    "term": "language",
+    "meaning": "语言",
+    "question": "「language」是什么意思？",
+    "answer": "语言",
+    "distractors": [
+      "文字游戏",
+      "方言节目",
+      "翻译软件"
+    ],
+    "explanation": "例句：English is a useful language.",
+    "category": "通用英语"
+  },
+  {
+    "term": "future",
+    "meaning": "未来",
+    "question": "We are planning for the ___ of our company.",
+    "answer": "future",
+    "distractors": [
+      "past",
+      "present",
+      "yesterday"
+    ],
+    "explanation": "例句：We are planning for the future.",
+    "category": "通用英语"
+  },
+  {
+    "term": "experience",
+    "meaning": "经验；经历",
+    "question": "「experience」是什么意思？",
+    "answer": "经验；经历",
+    "distractors": [
+      "实验",
+      "表情",
+      "费用"
+    ],
+    "explanation": "例句：She has ten years of work experience.",
+    "category": "通用英语"
+  },
+  {
+    "term": "opportunity",
+    "meaning": "机会",
+    "question": "「opportunity」是什么意思？",
+    "answer": "机会",
+    "distractors": [
+      "困难",
+      "责任",
+      "习惯"
+    ],
+    "explanation": "例句：This fair is a good opportunity to meet buyers.",
+    "category": "通用英语"
+  },
+  {
+    "term": "knowledge",
+    "meaning": "知识",
+    "question": "「knowledge」是什么意思？",
+    "answer": "知识",
+    "distractors": [
+      "消息",
+      "技能证书",
+      "记忆力"
+    ],
+    "explanation": "例句：Reading increases knowledge.",
+    "category": "通用英语"
+  },
+  {
+    "term": "practice",
+    "meaning": "练习",
+    "question": "You need more ___ to speak English well.",
+    "answer": "practice",
+    "distractors": [
+      "sleep",
+      "money",
+      "luck"
+    ],
+    "explanation": "need more practice 表示需要更多练习。",
+    "category": "通用英语"
+  },
+  {
+    "term": "develop",
+    "meaning": "发展；开发",
+    "question": "「develop」是什么意思？",
+    "answer": "发展；开发",
+    "distractors": [
+      "删除",
+      "推迟",
+      "拒绝"
+    ],
+    "explanation": "例句：We develop new LED drivers every year.",
+    "category": "通用英语"
+  },
+  {
+    "term": "create",
+    "meaning": "创造",
+    "question": "「create」是什么意思？",
+    "answer": "创造",
+    "distractors": [
+      "复制",
+      "购买",
+      "修理"
+    ],
+    "explanation": "例句：Designers create new styles.",
+    "category": "通用英语"
+  },
+  {
+    "term": "protect",
+    "meaning": "保护",
+    "question": "We should ___ our personal information online.",
+    "answer": "protect",
+    "distractors": [
+      "share",
+      "forget",
+      "sell"
+    ],
+    "explanation": "protect personal information 表示保护个人信息。",
+    "category": "通用英语"
+  },
+  {
+    "term": "share",
+    "meaning": "分享",
+    "question": "「share」是什么意思？",
+    "answer": "分享",
+    "distractors": [
+      "隐藏",
+      "浪费",
+      "比较"
+    ],
+    "explanation": "例句：Please share your ideas with us.",
+    "category": "通用英语"
+  }
+]
