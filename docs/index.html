@@ -3323,9 +3323,22 @@ function gdAIChoose(hand, level, target, ctx){
 }
 /*__PURE_END__*/
 
-function gameGuandan(){ startGuandan(false); }
-function gameGuandanMP(){ startGuandan(true); }
-function startGuandan(mp){
+function gameGuandan(){ gdChooseVersion(false); }
+function gameGuandanMP(){ gdChooseVersion(true); }
+function gdChooseVersion(mp){
+  if(state.invite){ startGuandan(mp, state.invite.qz ? 1 : 0); return; }
+  var panel = $("#gamePanel");
+  panel.innerHTML = '<div class="result" style="text-align:left;">'
+    + '<h3 style="margin:8px 0;font-size:20px;">♠ 选掼蛋版本</h3>'
+    + '<p><b>经典掼蛋</b>：进贡、还贡、抗贡，每局结束看排行榜。开局有知识彩蛋答题得逢人配。</p>'
+    + '<p><b>知识答题掼蛋</b>：轮到谁出牌谁先答一道' + esc(state.pack.name) + '包知识题（不限时），答对才能出牌，答错只能【不要】，领出答错轮到下家领出；电脑约七成答对。进贡与排行榜同样适用。</p>'
+    + '<div class="row-btns"><button class="btn" id="gdVerClassic">经典掼蛋</button>'
+    + '<button class="btn rose" id="gdVerQuiz">知识答题掼蛋</button></div></div>';
+  $("#gdVerClassic").onclick = function(){ $("#gameTitle").textContent = "掼蛋牌桌"; startGuandan(mp, 0); };
+  $("#gdVerQuiz").onclick = function(){ $("#gameTitle").textContent = "掼蛋牌桌 · 知识答题"; startGuandan(mp, 1); };
+}
+function startGuandan(mp, quiz){
+  var quizMode = !!quiz, quizAnswered = false;
   var panel = $("#gamePanel");
   var seats = tableSeats(mp, [
     { name:"兔子·跳跳", color:"#a9665c" },
@@ -3337,6 +3350,8 @@ function startGuandan(mp){
   var hands = [[],[],[],[]], finished = [], lastPlay = null, lastActions = [null,null,null,null];
   var current = 0, passes = 0, level = 2, log = [], selected = {}, hintIdx = 0;
   var revealedFor = -1, viewer = 0, roundBombs = [0,0,0,0], roundKnowledge = false, roundOver = false;
+  var prevOrder = null; /* 上一局名次，进贡依据 */
+  var prevWeakest = -1; /* 上一局最弱座位，均衡发牌防连续烂牌 */
   var PLACE_PTS = [0, 800, 500, 250, 100];
   var PLACE_NAME = ["", "头游", "二游", "三游", "末游"];
   function teamOf(s){ return s % 2; }
@@ -3401,7 +3416,7 @@ function startGuandan(mp){
       + "四人两队，对家是队友。每人 27 张，级牌最大（仅次于大小王），红桃级牌是<b>逢人配</b>，可替任意非王牌。"
       + "牌型：单张、对子、三张、三带二、顺子（5 张）、三连对、钢板（两组三张），以及炸弹（4 张起同点、同花顺、四王炸最大）。"
       + "跟牌要同型更大，或用炸弹管；不要就过。先出完的是头游，队友二游升 3 级、三游升 2 级、末游升 1 级；"
-      + "打到 A 并在 A 这一局获胜的队伍是总冠军。队友出完后你接风领出。</details>";
+      + "打到 A 并在 A 这一局获胜的队伍是总冠军。队友出完后你接风领出。首局无贡；之后每局先按上局名次进贡：单下末游向头游进贡最大牌（逢人配不上贡），头游还一张不超过 10 的牌，末游先出；双下末游贡头游、三游贡二游，各自还贡，末游先出；进贡方合计握有双大王（双下两人合计）则抗贡免贡，头游先出。还贡不能还逢人配，也不能把刚收到的贡牌原样退回。每局结束先看排行榜再进下一局。" + (quizMode ? "本局是<b>知识答题掼蛋</b>：轮到谁出牌谁先答一道知识题（不限时），答对才能出牌，答错只能【不要】；领出者答错轮到下家领出。电脑约七成答对。" : "") + "</details>";
   }
   function tableHTML(){
     if(mp) seats.forEach(function(s, i){
@@ -3508,6 +3523,7 @@ function startGuandan(mp){
   }
   function advance(){
     if(over) return;
+    if(quizMode && !quizAnswered && !placements()){ gdQuizTurn(); return; }
     if(placements()){ settleRound(); return; }
     var seat = seats[current];
     if(seat.human){
@@ -3559,6 +3575,7 @@ function startGuandan(mp){
     if(placements()){ renderTable(); later(settleRound, 1000); return; }
     current = nextActive(seatIdx);
     if(lastPlay && current===lastPlay.seat){ lastPlay = null; passes = 0; }
+    quizAnswered = false;
     advance();
   }
   function applyPass(seatIdx){
@@ -3578,6 +3595,7 @@ function startGuandan(mp){
       current = nextActive(seatIdx);
       if(lastPlay && current===lastPlay.seat){ lastPlay = null; passes = 0; }
     }
+    quizAnswered = false;
     advance();
   }
   function settleRound(){
@@ -3590,7 +3608,7 @@ function startGuandan(mp){
     var gain = partnerPlace===2 ? 3 : partnerPlace===3 ? 2 : 1;
     var champion = (level===14 && levelTeam===winTeam);
     teamLevels[winTeam] = Math.min(14, teamLevels[winTeam] + gain);
-    leaderSeat = head; levelTeam = winTeam;
+    leaderSeat = head; levelTeam = winTeam; prevOrder = order.slice();
     if(place[0]===1) myHeads++;
     var rankLine = order.map(function(s){
       return PLACE_NAME[place[s]] + " " + seats[s].name;
@@ -3603,7 +3621,7 @@ function startGuandan(mp){
       });
       showPodium(panel, {
         title: seats[head].name + " 头游！" + (partnerPlace===2 ? "双下，升三级！" : "升 " + gain + " 级"),
-        lines: [rankLine, "熊猫圆圆说：掼蛋讲究配合，记住队友还剩几张牌，比自己出大牌更重要。"],
+        lines: [gdBoardText(order, gain, winTeam), "熊猫圆圆说：掼蛋讲究配合，记住队友还剩几张牌，比自己出大牌更重要。"],
         replayFn: gameGuandanMP,
         statFn: function(p){
           var i = seats.findIndex(function(s){ return s.human && s.playerIdx===state.players.indexOf(p); });
@@ -3628,6 +3646,7 @@ function startGuandan(mp){
     if(invite || champion){
       over = true;
       if(champion) title = winTeam===0 ? "打过 A，你们是总冠军！" : "对方打过 A，拿下总冠军";
+      lines.push(gdBoardText(order, gain, winTeam));
       lines.push("熊猫圆圆说：" + (winTeam===0
         ? "配合得漂亮，逢人配留到关键时刻就是这一手。"
         : "输一局不怕，记住级牌和逢人配在哪，下局打回来。"));
@@ -3636,11 +3655,11 @@ function startGuandan(mp){
     }
     panel.innerHTML = tableHTML()
       + '<div class="result"><h3 style="margin:8px 0 0;font-size:22px">' + esc(title) + "</h3>"
-      + '<div class="score-big">★ ' + totalScore + "</div>"
+      + '<div class="score-big">★ ' + totalScore + "</div>" + gdBoardHTML(order, gain, winTeam)
       + "<p>" + lines.map(esc).join("<br>")
       + "<br>下一局打 <b>" + gdRankLabel(teamLevels[levelTeam]) + "</b>，两队级数 "
       + gdRankLabel(teamLevels[0]) + " : " + gdRankLabel(teamLevels[1])
-      + "，先打过 A 的队伍夺冠。</p>"
+      + "，先打过 A 的队伍夺冠。<br>" + esc(gdTributePreview(order)) + "</p>"
       + '<div class="row-btns"><button class="btn" id="gdNext">继续下一局</button>'
       + '<button class="btn ghost" id="gdCash">结算离开</button></div></div>'
       + logHTML(log);
@@ -3659,6 +3678,297 @@ function startGuandan(mp){
        "熊猫圆圆说：掼蛋越打越上头，下次把朋友叫来同屏组队。"],
       gameGuandan);
   }
+  /* ---------- 进贡 / 还贡 / 抗贡 + 每局排行榜（单人版，构建时注入） ----------
+     规则与联机同桌版一致：首局无贡；单下末游贡头游、双下末游贡头游
+     三游贡二游，贡最大牌（逢人配不上贡），还不超过 10 的牌（逢人配
+     不能还、不能退回贡牌），末游先出；进贡方合计双大王抗贡免贡，
+     头游先出。 */
+  function gdTributeCard(seatIdx){
+    var best = null;
+    hands[seatIdx].forEach(function(c){
+      if(gdIsWild(c, level)) return;
+      if(!best || gdValue(c, level) > gdValue(best, level)) best = c;
+    });
+    return best;
+  }
+  function gdReturnCands(seatIdx, excludeId){
+    var pool = hands[seatIdx].filter(function(c){
+      return c.id !== excludeId && !gdIsWild(c, level);
+    });
+    var small = pool.filter(function(c){ return !c.j && c.r <= 10; });
+    return small.length ? small : pool;
+  }
+  function gdAiReturn(seatIdx, excludeId){
+    var cands = gdReturnCands(seatIdx, excludeId).slice();
+    cands.sort(function(a, b){ return gdValue(a, level) - gdValue(b, level); });
+    return cands[0] || null;
+  }
+  function gdTributePreview(order){
+    if(!order) return "";
+    if(teamOf(order[0]) === teamOf(order[1]))
+      return "下一局双下进贡：" + seats[order[3]].name + "（末游）向 "
+        + seats[order[0]].name + "（头游）进贡、" + seats[order[2]].name
+        + "（三游）向 " + seats[order[1]].name + "（二游）进贡；进贡方合计"
+        + "握有双大王则抗贡免贡，由头游先出，否则末游先出。";
+    return "下一局进贡：" + seats[order[3]].name + "（末游）向 "
+      + seats[order[0]].name + "（头游）进贡最大牌（逢人配不上贡），头游"
+      + "还一张不超过 10 的牌；末游握有双大王则抗贡免贡、由头游先出，"
+      + "否则末游先出。";
+  }
+  function gdBoardRows(order){
+    var medals = ["", "🥇", "🥈", "🥉", "🐢"];
+    return order.map(function(seatIdx, i){
+      return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;'
+        + 'padding:6px 8px;border-radius:10px;'
+        + (i === 0 ? "background:var(--surface-muted,#f6f1e7);font-weight:800;" : "")
+        + '"><span style="min-width:64px;">' + medals[i + 1] + " "
+        + PLACE_NAME[i + 1] + '</span><span style="flex:1;min-width:80px;'
+        + 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'
+        + esc(seats[seatIdx].name) + (seatIdx === 0 && !mp ? "（我）" : "")
+        + '</span><span style="opacity:.75;">'
+        + (teamOf(seatIdx) === 0 ? "一队" : "二队") + "</span></div>";
+    }).join("");
+  }
+  function gdBoardHTML(order, gain, winTeam){
+    return '<div style="text-align:left;margin:10px 0;">'
+      + '<div style="font-weight:800;font-size:17px;margin-bottom:6px;">'
+      + "🏁 第 " + roundNo + " 局排行榜</div>" + gdBoardRows(order)
+      + '<div style="margin-top:6px;">胜队升 <b>' + gain + "</b> 级 · 两队级数 <b>"
+      + gdRankLabel(teamLevels[0]) + " : " + gdRankLabel(teamLevels[1])
+      + "</b></div></div>";
+  }
+  function gdBoardText(order, gain, winTeam){
+    return "本局排行榜：" + order.map(function(seatIdx, i){
+      return PLACE_NAME[i + 1] + " " + seats[seatIdx].name
+        + "（" + (teamOf(seatIdx) === 0 ? "一队" : "二队") + "）";
+    }).join(" · ") + "，胜队升 " + gain + " 级，两队级数 "
+      + gdRankLabel(teamLevels[0]) + " : " + gdRankLabel(teamLevels[1]) + "。";
+  }
+  function gdTributeFlow(doneCb){
+    if(mp || !prevOrder){
+      current = leaderSeat;
+      pushLog(log, esc(seats[current].name) + " 先出。");
+      doneCb();
+      return;
+    }
+    var head = prevOrder[0], second = prevOrder[1],
+        third = prevOrder[2], last = prevOrder[3];
+    var dbl = teamOf(head) === teamOf(second);
+    var pairs = dbl
+      ? [{ from: last, to: head }, { from: third, to: second }]
+      : [{ from: last, to: head }];
+    var bigJokers = 0;
+    pairs.forEach(function(pr){
+      hands[pr.from].forEach(function(c){ if(c.j === 2) bigJokers++; });
+    });
+    var lines = [];
+    function panelHTML(extra){
+      return tableHTML()
+        + '<div class="result" style="text-align:left;">'
+        + '<h3 style="margin:8px 0;font-size:20px;">🎁 进贡 / 还贡</h3>'
+        + (lines.length ? "<p>" + lines.join("<br>") + "</p>" : "")
+        + extra + "</div>" + logHTML(log) + rulesHTML();
+    }
+    if(bigJokers >= 2){
+      leaderSeat = head; current = head;
+      lines.push("🛡️ <b>" + pairs.map(function(pr){
+          return esc(seats[pr.from].name); }).join("、")
+        + "</b> 合计握有双大王，抗贡免贡！由头游 <b>"
+        + esc(seats[head].name) + "</b> 先出。");
+      pushLog(log, lines[0]);
+      panel.innerHTML = panelHTML(
+        '<div class="row-btns"><button class="btn" id="gdTribGo">开始出牌</button></div>');
+      $("#gdTribGo").onclick = function(){ doneCb(); };
+      return;
+    }
+    var step = 0;
+    function finishFlow(){
+      leaderSeat = last; current = last;
+      pushLog(log, "进贡还贡完成，<b>" + esc(seats[last].name) + "</b>（末游）先出。");
+      doneCb();
+    }
+    function doReturn(pr, giveCard){
+      var actor = pr.to;
+      current = actor;
+      function applyReturn(back){
+        hands[actor] = hands[actor].filter(function(c){ return c.id !== back.id; });
+        hands[pr.from] = gdSortHand(hands[pr.from].concat([back]), level);
+        var line = "↩️ 还贡：<b>" + esc(seats[actor].name) + "</b> → <b>"
+          + esc(seats[pr.from].name) + "</b> " + cardHTML(back, true);
+        lines.push(line); pushLog(log, line);
+        step++;
+        if(step >= pairs.length) finishFlow(); else doTribute(pairs[step]);
+      }
+      if(actor === 0){
+        var candIds = {};
+        gdReturnCands(0, giveCard.id).forEach(function(c){ candIds[c.id] = 1; });
+        panel.innerHTML = panelHTML(
+          "<p>轮到你还贡：点一张不超过 10 的牌还给 <b>"
+          + esc(seats[pr.from].name) + "</b>（逢人配不能还，也不能把刚收到"
+          + "的贡牌退回；没有不超过 10 的牌时可还任意非逢人配）。</p>"
+          + '<div class="gd-hand" id="gdTribHand"></div>');
+        var box = $("#gdTribHand");
+        hands[0].forEach(function(c){
+          var b = document.createElement("button");
+          b.className = "pcard" + ((c.s === 1 || c.s === 3 || c.j === 2) ? " red" : "")
+            + (gdIsWild(c, level) ? " wild" : "");
+          b.innerHTML = cardInner(c);
+          b.setAttribute("aria-label", cardName(c));
+          if(candIds[c.id]){
+            b.onclick = function(){ applyReturn(c); };
+          } else {
+            b.disabled = true; b.style.opacity = ".35";
+          }
+          box.appendChild(b);
+        });
+      } else {
+        panel.innerHTML = panelHTML("<p>等待 <b>" + esc(seats[actor].name)
+          + "</b>（电脑）还贡…</p>");
+        later(function(){ applyReturn(gdAiReturn(actor, giveCard.id)); }, 800);
+      }
+    }
+    function doTribute(pr){
+      var actor = pr.from;
+      current = actor;
+      var give = gdTributeCard(actor);
+      function applyTribute(){
+        hands[actor] = hands[actor].filter(function(c){ return c.id !== give.id; });
+        hands[pr.to] = gdSortHand(hands[pr.to].concat([give]), level);
+        var line = "🎁 进贡：<b>" + esc(seats[actor].name) + "</b> → <b>"
+          + esc(seats[pr.to].name) + "</b> " + cardHTML(give, true);
+        lines.push(line); pushLog(log, line);
+        doReturn(pr, give);
+      }
+      if(actor === 0){
+        panel.innerHTML = panelHTML(
+          "<p>轮到你进贡：系统已选好你手中最大的牌 " + cardHTML(give, true)
+          + "（逢人配不上贡），交给 <b>" + esc(seats[pr.to].name) + "</b>。</p>"
+          + '<div class="row-btns"><button class="btn" id="gdTribBtn">进贡这张牌</button></div>');
+        $("#gdTribBtn").onclick = applyTribute;
+      } else {
+        panel.innerHTML = panelHTML("<p>等待 <b>" + esc(seats[actor].name)
+          + "</b>（电脑）进贡…</p>");
+        later(applyTribute, 800);
+      }
+    }
+    doTribute(pairs[0]);
+  }
+  /* ---------- 知识答题掼蛋（单人/同屏） ----------
+     轮到谁谁先答题：答对解锁出牌，答错强制【不要】；领出答错轮到
+     下家领出。电脑约 70% 答对，界面显示答题结果。 */
+  function gdQuizForcedPass(seatIdx){
+    var target = (lastPlay && lastPlay.seat !== seatIdx) ? lastPlay.combo : null;
+    quizAnswered = false;
+    if(target){ applyPass(seatIdx); return; }
+    lastActions[seatIdx] = { kind: "pass" };
+    pushLog(log, "<b>" + esc(seats[seatIdx].name) + "</b> 领出答错，只能不要，轮到下家领出");
+    lastPlay = null; passes = 0;
+    current = nextActive(seatIdx);
+    advance();
+  }
+  function gdQuizTurn(){
+    var seatIdx = current;
+    var q = makeQuestion(drawFreshItems("guandan-quiz", 1)[0], false);
+    function panelHTML(extra){
+      return tableHTML()
+        + '<div class="result" style="text-align:left;">'
+        + '<h3 style="margin:8px 0;font-size:20px;">📚 知识答题 · '
+        + esc(seats[seatIdx].name) + (seats[seatIdx].human ? "" : "（电脑）")
+        + " 先答题</h3>"
+        + "<p>答对才能出牌，答错只能【不要】"
+        + (lastPlay && lastPlay.seat !== seatIdx ? "" : "（领出答错轮到下家领出）")
+        + "，不限时。</p>"
+        + '<p class="q-text">' + esc(q.prompt) + "</p>" + extra + "</div>"
+        + logHTML(log) + rulesHTML();
+    }
+    function resultHTML(correct, chosen){
+      return "<p>" + (correct ? "✅ 答对了，可以出牌。"
+        : "❌ 答错了（选了「" + esc(chosen) + "」，正确答案「"
+          + esc(q.answer) + "」），本轮只能【不要】。") + "</p>"
+        + '<div class="row-btns"><button class="btn" id="gdQuizGo">'
+        + (correct ? "出牌" : "不要（强制）") + "</button></div>";
+    }
+    function finish(correct, chosen){
+      panel.innerHTML = panelHTML(resultHTML(correct, chosen));
+      $("#gdQuizGo").onclick = function(){
+        if(correct){ quizAnswered = true; advance(); }
+        else gdQuizForcedPass(seatIdx);
+      };
+    }
+    if(seats[seatIdx].human){
+      if(mp && humanCount(seats) > 1) viewer = seatIdx;
+      panel.innerHTML = panelHTML('<div class="opts" id="gdQuizOpts"></div>');
+      var box = $("#gdQuizOpts");
+      q.options.forEach(function(opt, i){
+        var b = document.createElement("button");
+        b.className = "opt";
+        b.textContent = "ABCD"[i] + ". " + opt;
+        b.onclick = function(){ finish(opt === q.answer, opt); };
+        box.appendChild(b);
+      });
+    } else {
+      panel.innerHTML = panelHTML("<p>电脑答题中…（约七成答对）</p>"
+        + '<div class="opts">' + q.options.map(function(opt, i){
+            return '<button class="opt" disabled>' + "ABCD"[i] + ". "
+              + esc(opt) + "</button>";
+          }).join("") + "</div>");
+      later(function(){
+        if(over || current !== seatIdx) return;
+        var correct = Math.random() < 0.7;
+        var chosen = correct ? q.answer
+          : q.options.filter(function(o){ return o !== q.answer; })[0];
+        finish(correct, chosen);
+        later(function(){
+          var go = $("#gdQuizGo");
+          if(go && current === seatIdx) go.click();
+        }, 900);
+      }, 900);
+    }
+  }
+  /* ---------- 均衡洗牌发牌（单人/同屏） ----------
+     每局重新随机洗牌；四家强度极差过大、或上一局最弱者又明显垫底，
+     自动重洗直到好坏参半（最多 60 次取最均衡一副）。 */
+  function gdHandStrength(hand){
+    var score = 0, counts = {};
+    hand.forEach(function(c){
+      if(c.j === 2) score += 14;
+      else if(c.j === 1) score += 11;
+      else if(c.r === level) score += 9 + (c.s === 1 ? 2 : 0);
+      else score += ({14:7,13:5.5,12:4,11:3,10:2,9:1.2,8:.8,7:.5,6:.3,
+        5:.2,4:.1,3:.05,2:0})[c.r] || 0;
+      if(!c.j) counts[c.r] = (counts[c.r] || 0) + 1;
+    });
+    Object.keys(counts).forEach(function(r){
+      var n = counts[r];
+      if(n >= 4) score += (n - 3) * 7;
+      else if(n === 3) score += 2;
+      else if(n === 2) score += .8;
+    });
+    if(hand.filter(function(c){ return c.j === 2; }).length === 2) score += 6;
+    if(hand.filter(function(c){ return c.j === 1; }).length === 2) score += 4;
+    return score;
+  }
+  function gdBalancedHands(deck){
+    var best = null, bestRange = Infinity;
+    for(var attempt = 0; attempt < 60; attempt++){
+      deck = shuffle(deck);
+      var cand = [0,1,2,3].map(function(i){ return deck.slice(i*27, i*27+27); });
+      var strengths = cand.map(gdHandStrength);
+      var mean = strengths.reduce(function(a, b){ return a + b; }, 0) / 4;
+      var range = Math.max.apply(null, strengths) - Math.min.apply(null, strengths);
+      if(range < bestRange){ bestRange = range; best = cand; }
+      var weakest = strengths.indexOf(Math.min.apply(null, strengths));
+      if(range <= 32
+          && Math.min.apply(null, strengths) >= mean - 20
+          && Math.max.apply(null, strengths) <= mean + 20
+          && !(weakest === prevWeakest && strengths[weakest] < mean - 8)){
+        best = cand; break;
+      }
+    }
+    var finalStrengths = best.map(gdHandStrength);
+    prevWeakest = finalStrengths.indexOf(Math.min.apply(null, finalStrengths));
+    return best.map(function(h){ return gdSortHand(h, level); });
+  }
   function newRound(){
     roundNo++;
     level = teamLevels[levelTeam];
@@ -3669,15 +3979,17 @@ function startGuandan(mp){
       deck.push({ id:id++, r:0, s:0, j:2 });
     }
     deck = shuffle(deck);
-    hands = [0,1,2,3].map(function(i){ return gdSortHand(deck.slice(i*27, i*27+27), level); });
+    hands = gdBalancedHands(deck); /* 每局重新随机洗牌 + 强度均衡 */
     finished = []; lastPlay = null; lastActions = [null,null,null,null];
     passes = 0; roundBombs = [0,0,0,0]; roundKnowledge = false;
     selected = {}; revealedFor = -1; current = leaderSeat; roundOver = false;
     viewer = mp ? seats.findIndex(function(x){ return x.human; }) : 0;
     log = [];
     pushLog(log, "第 " + roundNo + " 局 · 打 " + gdRankLabel(level) + "，红桃"
-      + gdRankLabel(level) + "是逢人配。" + esc(seats[current].name) + " 先出。");
-    if(!mp){
+      + gdRankLabel(level) + "是逢人配。");
+    quizAnswered = false;
+    gdTributeFlow(function(){
+    if(!mp && !quizMode){
       bonusQuestion(panel, "guandan", "开局知识彩蛋",
         "答对这道" + state.pack.name + "题，你的手牌里多一张红桃" + gdRankLabel(level)
         + "逢人配（万能牌，能替任意非王牌）；答错也没关系，照常开局。",
@@ -3691,6 +4003,7 @@ function startGuandan(mp){
           advance();
         });
     } else advance();
+    });
   }
   newRound();
 }
@@ -6198,7 +6511,7 @@ function inviteDesc(cfg){
   var s = (g ? g.name : cfg.g) + " · " + (p ? p.name : cfg.p) + "包";
   if(cfg.g === "escape") s += " · " + ESCAPE_THEMES[cfg.t||0].name + " · " + ESCAPE_LEVELS[cfg.l||0].name + "档";
   if(cfg.g === "memory") s += " · " + MEM_LEVELS[cfg.m||0].name;
-  if(cfg.g === "guandan") s += " · 四人组队打一局";
+  if(cfg.g === "guandan") s += cfg.qz ? " · 知识答题掼蛋" : " · 经典掼蛋";
   if(cfg.g === "mahjong") s += " · 一局定胜负";
   if(cfg.g === "pet") s += " · 七天养成";
   if(cfg.g === "uno") s += " · 四人牌局";
@@ -6539,6 +6852,12 @@ renderHome();
      engine = { apply, actor, aiAction, done, progressText, myScore, render }
    动作均为 JSON 可序列化对象，且带 seat 字段标明行动座位：
      掼蛋 {t:'play',seat,ids:[牌id...]} / {t:'pass',seat}
+          {t:'next',seat:房主座位} 排行榜后下一局
+          {t:'tribute',seat,id} 进贡（id 须为手中最大非逢人配）
+          {t:'return',seat,id} 还贡（id 须为不超过 10 的非逢人配，
+          无此牌才可还最小牌；不能把刚收到的贡牌原样退回）
+          {t:'quiz',seat,choice} 知识答题版：轮到谁谁先答题，答对解锁
+          出牌，答错强制不要（领出答错轮到下家领出）
      UNO  {t:'play',seat,id,color?,uno?} / {t:'draw',seat} / {t:'pass',seat}
 */
 (function(root){
@@ -6598,16 +6917,44 @@ function seatTag(seat, mySeat, teamGame){
   return rel === 1 ? "下家" : rel === 2 ? "对家" : "上家";
 }
 
+/* 手牌强度评估（均衡发牌用）：大牌/王/级牌/逢人配 + 炸弹潜力 */
+root.ParkTable.guandanStrength = function(hand, level){
+  var score = 0, counts = {};
+  hand.forEach(function(c){
+    if(c.j === 2) score += 14;
+    else if(c.j === 1) score += 11;
+    else if(c.r === level) score += 9 + (c.s === 1 ? 2 : 0);
+    else score += ({14:7,13:5.5,12:4,11:3,10:2,9:1.2,8:.8,7:.5,6:.3,
+      5:.2,4:.1,3:.05,2:0})[c.r] || 0;
+    if(!c.j) counts[c.r] = (counts[c.r] || 0) + 1;
+  });
+  Object.keys(counts).forEach(function(r){
+    var n = counts[r];
+    if(n >= 4) score += (n - 3) * 7;
+    else if(n === 3) score += 2;
+    else if(n === 2) score += .8;
+  });
+  var big = hand.filter(function(c){ return c.j === 2; }).length;
+  var small = hand.filter(function(c){ return c.j === 1; }).length;
+  if(big === 2) score += 6;
+  if(small === 2) score += 4;
+  return score;
+};
+
 /* ================= 掼蛋 =================
    4 座位两队（0&2 / 1&3），两副牌 108 张每人 27 张，级牌从 2 开始
    （cfg.startLevel 可改起始级数，cfg.maxRounds 可限制局数，0=打到过 A）。
    领出任意牌型，跟牌同型更大或炸弹管，不要则过；一圈都不要后最后
    出牌者领出，若其已出完则队友接风。双下或三人出完定名次。
-   升级：头游队友二游升 3、三游升 2、末游升 1；下一局打升级后级数、
-   头游领出（局间自动发牌，上一局结果在桌面横幅展示，不需额外动作，
-   保证重演不卡在等某个人点「下一局」）。在 A 局由打 A 的队伍获胜
-   升级即总冠军终局。每局得分：名次 800/500/250/100 + 胜队升级奖励
-   gain*50 + 炸弹每次 40，累计到 scores。 */
+   升级：头游队友二游升 3、三游升 2、末游升 1。在 A 局由打 A 的队伍
+   获胜升级即总冠军终局。每局得分：名次 800/500/250/100 + 胜队升级
+   奖励 gain*50 + 炸弹每次 40，累计到 scores。
+   每单局结束先进入排行榜阶段（头游/二游/三游/末游、升级结果、下一局
+   进贡关系预告），房主点「下一局」发 {t:'next'} 后发牌并进入进贡阶段：
+   首局无贡；单下末游向头游进贡最大牌（逢人配不上贡），头游还一张
+   不超过 10 的牌，末游先出；双下末游贡头游、三游贡二游，各自还贡，
+   末游先出；进贡方合计握有双大王则抗贡免贡（双下两人合计判断），
+   头游先出。贡牌/还牌为公开信息，动作经房主广播各端重演。 */
 root.ParkTable.guandan = function(rawCtx){
   var ctx = normCtx(rawCtx);
   var seats = ctx.seats, mySeat = ctx.mySeat;
@@ -6624,6 +6971,26 @@ root.ParkTable.guandan = function(rawCtx){
   var current = 0, passes = 0, playsThisRound = 0;
   var roundBombs = [0, 0, 0, 0], scores = [0, 0, 0, 0];
   var over = false, championTeam = -1, lastRound = null;
+  var hostSeat = (typeof ctx.cfg.hostSeat === "number"
+      && ctx.cfg.hostSeat >= 0 && ctx.cfg.hostSeat < 4)
+    ? Math.floor(ctx.cfg.hostSeat)
+    : Math.max(0, seats.findIndex(function(x){ return x.human; }));
+  /* 阶段机：play 出牌 / board 本局排行榜（等房主下一局）/ tribute 进贡还贡 */
+  var phase = "play", prevOrder = null;
+  /* 知识答题掼蛋：cfg.quiz=1 时每回合先答题；题目 cfg.questions 由
+     房间层按种子+知识包生成，各端一致，答题动作广播重演。 */
+  var quizMode = !!(ctx.cfg.quiz && Array.isArray(ctx.cfg.questions)
+    && ctx.cfg.questions.length);
+  var quizIdx = 0, quizPending = false, quizLast = null;
+  var quizStats = [0, 1, 2, 3].map(function(){ return { right: 0, wrong: 0 }; });
+  function quizQuestion(){
+    return quizMode ? ctx.cfg.questions[quizIdx % ctx.cfg.questions.length] : null;
+  }
+  function beginTurn(){
+    if(quizMode && phase === "play" && !over) quizPending = true;
+  }
+  var tributePairs = [], tributeStep = 0, tributeLog = [], tributeAnti = false;
+  var prevWeakest = -1, dealTries = 1; /* 均衡发牌：防同一玩家连续烂牌 */
   var selected = {}, hintNote = "";
   var lastEl = null, lastSend = null;
 
@@ -6671,6 +7038,77 @@ root.ParkTable.guandan = function(rawCtx){
     });
     return opts[0];
   }
+  function cardName(c){
+    var suits = (typeof GD_SUITS !== "undefined") ? GD_SUITS
+      : ["♠", "♥", "♣", "♦"];
+    if(c.j) return c.j === 2 ? "大王" : "小王";
+    return suits[c.s] + gdRankLabel(c.r) + (gdIsWild(c, level) ? "（逢人配）" : "");
+  }
+  function cardValue(c){
+    if(c.j === 2) return 17;
+    if(c.j === 1) return 16;
+    if(c.r === level) return 15;
+    return c.r;
+  }
+  /* 进贡牌：手中最大的一张，逢人配不上贡 */
+  function tributeCardOf(seat){
+    var best = null;
+    hands[seat].forEach(function(c){
+      if(gdIsWild(c, level)) return;
+      if(!best || cardValue(c) > cardValue(best)) best = c;
+    });
+    return best;
+  }
+  /* 还贡候选：不超过 10 的非逢人配（不含刚收到的贡牌）；没有则全部非逢人配 */
+  function returnCandidates(seat, excludeId){
+    var pool = hands[seat].filter(function(c){
+      return c.id !== excludeId && !gdIsWild(c, level);
+    });
+    var small = pool.filter(function(c){ return !c.j && c.r <= 10; });
+    return small.length ? small : pool;
+  }
+  function aiReturnCard(seat, excludeId){
+    var cands = returnCandidates(seat, excludeId).slice();
+    cands.sort(function(a, b){ return cardValue(a) - cardValue(b); });
+    return cands[0] || null;
+  }
+  function tributePreview(order){
+    if(!order) return "";
+    var dbl = teamOf(order[0]) === teamOf(order[1]);
+    if(dbl) return "下一局双下进贡：" + seats[order[3]].name + "（末游）向 "
+      + seats[order[0]].name + "（头游）进贡、" + seats[order[2]].name
+      + "（三游）向 " + seats[order[1]].name + "（二游）进贡；进贡方合计"
+      + "握有双大王则抗贡免贡，由头游先出，否则末游先出。";
+    return "下一局进贡：" + seats[order[3]].name + "（末游）向 "
+      + seats[order[0]].name + "（头游）进贡最大牌（逢人配不上贡），头游"
+      + "还一张不超过 10 的牌；末游握有双大王则抗贡免贡、由头游先出，"
+      + "否则末游先出。";
+  }
+  function setupTribute(){
+    tributeLog = []; tributeAnti = false; tributePairs = []; tributeStep = 0;
+    if(!prevOrder){ phase = "play"; current = leaderSeat; beginTurn(); return; }
+    var head = prevOrder[0], second = prevOrder[1],
+        third = prevOrder[2], last = prevOrder[3];
+    var dbl = teamOf(head) === teamOf(second);
+    var givers = dbl ? [last, third] : [last];
+    var bigJokers = 0;
+    givers.forEach(function(seat){
+      hands[seat].forEach(function(c){ if(c.j === 2) bigJokers++; });
+    });
+    if(bigJokers >= 2){
+      tributeAnti = true;
+      tributeLog.push({ anti: true, givers: givers.slice(), head: head });
+      phase = "play"; current = head; leaderSeat = head;
+      beginTurn();
+      return;
+    }
+    tributePairs = dbl
+      ? [{ from: last, to: head, stage: "tribute", giveId: null },
+         { from: third, to: second, stage: "tribute", giveId: null }]
+      : [{ from: last, to: head, stage: "tribute", giveId: null }];
+    phase = "tribute";
+    current = tributePairs[0].from;
+  }
   function deal(){
     roundNo++;
     level = teamLevels[levelTeam];
@@ -6681,16 +7119,43 @@ root.ParkTable.guandan = function(rawCtx){
       deck.push({ id: id++, r: 0, s: 0, j: 1 });
       deck.push({ id: id++, r: 0, s: 0, j: 2 });
     }
-    shuffleWith(rng, deck);
-    hands = [0, 1, 2, 3].map(function(i){
-      return gdSortHand(deck.slice(i * 27, i * 27 + 27), level);
+    /* 均衡洗牌：每局重新随机洗牌（种子 RNG 续流，各端确定性一致）；
+       四家强度极差过大、或上一局最弱的玩家这局又明显垫底，就重洗，
+       直到好坏参半（最多 60 次取最均衡的一副） */
+    var bestHands = null, bestRange = Infinity;
+    dealTries = 0;
+    for(var attempt = 0; attempt < 60; attempt++){
+      dealTries++;
+      shuffleWith(rng, deck);
+      var cand = [0, 1, 2, 3].map(function(i){
+        return deck.slice(i * 27, i * 27 + 27);
+      });
+      var strengths = cand.map(function(h){
+        return root.ParkTable.guandanStrength(h, level);
+      });
+      var mean = strengths.reduce(function(a, b){ return a + b; }, 0) / 4;
+      var range = Math.max.apply(null, strengths)
+        - Math.min.apply(null, strengths);
+      if(range < bestRange){ bestRange = range; bestHands = cand; }
+      var weakest = strengths.indexOf(Math.min.apply(null, strengths));
+      var balanced = range <= 32
+        && Math.min.apply(null, strengths) >= mean - 20
+        && Math.max.apply(null, strengths) <= mean + 20
+        && !(weakest === prevWeakest && strengths[weakest] < mean - 8);
+      if(balanced){ bestHands = cand; break; }
+    }
+    hands = bestHands.map(function(h){ return gdSortHand(h, level); });
+    var finalStrengths = hands.map(function(h){
+      return root.ParkTable.guandanStrength(h, level);
     });
+    prevWeakest = finalStrengths.indexOf(Math.min.apply(null, finalStrengths));
     finished = []; lastPlay = null;
     lastActions = [null, null, null, null];
     passes = 0; playsThisRound = 0;
     roundBombs = [0, 0, 0, 0];
     selected = {}; hintNote = "";
     current = leaderSeat;
+    quizPending = false;
   }
   function settleRound(){
     var order = placements();
@@ -6707,16 +7172,19 @@ root.ParkTable.guandan = function(rawCtx){
         + roundBombs[s] * 40;
     });
     lastRound = { order: order.slice(), place: place, gain: gain,
-      winTeam: winTeam, champion: champion, roundNo: roundNo };
+      winTeam: winTeam, champion: champion, roundNo: roundNo,
+      levelBefore: level, levelsAfter: teamLevels.slice() };
+    prevOrder = order.slice();
     if(champion || (maxRounds && roundNo >= maxRounds)){
-      over = true;
+      over = true; phase = "over";
       championTeam = champion ? winTeam
         : ((scores[0] + scores[2]) >= (scores[1] + scores[3]) ? 0 : 1);
       return;
     }
     levelTeam = winTeam;
     leaderSeat = head;
-    deal();
+    phase = "board"; /* 本局排行榜，等房主点下一局（动作广播重演） */
+    current = hostSeat;
   }
   function applyPlay(seat, cards, combo){
     var ids = {};
@@ -6733,6 +7201,7 @@ root.ParkTable.guandan = function(rawCtx){
     if(placements()){ settleRound(); return; }
     current = nextActive(seat);
     if(lastPlay && current === lastPlay.seat){ lastPlay = null; passes = 0; }
+    beginTurn();
   }
   function applyPass(seat){
     lastActions[seat] = { kind: "pass" };
@@ -6751,14 +7220,88 @@ root.ParkTable.guandan = function(rawCtx){
       current = nextActive(seat);
       if(lastPlay && current === lastPlay.seat){ lastPlay = null; passes = 0; }
     }
+    beginTurn();
+  }
+  /* 答错强制不要：跟牌走正常过牌；领出答错轮到下家领出（防死循环：
+     每人轮流答题领出，总有人答对或电脑答对，不会卡死） */
+  function quizForcedPass(seat){
+    if(targetCombo()){ applyPass(seat); return; }
+    lastActions[seat] = { kind: "pass" };
+    lastPlay = null; passes = 0;
+    current = nextActive(seat);
+    beginTurn();
   }
 
   deal();
+  beginTurn();
 
   var engine = {
     apply: function(action){
       if(over || !action || typeof action.t !== "string") return false;
+      if(phase === "board"){
+        if(action.t !== "next" || action.seat !== hostSeat) return false;
+        leaderSeat = prevOrder ? prevOrder[0] : leaderSeat;
+        deal();
+        setupTribute();
+        return true;
+      }
+      if(phase === "tribute"){
+        var pair = tributePairs[tributeStep];
+        if(!pair) return false;
+        if(pair.stage === "tribute"){
+          if(action.t !== "tribute" || action.seat !== pair.from) return false;
+          var give = tributeCardOf(pair.from);
+          if(!give || action.id !== give.id) return false;
+          hands[pair.from] = hands[pair.from].filter(function(c){
+            return c.id !== give.id; });
+          hands[pair.to] = gdSortHand(hands[pair.to].concat([give]), level);
+          pair.giveId = give.id; pair.giveCard = give; pair.stage = "return";
+          tributeLog.push({ from: pair.from, to: pair.to, card: give,
+            kind: "tribute" });
+          current = pair.to;
+          return true;
+        }
+        if(action.t !== "return" || action.seat !== pair.to) return false;
+        var back = null;
+        returnCandidates(pair.to, pair.giveId).forEach(function(c){
+          if(c.id === action.id) back = c;
+        });
+        if(!back) return false;
+        hands[pair.to] = hands[pair.to].filter(function(c){
+          return c.id !== back.id; });
+        hands[pair.from] = gdSortHand(hands[pair.from].concat([back]), level);
+        tributeLog.push({ from: pair.to, to: pair.from, card: back,
+          kind: "return" });
+        tributeStep++;
+        if(tributeStep >= tributePairs.length){
+          phase = "play";
+          leaderSeat = prevOrder[3]; /* 末游先出 */
+          current = leaderSeat;
+          lastPlay = null; passes = 0;
+          lastActions = [null, null, null, null];
+          beginTurn();
+        } else {
+          current = tributePairs[tributeStep].from;
+        }
+        return true;
+      }
       if(action.seat !== current) return false;
+      if(quizMode && quizPending){
+        if(action.t !== "quiz") return false;
+        var q = quizQuestion();
+        if(!q || !(action.choice >= 0 && action.choice < q.options.length))
+          return false;
+        var correct = action.choice === q.answerIdx;
+        quizStats[current][correct ? "right" : "wrong"]++;
+        quizLast = { seat: current, correct: correct,
+          chosen: q.options[action.choice], answer: q.options[q.answerIdx],
+          prompt: q.prompt };
+        quizIdx++;
+        quizPending = false;
+        if(!correct) quizForcedPass(current);
+        return true;
+      }
+      if(action.t === "quiz") return false;
       if(action.t === "pass"){
         if(!targetCombo()) return false; /* 领出不能不要 */
         applyPass(current);
@@ -6780,9 +7323,32 @@ root.ParkTable.guandan = function(rawCtx){
       }
       return false;
     },
-    actor: function(){ return over ? -1 : current; },
+    actor: function(){
+      if(over) return -1;
+      if(phase === "board") return hostSeat;
+      return current;
+    },
     aiAction: function(){
       if(over) return null;
+      if(phase === "board") return { t: "next", seat: hostSeat };
+      if(phase === "tribute"){
+        var pair = tributePairs[tributeStep];
+        if(!pair) return null;
+        if(pair.stage === "tribute"){
+          var give = tributeCardOf(pair.from);
+          return give ? { t: "tribute", seat: pair.from, id: give.id } : null;
+        }
+        var back = aiReturnCard(pair.to, pair.giveId);
+        return back ? { t: "return", seat: pair.to, id: back.id } : null;
+      }
+      if(quizMode && quizPending){
+        var q = quizQuestion();
+        /* 电脑模拟答题：约 70% 答对（房主算好广播，各端重演一致） */
+        var choice = Math.random() < 0.7 ? q.answerIdx
+          : (q.answerIdx + 1 + Math.floor(Math.random()
+              * (q.options.length - 1))) % q.options.length;
+        return { t: "quiz", seat: current, choice: choice };
+      }
       var target = targetCombo();
       var next = nextActive(current);
       var choice = gdAIChoose(hands[current], level, target, {
@@ -6809,19 +7375,28 @@ root.ParkTable.guandan = function(rawCtx){
         : "🏆 " + names.join(" & ") + " 总分领先，拿下这一场！";
       var lines = [];
       if(lastRound){
-        lines.push("最后一局：" + lastRound.order.map(function(s){
-          return PLACE_NAME[lastRound.place[s]] + " " + seats[s].name;
-        }).join(" · "));
+        lines.push("最后一局排行榜：" + lastRound.order.map(function(s){
+          return PLACE_NAME[lastRound.place[s]] + " " + seats[s].name
+            + "（" + (teamOf(s) === 0 ? "一队" : "二队") + "）";
+        }).join(" · ") + "，胜队升 " + lastRound.gain + " 级");
       }
       lines.push("共打 " + roundNo + " 局，两队级数 "
         + gdRankLabel(teamLevels[0]) + " : " + gdRankLabel(teamLevels[1]));
       lines.push([0, 1, 2, 3].map(function(s){
         return seats[s].name + " " + scores[s] + " 分";
       }).join(" · "));
+      if(quizMode) lines.push("答题战绩：" + [0, 1, 2, 3].map(function(s){
+        return seats[s].name + " 对 " + quizStats[s].right
+          + " / 错 " + quizStats[s].wrong;
+      }).join(" · "));
       return { scores: scores.slice(), title: title, lines: lines };
     },
     progressText: function(){
       if(over) return "总冠军已产生";
+      if(phase === "board") return "第 " + roundNo + " 局结束 · 看排行榜";
+      if(phase === "tribute") return "第 " + roundNo + " 局 · 进贡还贡中";
+      if(quizMode && quizPending)
+        return "第 " + roundNo + " 局 · " + seats[current].name + " 答题中";
       var mine = finished.indexOf(mySeat);
       var head = mine >= 0
         ? "已出完（" + PLACE_NAME[mine + 1] + "）"
@@ -6829,15 +7404,24 @@ root.ParkTable.guandan = function(rawCtx){
       return head + " · 打 " + gdRankLabel(level) + " · 第 " + roundNo + " 局";
     },
     myScore: function(){
-      if(over) return scores[mySeat];
+      if(over || phase === "board") return scores[mySeat];
       return scores[mySeat]
         + Math.max(0, 27 - hands[mySeat].length) * 10
         + roundBombs[mySeat] * 40;
     },
     render: function(el, sendAction){
       lastEl = el; lastSend = sendAction;
-      var myTurn = !over && current === mySeat;
-      var target = targetCombo();
+      var myTurn = !over && phase === "play" && current === mySeat && !quizPending;
+      var myQuiz = !over && phase === "play" && quizPending && current === mySeat;
+      var target = phase === "play" ? targetCombo() : null;
+      var tribPair = phase === "tribute" ? tributePairs[tributeStep] : null;
+      var myTribute = !!(tribPair && tribPair.stage === "tribute"
+        && tribPair.from === mySeat);
+      var myReturn = !!(tribPair && tribPair.stage === "return"
+        && tribPair.to === mySeat);
+      var returnIds = {};
+      if(myReturn) returnCandidates(mySeat, tribPair.giveId)
+        .forEach(function(c){ returnIds[c.id] = 1; });
       /* 选牌状态保留在闭包里，重绘时只剔除已不在手里的牌 */
       var inHand = {};
       hands[mySeat].forEach(function(c){ inHand[c.id] = 1; });
@@ -6884,8 +7468,9 @@ root.ParkTable.guandan = function(rawCtx){
           + "</small></div>"
           + '<div style="font-size:13px;color:var(--muted,#666);">还剩 <b>'
           + hands[idx].length + "</b> 张"
-          + (finished.indexOf(idx) >= 0 ? " · 已出完" : "")
-          + (now ? " · 出牌中" : "") + "</div>"
+          + (finished.indexOf(idx) >= 0 && phase === "play" ? " · 已出完" : "")
+          + (now && phase === "play" ? " · 出牌中"
+             : now && phase === "tribute" ? " · 进贡/还贡中" : "") + "</div>"
           + '<div style="min-height:44px;margin-top:4px;">' + playHtml + "</div></div>";
       }
 
@@ -6896,17 +7481,91 @@ root.ParkTable.guandan = function(rawCtx){
         + gdRankLabel(level) + "逢人配</span>"
         + "<span>两队级数 <b>" + gdRankLabel(teamLevels[0]) + " : "
         + gdRankLabel(teamLevels[1]) + "</b></span>"
-        + "<span>我的累计 <b>" + scores[mySeat] + "</b> 分</span></div>";
+        + "<span>我的累计 <b>" + scores[mySeat] + "</b> 分</span>"
+        + '<span style="color:var(--muted,#888);">均衡洗牌发牌</span></div>';
 
-      if(lastRound && (over || playsThisRound === 0)){
+      function boardHTML(){
+        if(!lastRound) return "";
+        var medals = ["", "🥇", "🥈", "🥉", "🐢"];
+        var rows = lastRound.order.map(function(seat){
+          var place = lastRound.place[seat];
+          return '<div style="display:flex;gap:8px;align-items:center;'
+            + 'flex-wrap:wrap;padding:6px 8px;border-radius:10px;'
+            + (place === 1 ? "background:var(--surface-muted,#f6f1e7);font-weight:800;" : "")
+            + '"><span style="min-width:64px;">' + medals[place] + " "
+            + PLACE_NAME[place] + '</span><span style="flex:1;min-width:80px;'
+            + 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'
+            + escFn(seats[seat].name) + (seat === mySeat ? "（我）" : "")
+            + (seats[seat].human ? "" : " · 电脑") + "</span>"
+            + '<span style="color:var(--muted,#666);">'
+            + (teamOf(seat) === 0 ? "一队" : "二队") + "</span>"
+            + "<span>累计 " + scores[seat] + " 分</span></div>";
+        }).join("");
+        return '<div style="' + BOX + 'margin-bottom:8px;">'
+          + '<div style="font-weight:800;font-size:17px;margin-bottom:6px;">'
+          + "🏁 第 " + lastRound.roundNo + " 局排行榜</div>" + rows
+          + '<div style="margin-top:6px;">胜队升 <b>' + lastRound.gain
+          + "</b> 级 · 两队级数 <b>" + gdRankLabel(teamLevels[0]) + " : "
+          + gdRankLabel(teamLevels[1]) + "</b>"
+          + (over ? "" : " · 下一局打 <b>"
+              + gdRankLabel(teamLevels[levelTeam]) + "</b>") + "</div>"
+          + (over ? "" : '<div style="margin-top:4px;color:var(--muted,#666);">'
+              + escFn(tributePreview(lastRound.order)) + "</div>")
+          + "</div>";
+      }
+      function tributeLogHTML(){
+        if(!tributeLog.length) return "";
+        var lines = tributeLog.map(function(e){
+          if(e.anti) return "🛡️ <b>" + e.givers.map(function(seat){
+              return escFn(seats[seat].name); }).join("、")
+            + "</b> 合计握有双大王，抗贡免贡！由头游 <b>"
+            + escFn(seats[e.head].name) + "</b> 先出。";
+          return (e.kind === "tribute" ? "🎁 进贡：" : "↩️ 还贡：")
+            + "<b>" + escFn(seats[e.from].name) + "</b> → <b>"
+            + escFn(seats[e.to].name) + "</b> "
+            + cardHTML(e.card, true, false);
+        }).join("");
+        return '<div style="' + BOX + 'margin-bottom:8px;'
+          + 'background:var(--surface-muted,#f6f1e7);">'
+          + '<div style="font-weight:800;margin-bottom:4px;">进贡 / 还贡</div>'
+          + lines + "</div>";
+      }
+      if(phase === "board" || over) html += boardHTML();
+      html += tributeLogHTML();
+      if(quizMode && quizLast && phase === "play"){
         html += '<div style="' + BOX + 'margin-bottom:8px;'
-          + 'background:var(--surface-muted,#f6f1e7);">上一局：'
-          + lastRound.order.map(function(s){
-              return PLACE_NAME[lastRound.place[s]] + " " + escFn(seats[s].name);
-            }).join(" · ")
-          + "，胜队升 " + lastRound.gain + " 级"
-          + (over ? "" : "。本局打 <b>" + gdRankLabel(level) + "</b>，"
-              + escFn(seats[current].name) + " 领出") + "</div>";
+          + (quizLast.correct ? "" : "background:#fdecec;") + '">'
+          + (quizLast.correct ? "✅ " : "❌ ")
+          + "<b>" + escFn(seats[quizLast.seat].name) + "</b>"
+          + (seats[quizLast.seat].human ? "" : "（电脑）")
+          + (quizLast.correct ? " 答对了，可以出牌。"
+              : " 答错了（选了「" + escFn(quizLast.chosen)
+                + "」，正确答案「" + escFn(quizLast.answer)
+                + "」），本轮只能【不要】。")
+          + "</div>";
+      }
+      if(quizMode && quizPending && phase === "play"){
+        var qq = quizQuestion();
+        html += '<div style="' + BOX + 'margin-bottom:8px;">'
+          + '<div style="font-weight:800;margin-bottom:4px;">📚 知识答题 · '
+          + escFn(seats[current].name)
+          + (seats[current].human ? "" : "（电脑）")
+          + " 先答题，答对才能出牌，答错只能【不要】（不限时）</div>"
+          + '<div style="margin-bottom:8px;">' + escFn(qq.prompt) + "</div>"
+          + '<div style="display:flex;flex-direction:column;gap:6px;">'
+          + qq.options.map(function(opt, i){
+              return '<button type="button" data-gd-quiz="' + i + '" '
+                + (myQuiz ? "" : "disabled ")
+                + 'style="' + BTN + 'text-align:left;white-space:normal;'
+                + 'word-break:break-word;">'
+                + "ABCD"[i] + ". " + escFn(opt) + "</button>";
+            }).join("")
+          + "</div>"
+          + (myQuiz ? '<div style="margin-top:6px;color:var(--muted,#666);">'
+              + "选一个答案，答对解锁出牌。</div>"
+              : '<div style="margin-top:6px;color:var(--muted,#666);">等待 '
+              + escFn(seats[current].name) + " 答题…</div>")
+          + "</div>";
       }
 
       html += '<div style="display:flex;gap:8px;margin-bottom:8px;">'
@@ -6921,6 +7580,21 @@ root.ParkTable.guandan = function(rawCtx){
           + d.lines.map(function(l){
               return '<div style="margin-top:4px;">' + escFn(l) + "</div>";
             }).join("") + "</div>";
+      } else if(phase === "board"){
+        center = '<div style="text-align:center;color:var(--muted,#666);">'
+          + (mySeat === hostSeat
+              ? "你是房主，点下面「下一局」带全员进入进贡流程。"
+              : "等房主点「下一局」，然后按名次进贡还贡。") + "</div>";
+      } else if(phase === "tribute" && tribPair){
+        center = '<div style="text-align:center;">'
+          + (tribPair.stage === "tribute"
+              ? "🎁 <b>" + escFn(seats[tribPair.from].name) + "</b> 向 <b>"
+                + escFn(seats[tribPair.to].name) + "</b> 进贡手中最大的牌"
+                + "（逢人配不上贡）"
+              : "↩️ <b>" + escFn(seats[tribPair.to].name) + "</b> 还贡给 <b>"
+                + escFn(seats[tribPair.from].name)
+                + "</b> 一张不超过 10 的牌")
+          + "</div>";
       } else if(lastPlay){
         center = '<div style="text-align:center;"><div>'
           + escFn(seats[lastPlay.seat].name) + " 出了 <b>"
@@ -6941,6 +7615,11 @@ root.ParkTable.guandan = function(rawCtx){
       html += '<div style="line-height:0;padding-top:10px;">'
         + hands[mySeat].map(function(c){
             var inner = cardHTML(c, false, !!selected[c.id]);
+            if(myReturn && returnIds[c.id]){
+              return '<button type="button" data-gd-return="' + c.id + '" '
+                + 'style="border:0;background:none;padding:0;cursor:pointer;">'
+                + inner + "</button>";
+            }
             if(myTurn){
               return '<button type="button" data-gd-card="' + c.id + '" '
                 + 'aria-pressed="' + (selected[c.id] ? "true" : "false") + '" '
@@ -6953,6 +7632,33 @@ root.ParkTable.guandan = function(rawCtx){
       if(over){
         html += '<div style="text-align:center;margin-top:10px;'
           + 'color:var(--muted,#666);">牌局结束，等房主结算。</div>';
+      } else if(phase === "board"){
+        html += mySeat === hostSeat
+          ? '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">'
+            + '<button type="button" data-gd-act="next" style="' + BTN_MAIN
+            + '">下一局（进贡后开打）</button></div>'
+          : '<div style="margin-top:10px;color:var(--muted,#666);">'
+            + "等房主点「下一局」…</div>";
+      } else if(myTribute){
+        var giveCard = tributeCardOf(mySeat);
+        html += '<div style="margin-top:10px;font-weight:700;">轮到你进贡：'
+          + "系统已选好你手中最大的牌 " + cardHTML(giveCard, true, false)
+          + "（逢人配不上贡），交给 <b>" + escFn(seats[tribPair.to].name)
+          + "</b>。</div>"
+          + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">'
+          + '<button type="button" data-gd-act="tribute" style="' + BTN_MAIN
+          + '">进贡这张牌</button></div>';
+      } else if(myReturn){
+        html += '<div style="margin-top:10px;font-weight:700;">轮到你还贡：'
+          + "点一张不超过 10 的牌还给 <b>"
+          + escFn(seats[tribPair.from].name) + "</b>"
+          + "（逢人配不能还，也不能把刚收到的贡牌退回；"
+          + "没有不超过 10 的牌时可还任意非逢人配）。</div>";
+      } else if(phase === "tribute"){
+        html += '<div style="margin-top:10px;color:var(--muted,#666);">等待 '
+          + escFn(seats[current].name)
+          + (seats[current].human ? " 进贡/还贡…" : "（电脑）进贡/还贡…")
+          + "</div>";
       } else if(myTurn){
         html += '<div style="margin-top:8px;font-weight:700;">轮到你'
           + (target ? "跟牌：要管上「" + escFn(target.label) + "」，或者不要"
@@ -6978,9 +7684,39 @@ root.ParkTable.guandan = function(rawCtx){
           + (seats[current].human ? " 出牌…" : "（电脑）出牌…") + "</div>";
       }
 
+      html += '<details style="margin-top:12px;color:var(--muted,#666);'
+        + 'font-size:13px;"><summary style="cursor:pointer;font-weight:700;">'
+        + "掼蛋规则（含进贡）</summary>四人两队，每人 27 张，红桃级牌是逢人配。"
+        + "头游队友二游升 3 级、三游升 2 级、末游升 1 级，打过 A 夺冠。"
+        + "首局无贡；之后每局先按上局名次进贡：单下末游向头游进贡最大牌"
+        + "（逢人配不上贡），头游还一张不超过 10 的牌，末游先出；双下末游"
+        + "贡头游、三游贡二游，各自还贡，末游先出；进贡方合计握有双大王"
+        + "（双下两人合计）则抗贡免贡，头游先出。还贡不能还逢人配，也不能"
+        + "把刚收到的贡牌原样退回。每局结束先看排行榜，房主点下一局。"
+        + (quizMode
+            ? "本局是<b>知识答题掼蛋</b>：轮到谁出牌谁先答一道知识题（不限时），"
+              + "答对才能出牌，答错只能【不要】；领出者答错轮到下家领出。"
+              + "电脑约七成答对。"
+            : "")
+        + "</details>";
+
       el.innerHTML = html;
       if(!el.querySelectorAll) return;
       function rerender(){ if(lastEl) engine.render(lastEl, lastSend); }
+      Array.prototype.forEach.call(el.querySelectorAll("[data-gd-quiz]"),
+        function(btn){
+          btn.addEventListener("click", function(){
+            sendAction({ t: "quiz", seat: mySeat,
+              choice: +btn.getAttribute("data-gd-quiz") });
+          });
+        });
+      Array.prototype.forEach.call(el.querySelectorAll("[data-gd-return]"),
+        function(btn){
+          btn.addEventListener("click", function(){
+            sendAction({ t: "return", seat: mySeat,
+              id: +btn.getAttribute("data-gd-return") });
+          });
+        });
       Array.prototype.forEach.call(el.querySelectorAll("[data-gd-card]"),
         function(btn){
           btn.addEventListener("click", function(){
@@ -6994,6 +7730,12 @@ root.ParkTable.guandan = function(rawCtx){
         function(btn){
           btn.addEventListener("click", function(){
             var act = btn.getAttribute("data-gd-act");
+            if(act === "next"){ sendAction({ t: "next", seat: mySeat }); return; }
+            if(act === "tribute"){
+              var give = tributeCardOf(mySeat);
+              if(give) sendAction({ t: "tribute", seat: mySeat, id: give.id });
+              return;
+            }
             if(act === "clear"){ selected = {}; hintNote = ""; rerender(); return; }
             if(act === "pass"){
               selected = {}; hintNote = "";
@@ -8854,7 +9596,7 @@ RoomClient.prototype.leave = function(){
 
 /* ---------- UI 状态 ---------- */
 var room = null;           /* 当前 RoomClient */
-var roomDraft = { game:"escape", pack:null, theme:0, level:1, memLevel:2, wwSize:1 };
+var roomDraft = { game:"escape", pack:null, theme:0, level:1, memLevel:2, wwSize:1, gdQuiz:0 };
 var joinCodeDraft = "";
 var progInterval = null;
 var countdownTimer = null;
@@ -8862,13 +9604,15 @@ var countdownTimer = null;
 function draftCfg(seed){
   return { g:roomDraft.game, p:roomDraft.pack || state.pack.key,
     t:roomDraft.theme, l:roomDraft.level, m:roomDraft.memLevel,
-    ww:roomDraft.wwSize, h:cleanName(state.myName),
+    ww:roomDraft.wwSize, qz:roomDraft.gdQuiz|0, h:cleanName(state.myName),
     s: seed != null ? seed : Math.floor(realRandom() * 4294967295) };
 }
 function inviteLink(code){
   return location.origin + location.pathname + "?room=" + code;
 }
 function honestNote(gameId){
+  if(gameId === "guandan" && roomDraft.gdQuiz)
+    return "知识答题掼蛋：真人同桌同一局，轮到谁谁先答一道知识题，答对才能出牌，答错只能【不要】；空位电脑补齐，电脑约七成答对。";
   if(TABLE_GAMES[gameId]) return "真人同桌同一局：同一副牌轮流出牌，彼此实时看到对方动作；空位由电脑补齐，手牌/身份只自己能看。";
   if(gameId === "pet") return "大家同种子各自照顾绿团团七天，右上角进度窗实时同步成长进度比一比。";
   return "大家同一套题目、同一布局各玩各的，右上角进度窗实时同步进度和排名。";
@@ -8943,6 +9687,14 @@ function renderRoomSetup(){
     label("选难度");
     c.appendChild(chipRow(MEM_LEVELS.map(function(l){ return {label:l.name}; }), roomDraft.memLevel,
       function(i){ roomDraft.memLevel = i; renderRoomSetup(); }));
+  }
+  if(roomDraft.game === "guandan"){
+    label("选掼蛋版本");
+    c.appendChild(chipRow([
+      {label:"经典掼蛋", sub:"进贡+排行榜"},
+      {label:"知识答题掼蛋", sub:"答对才能出牌，答错只能不要"}],
+      roomDraft.gdQuiz,
+      function(i){ roomDraft.gdQuiz = i; renderRoomSetup(); }));
   }
   if(roomDraft.game === "werewolf"){
     label("选人数");
@@ -9046,6 +9798,11 @@ function renderHostCfg(c){
     c.appendChild(chipRow(MEM_LEVELS.map(function(l){ return {label:l.name}; }), roomDraft.memLevel,
       function(i){ roomDraft.memLevel = i; sync(); }));
   }
+  if(roomDraft.game === "guandan"){
+    label("掼蛋版本");
+    c.appendChild(chipRow([{label:"经典掼蛋"}, {label:"知识答题掼蛋"}],
+      roomDraft.gdQuiz, function(i){ roomDraft.gdQuiz = i; sync(); }));
+  }
   if(roomDraft.game === "werewolf"){
     label("人数");
     c.appendChild(chipRow([{label:"6 人简版"}, {label:"9 人标准版"}], roomDraft.wwSize,
@@ -9072,6 +9829,7 @@ function makeHooks(){
         roomDraft.game = cfg.g; roomDraft.pack = cfg.p;
         roomDraft.theme = cfg.t|0; roomDraft.level = cfg.l|0;
         roomDraft.memLevel = cfg.m|0; roomDraft.wwSize = cfg.ww|0;
+        roomDraft.gdQuiz = cfg.qz|0;
       }
       if(playing) toast("这一局已经开始了，等房主下一局或回大厅");
       if(state.mode === "room" && room && room.phase === "lobby" &&
@@ -9255,6 +10013,42 @@ setInterval(function(){ if(room && room.phase === "playing") renderRoomRank(); }
    房主权威：真人动作发给房主校验生效后广播 applied，各端同种子引擎重演；
    电脑动作房主计算后同样广播。断线重连：向房主请求动作日志重演恢复。 */
 var tableSession = null;
+/* 知识答题掼蛋题库：种子+知识包确定性生成，各端题目/选项顺序一致，
+   同局内按洗牌顺序出题不重复（整包轮完才 reshuffle 进入下一轮） */
+function buildQuizQuestions(cfg){
+  var pack = packByKey(cfg.p);
+  if(!pack || !pack.items.length) return [];
+  var a = (cfg.s >>> 0) || 1;
+  function rng(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function shuffled(arr){
+    arr = arr.slice();
+    for(var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(rng() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  var out = [];
+  while(out.length < 600){
+    shuffled(pack.items).forEach(function(item){
+      var wrong = [];
+      (item.distractors || []).forEach(function(d){
+        if(d && d !== item.answer && wrong.indexOf(d) < 0) wrong.push(d);
+      });
+      var pool = shuffled(pack.items.map(function(i){ return i.answer; }));
+      for(var i = 0; i < pool.length && wrong.length < 3; i++)
+        if(pool[i] !== item.answer && wrong.indexOf(pool[i]) < 0) wrong.push(pool[i]);
+      var options = shuffled([item.answer].concat(wrong.slice(0, 3)));
+      out.push({ prompt: item.question, options: options,
+                 answerIdx: options.indexOf(item.answer) });
+    });
+  }
+  return out.slice(0, 600);
+}
 function launchTableGame(cfg, seats){
   clearTimers();
   state.mode = "room";
@@ -9266,11 +10060,16 @@ function launchTableGame(cfg, seats){
   $("#homeView").classList.add("hidden");
   $("#gameView").classList.remove("hidden");
   $("#gameTitle").textContent = gameById(cfg.g).name;
-  $("#gamePackTag").textContent = state.pack.name + "包 · 联机房间 " + room.code + " · 真人同桌";
+  $("#gamePackTag").textContent = state.pack.name + "包 · 联机房间 " + room.code + " · 真人同桌"
+    + (cfg.g === "guandan" && cfg.qz ? " · 知识答题掼蛋" : "");
   window.scrollTo(0,0);
   var mySeat = -1;
   seats.forEach(function(s, i){ if(s.id && room.me && s.id === room.me.id) mySeat = i; });
-  var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:cfg });
+  var hostSeat = seats.findIndex(function(s){ return s.id && s.id === room.hostId(); });
+  var engineCfg = Object.assign({}, cfg, { hostSeat: hostSeat >= 0 ? hostSeat : 0,
+    quiz: cfg.g === "guandan" && cfg.qz ? 1 : 0,
+    questions: cfg.g === "guandan" && cfg.qz ? buildQuizQuestions(cfg) : null });
+  var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:engineCfg });
   tableSession = { cfg:cfg, seats:seats, mySeat:mySeat, engine:engine,
                    log:[], seq:0, aiTimer:null, finished:false };
   showProgressWindow();
@@ -9346,8 +10145,11 @@ function onTableMsg(m){
     if(!tableSession || tableSession.cfg.s !== m.cfg.s) launchTableGame(m.cfg, m.seats);
     var ts = tableSession;
     /* 从头重演日志恢复牌局 */
+    var hs = ts.seats.findIndex(function(s){ return s.id && s.id === room.hostId(); });
     ts.engine = window.ParkTable[ts.cfg.g]({ seed:ts.cfg.s, seats:ts.seats,
-                                             mySeat:ts.mySeat, cfg:ts.cfg });
+      mySeat:ts.mySeat, cfg:Object.assign({}, ts.cfg, { hostSeat: hs >= 0 ? hs : 0,
+        quiz: ts.cfg.g === "guandan" && ts.cfg.qz ? 1 : 0,
+        questions: ts.cfg.g === "guandan" && ts.cfg.qz ? buildQuizQuestions(ts.cfg) : null }) });
     ts.log = []; ts.seq = 0; ts.finished = false;
     m.log.forEach(function(e){ applyTableAction(e.seat, e.action); });
     renderTable();
