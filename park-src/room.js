@@ -214,7 +214,7 @@ RoomClient.prototype.leave = function(){
 
 /* ---------- UI 状态 ---------- */
 var room = null;           /* 当前 RoomClient */
-var roomDraft = { game:"escape", pack:null, theme:0, level:1, memLevel:2, wwSize:1 };
+var roomDraft = { game:"escape", pack:null, theme:0, level:1, memLevel:2, wwSize:1, gdQuiz:0 };
 var joinCodeDraft = "";
 var progInterval = null;
 var countdownTimer = null;
@@ -222,13 +222,15 @@ var countdownTimer = null;
 function draftCfg(seed){
   return { g:roomDraft.game, p:roomDraft.pack || state.pack.key,
     t:roomDraft.theme, l:roomDraft.level, m:roomDraft.memLevel,
-    ww:roomDraft.wwSize, h:cleanName(state.myName),
+    ww:roomDraft.wwSize, qz:roomDraft.gdQuiz|0, h:cleanName(state.myName),
     s: seed != null ? seed : Math.floor(realRandom() * 4294967295) };
 }
 function inviteLink(code){
   return location.origin + location.pathname + "?room=" + code;
 }
 function honestNote(gameId){
+  if(gameId === "guandan" && roomDraft.gdQuiz)
+    return "知识答题掼蛋：真人同桌同一局，轮到谁谁先答一道知识题，答对才能出牌，答错只能【不要】；空位电脑补齐，电脑约七成答对。";
   if(TABLE_GAMES[gameId]) return "真人同桌同一局：同一副牌轮流出牌，彼此实时看到对方动作；空位由电脑补齐，手牌/身份只自己能看。";
   if(gameId === "pet") return "大家同种子各自照顾绿团团七天，右上角进度窗实时同步成长进度比一比。";
   return "大家同一套题目、同一布局各玩各的，右上角进度窗实时同步进度和排名。";
@@ -303,6 +305,14 @@ function renderRoomSetup(){
     label("选难度");
     c.appendChild(chipRow(MEM_LEVELS.map(function(l){ return {label:l.name}; }), roomDraft.memLevel,
       function(i){ roomDraft.memLevel = i; renderRoomSetup(); }));
+  }
+  if(roomDraft.game === "guandan"){
+    label("选掼蛋版本");
+    c.appendChild(chipRow([
+      {label:"经典掼蛋", sub:"进贡+排行榜"},
+      {label:"知识答题掼蛋", sub:"答对才能出牌，答错只能不要"}],
+      roomDraft.gdQuiz,
+      function(i){ roomDraft.gdQuiz = i; renderRoomSetup(); }));
   }
   if(roomDraft.game === "werewolf"){
     label("选人数");
@@ -406,6 +416,11 @@ function renderHostCfg(c){
     c.appendChild(chipRow(MEM_LEVELS.map(function(l){ return {label:l.name}; }), roomDraft.memLevel,
       function(i){ roomDraft.memLevel = i; sync(); }));
   }
+  if(roomDraft.game === "guandan"){
+    label("掼蛋版本");
+    c.appendChild(chipRow([{label:"经典掼蛋"}, {label:"知识答题掼蛋"}],
+      roomDraft.gdQuiz, function(i){ roomDraft.gdQuiz = i; sync(); }));
+  }
   if(roomDraft.game === "werewolf"){
     label("人数");
     c.appendChild(chipRow([{label:"6 人简版"}, {label:"9 人标准版"}], roomDraft.wwSize,
@@ -432,6 +447,7 @@ function makeHooks(){
         roomDraft.game = cfg.g; roomDraft.pack = cfg.p;
         roomDraft.theme = cfg.t|0; roomDraft.level = cfg.l|0;
         roomDraft.memLevel = cfg.m|0; roomDraft.wwSize = cfg.ww|0;
+        roomDraft.gdQuiz = cfg.qz|0;
       }
       if(playing) toast("这一局已经开始了，等房主下一局或回大厅");
       if(state.mode === "room" && room && room.phase === "lobby" &&
@@ -615,6 +631,42 @@ setInterval(function(){ if(room && room.phase === "playing") renderRoomRank(); }
    房主权威：真人动作发给房主校验生效后广播 applied，各端同种子引擎重演；
    电脑动作房主计算后同样广播。断线重连：向房主请求动作日志重演恢复。 */
 var tableSession = null;
+/* 知识答题掼蛋题库：种子+知识包确定性生成，各端题目/选项顺序一致，
+   同局内按洗牌顺序出题不重复（整包轮完才 reshuffle 进入下一轮） */
+function buildQuizQuestions(cfg){
+  var pack = packByKey(cfg.p);
+  if(!pack || !pack.items.length) return [];
+  var a = (cfg.s >>> 0) || 1;
+  function rng(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function shuffled(arr){
+    arr = arr.slice();
+    for(var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(rng() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  var out = [];
+  while(out.length < 600){
+    shuffled(pack.items).forEach(function(item){
+      var wrong = [];
+      (item.distractors || []).forEach(function(d){
+        if(d && d !== item.answer && wrong.indexOf(d) < 0) wrong.push(d);
+      });
+      var pool = shuffled(pack.items.map(function(i){ return i.answer; }));
+      for(var i = 0; i < pool.length && wrong.length < 3; i++)
+        if(pool[i] !== item.answer && wrong.indexOf(pool[i]) < 0) wrong.push(pool[i]);
+      var options = shuffled([item.answer].concat(wrong.slice(0, 3)));
+      out.push({ prompt: item.question, options: options,
+                 answerIdx: options.indexOf(item.answer) });
+    });
+  }
+  return out.slice(0, 600);
+}
 function launchTableGame(cfg, seats){
   clearTimers();
   state.mode = "room";
@@ -626,11 +678,16 @@ function launchTableGame(cfg, seats){
   $("#homeView").classList.add("hidden");
   $("#gameView").classList.remove("hidden");
   $("#gameTitle").textContent = gameById(cfg.g).name;
-  $("#gamePackTag").textContent = state.pack.name + "包 · 联机房间 " + room.code + " · 真人同桌";
+  $("#gamePackTag").textContent = state.pack.name + "包 · 联机房间 " + room.code + " · 真人同桌"
+    + (cfg.g === "guandan" && cfg.qz ? " · 知识答题掼蛋" : "");
   window.scrollTo(0,0);
   var mySeat = -1;
   seats.forEach(function(s, i){ if(s.id && room.me && s.id === room.me.id) mySeat = i; });
-  var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:cfg });
+  var hostSeat = seats.findIndex(function(s){ return s.id && s.id === room.hostId(); });
+  var engineCfg = Object.assign({}, cfg, { hostSeat: hostSeat >= 0 ? hostSeat : 0,
+    quiz: cfg.g === "guandan" && cfg.qz ? 1 : 0,
+    questions: cfg.g === "guandan" && cfg.qz ? buildQuizQuestions(cfg) : null });
+  var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:engineCfg });
   tableSession = { cfg:cfg, seats:seats, mySeat:mySeat, engine:engine,
                    log:[], seq:0, aiTimer:null, finished:false };
   showProgressWindow();
@@ -706,8 +763,11 @@ function onTableMsg(m){
     if(!tableSession || tableSession.cfg.s !== m.cfg.s) launchTableGame(m.cfg, m.seats);
     var ts = tableSession;
     /* 从头重演日志恢复牌局 */
+    var hs = ts.seats.findIndex(function(s){ return s.id && s.id === room.hostId(); });
     ts.engine = window.ParkTable[ts.cfg.g]({ seed:ts.cfg.s, seats:ts.seats,
-                                             mySeat:ts.mySeat, cfg:ts.cfg });
+      mySeat:ts.mySeat, cfg:Object.assign({}, ts.cfg, { hostSeat: hs >= 0 ? hs : 0,
+        quiz: ts.cfg.g === "guandan" && ts.cfg.qz ? 1 : 0,
+        questions: ts.cfg.g === "guandan" && ts.cfg.qz ? buildQuizQuestions(ts.cfg) : null }) });
     ts.log = []; ts.seq = 0; ts.finished = false;
     m.log.forEach(function(e){ applyTableAction(e.seat, e.action); });
     renderTable();

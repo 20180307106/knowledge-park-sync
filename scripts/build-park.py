@@ -42,6 +42,126 @@ html = html.replace(
     "邀请码联机则各自打开链接、粘贴邀请码进同一局。",
     "联机房间则各自打开邀请链接进同一个大厅，准备好一起开始；邀请码版保留作异步备用。")
 
+# 2.5) 单人版掼蛋补丁：进贡/还贡/抗贡 + 每局排行榜（锚点必须唯一，防游客版改版后静默失效）
+def gd_patch(old, new):
+    global html
+    assert html.count(old) == 1, f"掼蛋补丁锚点不唯一({html.count(old)}): {old[:60]}"
+    html = html.replace(old, new)
+
+gd_patch(
+    "var revealedFor = -1, viewer = 0, roundBombs = [0,0,0,0], roundKnowledge = false, roundOver = false;",
+    "var revealedFor = -1, viewer = 0, roundBombs = [0,0,0,0], roundKnowledge = false, roundOver = false;\n"
+    "  var prevOrder = null; /* 上一局名次，进贡依据 */")
+gd_patch(
+    "打到 A 并在 A 这一局获胜的队伍是总冠军。队友出完后你接风领出。</details>",
+    "打到 A 并在 A 这一局获胜的队伍是总冠军。队友出完后你接风领出。"
+    "首局无贡；之后每局先按上局名次进贡：单下末游向头游进贡最大牌（逢人配不上贡），"
+    "头游还一张不超过 10 的牌，末游先出；双下末游贡头游、三游贡二游，各自还贡，末游先出；"
+    "进贡方合计握有双大王（双下两人合计）则抗贡免贡，头游先出。"
+    "还贡不能还逢人配，也不能把刚收到的贡牌原样退回。每局结束先看排行榜再进下一局。</details>")
+gd_patch(
+    "leaderSeat = head; levelTeam = winTeam;",
+    "leaderSeat = head; levelTeam = winTeam; prevOrder = order.slice();")
+gd_patch(
+    'lines: [rankLine, "熊猫圆圆说：掼蛋讲究配合',
+    'lines: [gdBoardText(order, gain, winTeam), "熊猫圆圆说：掼蛋讲究配合')
+gd_patch(
+    'lines.push("熊猫圆圆说：',
+    'lines.push(gdBoardText(order, gain, winTeam));\n      lines.push("熊猫圆圆说：')
+gd_patch(
+    '+ \'<div class="score-big">★ \' + totalScore + "</div>"',
+    '+ \'<div class="score-big">★ \' + totalScore + "</div>" + gdBoardHTML(order, gain, winTeam)')
+gd_patch(
+    '，先打过 A 的队伍夺冠。</p>"',
+    '，先打过 A 的队伍夺冠。<br>" + esc(gdTributePreview(order)) + "</p>"')
+single_js = open(os.path.join(ROOT, "park-src/guandan-single.js"), encoding="utf-8").read()
+gd_patch("  function newRound(){", single_js + "  function newRound(){")
+gd_patch(
+    """    pushLog(log, "第 " + roundNo + " 局 · 打 " + gdRankLabel(level) + "，红桃"
+      + gdRankLabel(level) + "是逢人配。" + esc(seats[current].name) + " 先出。");
+    if(!mp){""",
+    """    pushLog(log, "第 " + roundNo + " 局 · 打 " + gdRankLabel(level) + "，红桃"
+      + gdRankLabel(level) + "是逢人配。");
+    gdTributeFlow(function(){
+    if(!mp){""")
+gd_patch(
+    """          advance();
+        });
+    } else advance();
+  }
+  newRound();""",
+    """          advance();
+        });
+    } else advance();
+    });
+  }
+  newRound();""")
+# 知识答题掼蛋（单人入口选版本 + 回合答题门）
+gd_patch(
+    "function gameGuandan(){ startGuandan(false); }\nfunction gameGuandanMP(){ startGuandan(true); }",
+    "function gameGuandan(){ gdChooseVersion(false); }\n"
+    "function gameGuandanMP(){ gdChooseVersion(true); }\n"
+    "function gdChooseVersion(mp){\n"
+    "  if(state.invite){ startGuandan(mp, state.invite.qz ? 1 : 0); return; }\n"
+    "  var panel = $(\"#gamePanel\");\n"
+    "  panel.innerHTML = '<div class=\"result\" style=\"text-align:left;\">'\n"
+    "    + '<h3 style=\"margin:8px 0;font-size:20px;\">♠ 选掼蛋版本</h3>'\n"
+    "    + '<p><b>经典掼蛋</b>：进贡、还贡、抗贡，每局结束看排行榜。开局有知识彩蛋答题得逢人配。</p>'\n"
+    "    + '<p><b>知识答题掼蛋</b>：轮到谁出牌谁先答一道' + esc(state.pack.name) + '包知识题（不限时），答对才能出牌，答错只能【不要】，领出答错轮到下家领出；电脑约七成答对。进贡与排行榜同样适用。</p>'\n"
+    "    + '<div class=\"row-btns\"><button class=\"btn\" id=\"gdVerClassic\">经典掼蛋</button>'\n"
+    "    + '<button class=\"btn rose\" id=\"gdVerQuiz\">知识答题掼蛋</button></div></div>';\n"
+    "  $(\"#gdVerClassic\").onclick = function(){ $(\"#gameTitle\").textContent = \"掼蛋牌桌\"; startGuandan(mp, 0); };\n"
+    "  $(\"#gdVerQuiz\").onclick = function(){ $(\"#gameTitle\").textContent = \"掼蛋牌桌 · 知识答题\"; startGuandan(mp, 1); };\n"
+    "}")
+gd_patch("function startGuandan(mp){", "function startGuandan(mp, quiz){\n  var quizMode = !!quiz, quizAnswered = false;")
+gd_patch(
+    "每局结束先看排行榜再进下一局。</details>\";",
+    "每局结束先看排行榜再进下一局。\" + (quizMode ? \"本局是<b>知识答题掼蛋</b>：轮到谁出牌谁先答一道知识题（不限时），答对才能出牌，答错只能【不要】；领出者答错轮到下家领出。电脑约七成答对。\" : \"\") + \"</details>\";")
+gd_patch(
+    "  function advance(){\n    if(over) return;\n    if(placements()){ settleRound(); return; }\n    var seat = seats[current];",
+    "  function advance(){\n    if(over) return;\n"
+    "    if(quizMode && !quizAnswered && !placements()){ gdQuizTurn(); return; }\n"
+    "    if(placements()){ settleRound(); return; }\n    var seat = seats[current];")
+gd_patch(
+    """    if(lastPlay && current===lastPlay.seat){ lastPlay = null; passes = 0; }
+    advance();
+  }
+  function applyPass(seatIdx){""",
+    """    if(lastPlay && current===lastPlay.seat){ lastPlay = null; passes = 0; }
+    quizAnswered = false;
+    advance();
+  }
+  function applyPass(seatIdx){""")
+gd_patch(
+    """      current = nextActive(seatIdx);
+      if(lastPlay && current===lastPlay.seat){ lastPlay = null; passes = 0; }
+    }
+    advance();
+  }
+  function settleRound(){""",
+    """      current = nextActive(seatIdx);
+      if(lastPlay && current===lastPlay.seat){ lastPlay = null; passes = 0; }
+    }
+    quizAnswered = false;
+    advance();
+  }
+  function settleRound(){""")
+gd_patch(
+    '    gdTributeFlow(function(){\n    if(!mp){',
+    '    quizAnswered = false;\n    gdTributeFlow(function(){\n    if(!mp && !quizMode){')
+gd_patch(
+    '  if(cfg.g === "guandan") s += " · 四人组队打一局";',
+    '  if(cfg.g === "guandan") s += cfg.qz ? " · 知识答题掼蛋" : " · 经典掼蛋";')
+gd_patch(
+    "  var prevOrder = null; /* 上一局名次，进贡依据 */",
+    "  var prevOrder = null; /* 上一局名次，进贡依据 */\n  var prevWeakest = -1; /* 上一局最弱座位，均衡发牌防连续烂牌 */")
+gd_patch(
+    "    hands = [0,1,2,3].map(function(i){ return gdSortHand(deck.slice(i*27, i*27+27), level); });",
+    "    hands = gdBalancedHands(deck); /* 每局重新随机洗牌 + 强度均衡 */")
+print("guandan balanced patch ok")
+print("guandan quiz patch ok")
+print("guandan single patch ok")
+
 # 3) 注入 CSS / 配置 / 房间层
 css = open(os.path.join(ROOT, "park-src/room.css"), encoding="utf-8").read()
 html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
