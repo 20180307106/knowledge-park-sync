@@ -3331,7 +3331,7 @@ function gdChooseVersion(mp){
   panel.innerHTML = '<div class="result" style="text-align:left;">'
     + '<h3 style="margin:8px 0;font-size:20px;">♠ 选掼蛋版本</h3>'
     + '<p><b>经典掼蛋</b>：进贡、还贡、抗贡，每局结束看排行榜。开局有知识彩蛋答题得逢人配。</p>'
-    + '<p><b>知识答题掼蛋</b>：轮到谁出牌谁先答一道' + esc(state.pack.name) + '包知识题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位，领出答错/超时轮到下家领出；电脑约七成答对。进贡与排行榜同样适用。</p>'
+    + '<p><b>知识答题掼蛋</b>：每单局每人最多答 3 道' + esc(state.pack.name) + '包知识题，游戏中随机时机出题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位，领出答错/超时轮到下家领出；答满 3 道后这一局不再答题，正常出牌。电脑同样最多 3 道、约七成答对。进贡与排行榜同样适用。</p>'
     + '<div class="row-btns"><button class="btn" id="gdVerClassic">经典掼蛋</button>'
     + '<button class="btn rose" id="gdVerQuiz">知识答题掼蛋</button></div></div>';
   $("#gdVerClassic").onclick = function(){ $("#gameTitle").textContent = "掼蛋牌桌"; startGuandan(mp, 0); };
@@ -3339,6 +3339,7 @@ function gdChooseVersion(mp){
 }
 function startGuandan(mp, quiz){
   var quizMode = !!quiz, quizAnswered = false;
+  var quizCount = [0,0,0,0], quizTurnNo = [0,0,0,0], quizSchedule = [[],[],[],[]];
   var panel = $("#gamePanel");
   var seats = tableSeats(mp, [
     { name:"兔子·跳跳", color:"#a9665c" },
@@ -3408,7 +3409,7 @@ function startGuandan(mp, quiz){
       + '<div class="s-name">' + avatar + esc(s.name)
       + ' <span class="s-tag">' + rel + "</span>" + teamTag + "</div>"
       + '<div class="s-info">还剩 <b>' + hands[idx].length + "</b> 张"
-      + (finished.indexOf(idx)>=0 ? " · 已出完" : "") + "</div>"
+      + (finished.indexOf(idx)>=0 ? " · 已出完" : "")      + (quizMode ? " · 答题 " + quizCount[idx] + "/3" + (quizCount[idx]>=3 ? " 答满✓" : "") : "") + "</div>"
       + '<div class="s-play">' + playHtml + "</div></div>";
   }
   function rulesHTML(){
@@ -3416,7 +3417,7 @@ function startGuandan(mp, quiz){
       + "四人两队，对家是队友。每人 27 张，级牌最大（仅次于大小王），红桃级牌是<b>逢人配</b>，可替任意非王牌。"
       + "牌型：单张、对子、三张、三带二、顺子（5 张）、三连对、钢板（两组三张），以及炸弹（4 张起同点、同花顺、四王炸最大）。"
       + "跟牌要同型更大，或用炸弹管；不要就过。先出完的是头游，队友二游升 3 级、三游升 2 级、末游升 1 级；"
-      + "打到 A 并在 A 这一局获胜的队伍是总冠军。队友出完后你接风领出。首局无贡；之后每局先按上局名次进贡：单下末游向头游进贡最大牌（逢人配不上贡），头游还一张不超过 10 的牌，末游先出；双下末游贡头游、三游贡二游，各自还贡，末游先出；进贡方合计握有双大王（双下两人合计）则抗贡免贡，头游先出。还贡不能还逢人配，也不能把刚收到的贡牌原样退回。每局结束先看排行榜再进下一局。" + (quizMode ? "本局是<b>知识答题掼蛋</b>：轮到谁出牌谁先答一道知识题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】并轮到下一位；领出者答错/超时轮到下家领出。电脑约七成答对。" : "") + "</details>";
+      + "打到 A 并在 A 这一局获胜的队伍是总冠军。队友出完后你接风领出。首局无贡；之后每局先按上局名次进贡：单下末游向头游进贡最大牌（逢人配不上贡），头游还一张不超过 10 的牌，末游先出；双下末游贡头游、三游贡二游，各自还贡，末游先出；进贡方合计握有双大王（双下两人合计）则抗贡免贡，头游先出。还贡不能还逢人配，也不能把刚收到的贡牌原样退回。每局结束先看排行榜再进下一局。" + (quizMode ? "本局是<b>知识答题掼蛋</b>：每单局每人最多答 3 道题，游戏中随机时机出题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】并轮到下一位，领出者答错/超时轮到下家领出；答满 3 道后这一局不再答题，正常出牌。电脑同样最多 3 道、约七成答对。" : "") + "</details>";
   }
   function tableHTML(){
     if(mp) seats.forEach(function(s, i){
@@ -3426,7 +3427,7 @@ function startGuandan(mp, quiz){
     var hud = '<div class="hud"><span class="stat">第 <b>' + roundNo + "</b> 局</span>"
       + '<span class="stat">打 <b>' + gdRankLabel(level) + "</b> · 红桃" + gdRankLabel(level) + "逢人配</span>"
       + '<span class="stat">两队级数 <b>' + gdRankLabel(teamLevels[0]) + " : " + gdRankLabel(teamLevels[1]) + "</b></span>"
-      + '<span class="stat">得分 <b>' + scoreEstimate() + "</b></span></div>";
+      + '<span class="stat">得分 <b>' + scoreEstimate() + "</b></span>"      + (quizMode ? '<span class="stat">本局答题 <b>' + quizCount[viewer] + "/3</b>"          + (quizCount[viewer]>=3 ? " 答满✓正常玩" : " · 还剩 " + (3-quizCount[viewer]) + " 道") + "</span>" : "")      + "</div>";
     var board = "";
     if(mp){
       var curP = seats[current].human ? seats[current].playerIdx : -1;
@@ -3523,7 +3524,7 @@ function startGuandan(mp, quiz){
   }
   function advance(){
     if(over) return;
-    if(quizMode && !quizAnswered && !placements()){ gdQuizTurn(); return; }
+    if(quizMode && !quizAnswered && !placements()){ if(gdQuizMaybeTrigger()) return; quizAnswered = true; }
     if(placements()){ settleRound(); return; }
     var seat = seats[current];
     if(seat.human){
@@ -3855,10 +3856,33 @@ function startGuandan(mp, quiz){
     doTribute(pairs[0]);
   }
   /* ---------- 知识答题掼蛋（单人/同屏） ----------
-     轮到谁谁先答题（30 秒倒计时）：答对直接进入出牌，不再点确认；
-     答错或超时显示正确答案约 1.5 秒后自动【不要】轮到下一位；
-     领出答错/超时轮到下家领出。电脑约 70% 答对，思考时间在
-     倒计时内，界面显示倒计时与答题结果。 */
+     每单局每人最多答 3 道，游戏中随机时机出题：每局为每人预排
+     3 个「自己的第几个回合」触发点（第 2–5 / 8–13 / 15–21 回合
+     各随机一个），答满 3 道后本局正常出牌不再答题。答题 30 秒
+     倒计时：答对直接进入出牌，不再点确认；答错或超时显示正确
+     答案约 1.5 秒后自动【不要】轮到下一位；领出答错/超时轮到
+     下家领出。电脑同样最多 3 道、约 70% 答对，思考时间在倒计时
+     内，界面显示倒计时、答题进度与结果。 */
+  function gdQuizResetRound(){
+    quizCount = [0, 0, 0, 0];
+    quizTurnNo = [0, 0, 0, 0];
+    quizSchedule = [0, 1, 2, 3].map(function(){
+      return [2 + Math.floor(Math.random() * 4),
+              8 + Math.floor(Math.random() * 6),
+              15 + Math.floor(Math.random() * 7)];
+    });
+  }
+  /* 回合开始时判定是否随机触发答题；触发返回 true（已进入答题） */
+  function gdQuizMaybeTrigger(){
+    quizTurnNo[current]++;
+    if(quizCount[current] < 3
+        && quizSchedule[current].indexOf(quizTurnNo[current]) >= 0){
+      quizCount[current]++;
+      gdQuizTurn();
+      return true;
+    }
+    return false;
+  }
   function gdQuizForcedPass(seatIdx, timeout){
     var target = (lastPlay && lastPlay.seat !== seatIdx) ? lastPlay.combo : null;
     quizAnswered = false;
@@ -3880,8 +3904,8 @@ function startGuandan(mp, quiz){
         + '<div class="result" style="text-align:left;">'
         + '<h3 style="margin:8px 0;font-size:20px;">📚 知识答题 · '
         + esc(seats[seatIdx].name) + (seats[seatIdx].human ? "" : "（电脑）")
-        + " 先答题</h3>"
-        + "<p>30 秒内答题：答对直接出牌，答错或超时自动【不要】轮到下一位"
+        + " 随机出题（本局第 " + quizCount[seatIdx] + "/3 道）</h3>"
+        + "<p>每局每人最多答 3 道，答满后正常玩。30 秒内答题：答对直接出牌，答错或超时自动【不要】轮到下一位"
         + (lastPlay && lastPlay.seat !== seatIdx ? "" : "（领出答错/超时轮到下家领出）")
         + "。</p>"
         + '<div style="display:flex;align-items:center;gap:8px;margin:8px 0;">'
@@ -3919,7 +3943,8 @@ function startGuandan(mp, quiz){
       settled = true; stopClock();
       if(correct){
         pushLog(log, "✅ <b>" + esc(seats[seatIdx].name)
-          + "</b> 答对了，直接出牌。");
+          + "</b> 答对了，直接出牌。（本局已答 " + quizCount[seatIdx] + "/3"
+          + (quizCount[seatIdx] >= 3 ? "，答满✓本局不再答题" : "") + "）");
         quizAnswered = true;
         advance();
         return;
@@ -4027,7 +4052,7 @@ function startGuandan(mp, quiz){
     log = [];
     pushLog(log, "第 " + roundNo + " 局 · 打 " + gdRankLabel(level) + "，红桃"
       + gdRankLabel(level) + "是逢人配。");
-    quizAnswered = false;
+    quizAnswered = false; gdQuizResetRound(); /* 下一单局答题计数重置 */
     gdTributeFlow(function(){
     if(!mp && !quizMode){
       bonusQuestion(panel, "guandan", "开局知识彩蛋",
@@ -7116,9 +7141,11 @@ root.ParkCelebrate.stop = cleanup;
           {t:'tribute',seat,id} 进贡（id 须为手中最大非逢人配）
           {t:'return',seat,id} 还贡（id 须为不超过 10 的非逢人配，
           无此牌才可还最小牌；不能把刚收到的贡牌原样退回）
-          {t:'quiz',seat,choice} 知识答题版：轮到谁谁先答题（30 秒倒计时，
-          房主权威计时），答对直接进入出牌，答错或超时（choice=-1）
-          自动不要并轮到下一位（领出答错/超时轮到下家领出）
+          {t:'quiz',seat,choice} 知识答题版：规则按单局锁定——轻松版
+          每单局每人最多答 3 道、随机时机触发，旧版每回合答题（部署
+          前已开局的房间本局打完旧规则，下一局由房主在 {t:'next',
+          quizRule} 中广播切换；未知字段旧客户端忽略不崩）。答题 30 秒
+          倒计时房主权威计时，答对直接出牌，答错/超时自动不要轮转
      UNO  {t:'play',seat,id,color?,uno?} / {t:'draw',seat} / {t:'pass',seat}
 */
 (function(root){
@@ -7238,18 +7265,52 @@ root.ParkTable.guandan = function(rawCtx){
     : Math.max(0, seats.findIndex(function(x){ return x.human; }));
   /* 阶段机：play 出牌 / board 本局排行榜（等房主下一局）/ tribute 进贡还贡 */
   var phase = "play", prevOrder = null;
-  /* 知识答题掼蛋：cfg.quiz=1 时每回合先答题（30 秒倒计时，房主权威
-     计时、超时广播 choice=-1）；题目 cfg.questions 由房间层按种子+
-     知识包生成，各端一致，答题动作广播重演。 */
+  /* 知识答题掼蛋：cfg.quiz=1 时每单局每人最多答 3 道，随机时机触发
+     （30 秒倒计时，房主权威计时、超时广播 choice=-1）；题目
+     cfg.questions 由房间层按种子+知识包生成，各端一致，答题动作
+     广播重演。触发排期在每局发牌时由种子 RNG 为每人预排 3 个
+     「自己的第几个回合」触发点（第 2–5 / 8–13 / 15–21 回合各随机
+     一个，分布在前中后段、不挤开局也不拖局末），各端推导一致、
+     断线重演可恢复；答满 3 道后本局回合直接正常出牌。 */
   var quizMode = !!(ctx.cfg.quiz && Array.isArray(ctx.cfg.questions)
     && ctx.cfg.questions.length);
   var quizIdx = 0, quizPending = false, quizLast = null;
   var quizStats = [0, 1, 2, 3].map(function(){ return { right: 0, wrong: 0 }; });
+  /* 规则版本按单局锁定：cfg.quizRule='light3' 轻松版（每人最多 3 道
+     随机出题）；缺省/'every' 为旧版每回合答题——部署前已开局的房间
+     cfg 无此字段，刷新重连重演旧日志仍按旧规则打完本局，下一局由
+     房主在 next 动作里广播 quizRule 切换（全员新版才切轻松版）。 */
+  var quizRule = ctx.cfg.quizRule === "light3" ? "light3" : "every";
+  var quizCount = [0, 0, 0, 0];   /* 本局每人已答道数（轻松版上限 3） */
+  var quizTurnNo = [0, 0, 0, 0];  /* 本局每人已轮到的回合数 */
+  var quizSchedule = [[], [], [], []];
   function quizQuestion(){
     return quizMode ? ctx.cfg.questions[quizIdx % ctx.cfg.questions.length] : null;
   }
+  function resetQuizRound(){
+    quizCount = [0, 0, 0, 0];
+    quizTurnNo = [0, 0, 0, 0];
+    if(!quizMode || quizRule !== "light3"){
+      quizSchedule = [[], [], [], []]; return; }
+    quizSchedule = [0, 1, 2, 3].map(function(){
+      return [2 + Math.floor(rng() * 4),
+              8 + Math.floor(rng() * 6),
+              15 + Math.floor(rng() * 7)];
+    });
+  }
   function beginTurn(){
-    if(quizMode && phase === "play" && !over) quizPending = true;
+    quizPending = false;
+    if(!quizMode || phase !== "play" || over) return;
+    if(finished.indexOf(current) >= 0) return;
+    quizTurnNo[current]++;
+    if(quizRule === "every"){
+      quizCount[current]++;
+      quizPending = true;
+    } else if(quizCount[current] < 3
+        && quizSchedule[current].indexOf(quizTurnNo[current]) >= 0){
+      quizCount[current]++;
+      quizPending = true;
+    }
   }
   var tributePairs = [], tributeStep = 0, tributeLog = [], tributeAnti = false;
   var prevWeakest = -1, dealTries = 1; /* 均衡发牌：防同一玩家连续烂牌 */
@@ -7419,6 +7480,8 @@ root.ParkTable.guandan = function(rawCtx){
     selected = {}; hintNote = "";
     current = leaderSeat;
     quizPending = false;
+    quizLast = null;
+    resetQuizRound(); /* 下一单局答题计数重置、重新随机排期 */
   }
   function settleRound(){
     var order = placements();
@@ -7503,6 +7566,10 @@ root.ParkTable.guandan = function(rawCtx){
       if(over || !action || typeof action.t !== "string") return false;
       if(phase === "board"){
         if(action.t !== "next" || action.seat !== hostSeat) return false;
+        /* 房主广播下一局规则版本；旧房主不带此字段则保持当前规则，
+           旧客户端收到未知字段直接忽略，不崩局 */
+        if(action.quizRule === "light3" || action.quizRule === "every")
+          quizRule = action.quizRule;
         leaderSeat = prevOrder ? prevOrder[0] : leaderSeat;
         deal();
         setupTribute();
@@ -7597,7 +7664,14 @@ root.ParkTable.guandan = function(rawCtx){
        每答一题递增，作倒计时轮次标识，断线重演后不重复计时已答题 */
     quizInfo: function(){
       if(!quizMode || over || phase !== "play" || !quizPending) return null;
-      return { seat: current, idx: quizIdx, human: !!seats[current].human };
+      return { seat: current, idx: quizIdx, human: !!seats[current].human,
+               count: quizCount[current], counts: quizCount.slice() };
+    },
+    /* 本局答题进度（界面/验证用）：每人已答道数与触发排期 */
+    quizState: function(){
+      return { rule: quizRule, counts: quizCount.slice(),
+               turns: quizTurnNo.slice(),
+               schedule: quizSchedule.map(function(x){ return x.slice(); }) };
     },
     aiAction: function(){
       if(over) return null;
@@ -7667,7 +7741,9 @@ root.ParkTable.guandan = function(rawCtx){
       if(phase === "board") return "第 " + roundNo + " 局结束 · 看排行榜";
       if(phase === "tribute") return "第 " + roundNo + " 局 · 进贡还贡中";
       if(quizMode && quizPending)
-        return "第 " + roundNo + " 局 · " + seats[current].name + " 答题中";
+        return "第 " + roundNo + " 局 · " + seats[current].name
+          + " 答题中" + (quizRule === "light3"
+              ? "（第 " + quizCount[current] + "/3 道）" : "");
       var mine = finished.indexOf(mySeat);
       var head = mine >= 0
         ? "已出完（" + PLACE_NAME[mine + 1] + "）"
@@ -7740,6 +7816,9 @@ root.ParkTable.guandan = function(rawCtx){
           + '<div style="font-size:13px;color:var(--muted,#666);">还剩 <b>'
           + hands[idx].length + "</b> 张"
           + (finished.indexOf(idx) >= 0 && phase === "play" ? " · 已出完" : "")
+          + (quizMode && quizRule === "light3"
+              ? " · 答题 " + quizCount[idx] + "/3"
+                + (quizCount[idx] >= 3 ? " 答满✓" : "") : "")
           + (now && phase === "play" ? " · 出牌中"
              : now && phase === "tribute" ? " · 进贡/还贡中" : "") + "</div>"
           + '<div style="min-height:44px;margin-top:4px;">' + playHtml + "</div></div>";
@@ -7753,6 +7832,12 @@ root.ParkTable.guandan = function(rawCtx){
         + "<span>两队级数 <b>" + gdRankLabel(teamLevels[0]) + " : "
         + gdRankLabel(teamLevels[1]) + "</b></span>"
         + "<span>我的累计 <b>" + scores[mySeat] + "</b> 分</span>"
+        + (quizMode && quizRule === "light3"
+            ? "<span>本局答题 <b>" + quizCount[mySeat] + "/3</b>"
+              + (quizCount[mySeat] >= 3 ? " 答满✓正常玩"
+                 : " · 还剩 " + (3 - quizCount[mySeat]) + " 道") + "</span>"
+            : quizMode ? "<span>本局旧规则：每回合答题，下一局切换轻松版"
+              + "（每人最多 3 道）</span>" : "")
         + '<span style="color:var(--muted,#888);">均衡洗牌发牌</span></div>';
 
       function boardHTML(){
@@ -7829,6 +7914,10 @@ root.ParkTable.guandan = function(rawCtx){
                   : " 答错了（选了「" + escFn(quizLast.chosen)
                     + "」，正确答案「" + escFn(quizLast.answer)
                     + "」），自动【不要】，轮到下一位。")
+          + (quizRule === "light3"
+              ? "（本局已答 " + quizCount[quizLast.seat] + "/3"
+                + (quizCount[quizLast.seat] >= 3 ? "，答满✓本局不再答题" : "")
+                + "）" : "")
           + "</div>";
       }
       if(quizMode && quizPending && phase === "play"){
@@ -7846,7 +7935,13 @@ root.ParkTable.guandan = function(rawCtx){
           var qq = quizQuestion();
           html += '<div style="' + BOX + 'margin-bottom:8px;">'
             + '<div style="font-weight:800;margin-bottom:4px;">📚 知识答题 · '
-            + "轮到你答题：答对直接出牌，答错或超时自动【不要】轮到下一位</div>"
+            + (quizRule === "light3"
+                ? "随机出题轮到你（本局第 " + quizCount[mySeat] + "/3 道）："
+                  + "答对直接出牌，答错或超时自动【不要】轮到下一位；"
+                  + "每局最多答 3 道，答满后正常玩"
+                : "轮到你答题（本局旧规则）：答对直接出牌，答错或超时"
+                  + "自动【不要】轮到下一位；下一局切换轻松版，每人最多 3 道")
+            + "</div>"
             + clockHtml
             + '<div style="margin-bottom:8px;">' + escFn(qq.prompt) + "</div>"
             + '<div style="display:flex;flex-direction:column;gap:6px;">'
@@ -7862,7 +7957,10 @@ root.ParkTable.guandan = function(rawCtx){
             + "</div>";
         } else {
           html += '<div style="' + BOX + 'margin-bottom:8px;">'
-            + '<div style="font-weight:800;margin-bottom:4px;">📚 知识答题</div>'
+            + '<div style="font-weight:800;margin-bottom:4px;">📚 知识答题'
+            + (quizRule === "light3"
+                ? " · " + escFn(seats[current].name) + " 本局第 "
+                  + quizCount[current] + "/3 道" : "") + "</div>"
             + clockHtml
             + '<div style="color:var(--muted,#666);">'
             + escFn(seats[current].name)
@@ -7998,9 +8096,17 @@ root.ParkTable.guandan = function(rawCtx){
         + "（双下两人合计）则抗贡免贡，头游先出。还贡不能还逢人配，也不能"
         + "把刚收到的贡牌原样退回。每局结束先看排行榜，房主点下一局。"
         + (quizMode
-            ? "本局是<b>知识答题掼蛋</b>：轮到谁出牌谁先答一道知识题（30 秒倒计时），"
-              + "答对直接出牌，答错或超时自动【不要】并轮到下一位；"
-              + "领出者答错/超时轮到下家领出。电脑约七成答对。"
+            ? (quizRule === "light3"
+                ? "本局是<b>知识答题掼蛋（轻松版）</b>：每单局每人最多答 3 道题，"
+                  + "游戏中随机时机出题（30 秒倒计时），答对直接出牌，答错或"
+                  + "超时自动【不要】并轮到下一位，领出者答错/超时轮到下家"
+                  + "领出；答满 3 道后这一局不再答题，正常出牌。电脑同样最多"
+                  + " 3 道、约七成答对。"
+                : "本局是<b>知识答题掼蛋（旧规则）</b>：这一局按开局时的规则"
+                  + "每回合答题打完（30 秒倒计时，答对直接出牌，答错/超时"
+                  + "自动【不要】）；下一局自动切换轻松版——每人最多答 3 道、"
+                  + "随机出题、答满正常玩。没刷新页面的玩家请在局间刷新一次"
+                  + "（房间码不变，用同一昵称重进即可回到牌桌）。")
             : "")
         + "</details>";
 
@@ -9792,6 +9898,22 @@ function fakeTransport(code){
 }
 var useFake = /[?&]fake=1/.test(location.search);
 
+/* 客户端版本：2 = 支持知识答题轻松版（每局最多3道）规则协商。
+   旧页面 presence 无 v 字段，房主据此判断是否有人还没刷新。 */
+var CLIENT_V = 2;
+/* 下一局答题规则：同桌真人全部是新版页面才切轻松版，
+   只要有一人旧版/离线就保持旧规则，绝不崩局 */
+function decideQuizRule(players, seats){
+  var humans = (seats || []).filter(function(x){ return x.human && x.id; });
+  if(!humans.length) return "light3";
+  var byId = {};
+  (players || []).forEach(function(pl){ byId[pl.id] = pl; });
+  var allNew = humans.every(function(h){
+    return byId[h.id] && (byId[h.id].v | 0) >= CLIENT_V;
+  });
+  return allNew ? "light3" : "every";
+}
+
 /* ---------- 房间客户端 ---------- */
 function RoomClient(hooks){
   this.hooks = hooks || {};
@@ -9801,7 +9923,7 @@ function RoomClient(hooks){
 }
 RoomClient.prototype.presenceMe = function(){
   return { id:this.me.id, name:this.me.name, host:this.me.host,
-           ready:this.me.ready, joinedAt:this.me.joinedAt };
+           ready:this.me.ready, joinedAt:this.me.joinedAt, v:CLIENT_V };
 };
 RoomClient.prototype.hostId = function(){
   var sorted = this.players.slice().sort(function(a,b){ return a.joinedAt - b.joinedAt; });
@@ -9812,8 +9934,15 @@ RoomClient.prototype.isHost = function(){ return this.me && this.hostId() === th
 RoomClient.prototype.join = function(code, name, asHost){
   var self = this;
   this.code = code;
-  this.me = { id:rid(), name:cleanName(name), host:!!asHost,
-              ready:!!asHost, joinedAt:Date.now() };
+  var saved = null;
+  try{ saved = JSON.parse(sessionStorage.getItem("park-room-" + code) || "null"); }
+  catch(e){}
+  this.me = { id:(saved && saved.id) || rid(), name:cleanName(name),
+              host:!!asHost || !!(saved && saved.host),
+              ready:!!asHost, joinedAt:(saved && saved.joinedAt) || Date.now() };
+  try{ sessionStorage.setItem("park-room-" + code, JSON.stringify(
+    { id:this.me.id, host:this.me.host, joinedAt:this.me.joinedAt })); }
+  catch(e){}
   this.phase = "lobby";
   this.transport = useFake ? fakeTransport(code) : supabaseTransport(code);
   this.transport.msgCb = function(m){ self.onMsg(m); };
@@ -9824,7 +9953,7 @@ RoomClient.prototype.join = function(code, name, asHost){
     var players = Object.keys(byId).map(function(k){ return byId[k]; })
       .sort(function(a,b){ return a.joinedAt - b.joinedAt; });
     var sig = JSON.stringify(players.map(function(p){
-      return [p.id, p.name, p.host, p.ready]; }));
+      return [p.id, p.name, p.host, p.ready, p.v | 0]; }));
     var changed = sig !== self._presSig;
     self._presSig = sig;
     self.players = players;
@@ -9853,6 +9982,9 @@ RoomClient.prototype.setCfg = function(cfg){
   if(this.isHost()) this.send({ t:"cfg", cfg:cfg });
 };
 RoomClient.prototype.start = function(cfg, seats){
+  if(cfg && cfg.g === "guandan" && cfg.qz)
+    cfg = Object.assign({}, cfg,
+      { qr: decideQuizRule(this.players, seats || buildSeats(cfg, this.players)) });
   var startAt = Date.now() + 3000;
   this.seats = seats || null;
   this.send({ t:"start", cfg:cfg, seats:seats || null, startAt:startAt });
@@ -9916,7 +10048,7 @@ function inviteLink(code){
 }
 function honestNote(gameId){
   if(gameId === "guandan" && roomDraft.gdQuiz)
-    return "知识答题掼蛋：真人同桌同一局，轮到谁谁先答一道知识题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位；空位电脑补齐，电脑约七成答对。";
+    return "知识答题掼蛋：真人同桌同一局，每单局每人最多答 3 道题，游戏中随机时机出题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位，答满 3 道后正常出牌不再答题；空位电脑补齐，电脑同样最多 3 道、约七成答对。";
   if(TABLE_GAMES[gameId]) return "真人同桌同一局：同一副牌轮流出牌，彼此实时看到对方动作；空位由电脑补齐，手牌/身份只自己能看。";
   if(gameId === "pet") return "大家同种子各自照顾绿团团七天，右上角进度窗实时同步成长进度比一比。";
   return "大家同一套题目、同一布局各玩各的，右上角进度窗实时同步进度和排名。";
@@ -9996,7 +10128,7 @@ function renderRoomSetup(){
     label("选掼蛋版本");
     c.appendChild(chipRow([
       {label:"经典掼蛋", sub:"进贡+排行榜"},
-      {label:"知识答题掼蛋", sub:"30 秒答题，答对直接出牌，答错/超时自动不要"}],
+      {label:"知识答题掼蛋", sub:"每局每人最多 3 道 · 随机出题 · 答满正常玩"}],
       roomDraft.gdQuiz,
       function(i){ roomDraft.gdQuiz = i; renderRoomSetup(); }));
   }
@@ -10040,6 +10172,11 @@ function renderLobby(){
     + '<span class="hint">' + players.length + '/' + MAX_PLAYERS + ' 人 · 已连接</span></div>'
     + '<p class="inv-label">这一局：' + (cfg ? esc(inviteDesc(cfg)) : "等房主选游戏…") + '</p>'
     + (cfg ? '<p class="hint">' + esc(honestNote(cfg.g)) + '</p>' : "")
+    + (cfg && cfg.g === "guandan" && cfg.qz
+        && players.some(function(pl){ return (pl.v | 0) < CLIENT_V; })
+        ? '<p class="hint">有人还是旧版页面：这一局先按旧规则（每回合答题）玩，'
+          + '请他在局间刷新一次页面（房间码不变、同昵称重进），下一局自动切换轻松版。</p>'
+        : "")
     + '<div class="rank-list">' + (rows || '<p class="hint">正在连接…</p>') + '</div>'
     + '<div id="roomHostCfg"></div>'
     + '<div class="row-btns">'
@@ -10370,9 +10507,19 @@ function launchTableGame(cfg, seats){
   window.scrollTo(0,0);
   var mySeat = -1;
   seats.forEach(function(s, i){ if(s.id && room.me && s.id === room.me.id) mySeat = i; });
+  if(mySeat < 0 && room.me){
+    /* 刷新后 id 变了：按昵称认领原座位（原 id 已不在房间时） */
+    var presentIds = {};
+    room.players.forEach(function(pl){ presentIds[pl.id] = 1; });
+    seats.forEach(function(s, i){
+      if(mySeat < 0 && s.human && s.name === room.me.name
+          && !presentIds[s.id]){ s.id = room.me.id; mySeat = i; }
+    });
+  }
   var hostSeat = seats.findIndex(function(s){ return s.id && s.id === room.hostId(); });
   var engineCfg = Object.assign({}, cfg, { hostSeat: hostSeat >= 0 ? hostSeat : 0,
     quiz: cfg.g === "guandan" && cfg.qz ? 1 : 0,
+    quizRule: cfg.qr === "light3" ? "light3" : "every",
     questions: cfg.g === "guandan" && cfg.qz ? buildQuizQuestions(cfg) : null });
   var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:engineCfg });
   if(tableSession){ clearTimeout(tableSession.aiTimer);
@@ -10408,6 +10555,12 @@ function applyTableAction(seat, action){
   if(!ts.engine.apply(action)) return false;
   ts.log.push({ seat:seat, action:action });
   ts.seq++;
+  if(action.t === "next" && ts.cfg.g === "guandan" && ts.cfg.qz){
+    if(action.quizRule === "light3")
+      toast("新一局切换轻松版：每人最多答 3 道，随机出题，答满正常玩");
+    else if(action.quizRule === "every")
+      toast("有人还没刷新页面，这一局先按旧规则；局间刷新一次（房间码不变），下一局自动轻松版");
+  }
   renderTable();
   if(room) room.sendProgress(myProg(false));
   var done = ts.engine.done();
@@ -10481,6 +10634,11 @@ function startQuizTick(){
 function hostApply(seat, action){
   var ts = tableSession;
   if(!ts) return;
+  /* 下一局规则版本由房主按全员页面版本决定并随 next 广播：
+     全员新版切轻松版，有人旧版/离线保持旧规则不崩局 */
+  if(action && action.t === "next" && ts.cfg.g === "guandan" && ts.cfg.qz)
+    action = Object.assign({}, action,
+      { quizRule: decideQuizRule(room.players, ts.seats) });
   /* 截止后到达的答案按超时处理（房主时间为准） */
   if(action && action.t === "quiz" && action.choice >= 0 && ts.quizClock
       && ts.quizClock.seat === seat && Date.now() > ts.quizClock.deadline)
@@ -10533,6 +10691,7 @@ function onTableMsg(m){
     ts.engine = window.ParkTable[ts.cfg.g]({ seed:ts.cfg.s, seats:ts.seats,
       mySeat:ts.mySeat, cfg:Object.assign({}, ts.cfg, { hostSeat: hs >= 0 ? hs : 0,
         quiz: ts.cfg.g === "guandan" && ts.cfg.qz ? 1 : 0,
+        quizRule: ts.cfg.qr === "light3" ? "light3" : "every",
         questions: ts.cfg.g === "guandan" && ts.cfg.qz ? buildQuizQuestions(ts.cfg) : null }) });
     ts.log = []; ts.seq = 0; ts.finished = false;
     clearTimeout(ts.quizTimer); clearInterval(ts.quizTick); ts.quizTick = null;
@@ -10554,7 +10713,16 @@ function onTableMsg(m){
   if(m.t === "act"){
     if(!room.isHost()) return;
     var seat = m.seat;
-    if(!tableSession.seats[seat] || tableSession.seats[seat].id !== m.from) return;
+    if(!tableSession.seats[seat]) return;
+    if(tableSession.seats[seat].id !== m.from){
+      var sender = room.players.filter(function(pl){ return pl.id === m.from; })[0];
+      var presentIds = {};
+      room.players.forEach(function(pl){ presentIds[pl.id] = 1; });
+      if(sender && sender.name === tableSession.seats[seat].name
+          && !presentIds[tableSession.seats[seat].id])
+        tableSession.seats[seat].id = m.from; /* 刷新重进认领原座位 */
+      else return;
+    }
     hostApply(seat, m.action);
   } else if(m.t === "applied"){
     if(room.isHost()) return;
@@ -10637,6 +10805,7 @@ $("#playModeSeg").addEventListener("click", function(e){
 
 /* 测试钩子（本地模拟验证用） */
 window.__parkRoom = { RoomClient:RoomClient, fakeBus:fakeBus,
+  decideQuizRule:decideQuizRule,
   getRoom:function(){ return room; }, draftCfg:draftCfg,
   createRoom:createRoom, joinRoom:joinRoom, roomDraft:roomDraft,
   getTable:function(){ return tableSession; },
