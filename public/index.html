@@ -893,35 +893,105 @@ body{background:linear-gradient(180deg,#3db7f2 0,#7fd4f7 240px,#c9ecff 460px,#e9
 .candy-games-head h2{margin:0;color:#274b8f;font-weight:900;font-size:20px;letter-spacing:1px}
 .candy-seeall{border:none;cursor:pointer;font:inherit;font-weight:900;color:#fff;
   background:linear-gradient(90deg,#8b5cf6,#c026d3);border-radius:999px;padding:7px 16px}
-.candy-rail{display:flex;flex-direction:column;gap:14px}
-.candy-rail-img{display:block;width:104px;height:auto;margin:6px auto;border-radius:18px}
-.candy-rail-img.small{width:64px}
+.candy-rail{display:flex;flex-direction:column;gap:14px;min-width:0}
+.candy-rail-emoji{display:block;font-size:52px;line-height:1.15;margin:2px auto 6px;
+  filter:drop-shadow(0 6px 10px rgba(40,20,120,.35))}
 .candy-rail .candy-card{text-align:center}
 .candy-rail .candy-card p{text-align:left}
 .candy-main .grid{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
-.candy-main .card-scene{height:auto;aspect-ratio:1/1;padding:0}
-.candy-main .card-scene img{width:100%;height:100%;object-fit:cover}
+.candy-main .card{min-width:0}
+.candy-main .card-scene{height:auto;aspect-ratio:4/3;padding:0}
+.candy-main .card-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .candy-main .card .who{display:none}
 .candy-main .card-body{padding:10px 10px 14px;text-align:center}
-.candy-main .card-body h3{font-size:16px;margin:2px 0 8px}
+.candy-main .card-body h3{font-size:16px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .candy-main .card-body p{display:none}
 .candy-main .card-body p.mp-rule{display:block;font-size:12px;line-height:1.5}
-.candy-main .card .btn{padding:9px 16px;font-size:14px}
-@media (max-width:720px){
-  .candy-main{grid-template-columns:1fr 122px;gap:10px}
-  .candy-games{padding:12px}
-  .candy-main .grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .candy-main .card-body h3{font-size:14px}
-  .candy-main .card .btn{padding:8px 10px;font-size:13px}
-  .candy-rail .candy-card{padding:12px 10px;border-radius:22px}
-  .candy-rail .candy-card h3{font-size:13px}
-  .candy-rail .candy-card p{font-size:12px}
-  .candy-rail-img{width:72px}
-  .candy-user-txt b{font-size:13px}
-  .candy-top-icons button{width:40px;height:40px;font-size:20px;border-radius:13px}
-}
+.candy-main .card .btn{padding:9px 16px;font-size:14px;width:100%;white-space:nowrap}
 .hero::before,.hero::after{content:none}
-.candy-main .card .btn{white-space:nowrap}
+
+/* 底栏四项等宽不换行；页面底部留足安全间距，滚到底最后一张卡完整可见 */
+.candy-nav{width:min(430px,calc(100vw - 24px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.candy-nav button{flex:1 1 0;min-width:0;padding:6px 0;white-space:nowrap}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.candy-main,.modebar,.packbar,.themebar{scroll-margin-top:86px}
+
+/* 平板/窄窗口：右侧栏收窄、游戏 2 列，不再 3 列挤压 */
+@media (max-width:1024px){
+  .candy-main{grid-template-columns:minmax(0,1fr) 252px}
+}
+@media (max-width:860px){
+  .candy-main .grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* 手机：游戏全宽 2 列，三卡移到游戏下方紧凑横排。
+   只按视口宽度排版，自动/移动/网页三种模式在手机上都不挤压（覆盖 mode-mobile 的 1 列规则）。 */
+@media (max-width:720px){
+  .wrap,body.mode-mobile .wrap,body.mode-web .wrap{max-width:100%;padding:0 12px 28px}
+  .topbar-in,body.mode-mobile .topbar-in{max-width:100%;padding:8px 12px;gap:8px}
+  .candy-user{padding:3px 10px 3px 3px;gap:7px;min-width:0}
+  .candy-avatar{width:36px;height:36px;border-width:2px}
+  .candy-user-txt b{font-size:13px;white-space:nowrap}
+  .candy-user .stars{font-size:12px}
+  .brand .guest{font-size:11px;padding:2px 7px;margin-left:2px;white-space:nowrap}
+  .candy-top-icons{gap:6px;margin-left:auto}
+  .candy-top-icons button{width:38px;height:38px;font-size:20px;border-radius:13px}
+  .spacer{display:none}
+  #modeSeg{order:3;margin-left:auto}
+  #modeSeg button{padding:5px 11px;font-size:13px;min-height:32px;white-space:nowrap}
+  .candy-main,.modebar,.packbar,.themebar{scroll-margin-top:112px}
+  .hero{border-radius:26px;margin-top:12px}
+  .candy-hero-foot{padding:12px;gap:8px}
+  .candy-hero-foot .candy-sub{font-size:12.5px;padding:5px 12px}
+  .candy-hero-foot .bubble{font-size:13.5px;padding:8px 12px;flex:1 1 100%}
+  .candy-cats{gap:4px;padding:12px 8px;overflow:visible}
+  .candy-cat{flex:1 1 0;min-width:0;font-size:12.5px;white-space:nowrap}
+  .candy-cat .ic{width:min(54px,13vw);height:min(54px,13vw);font-size:min(27px,6.5vw);margin-bottom:5px}
+  .candy-main{grid-template-columns:minmax(0,1fr);gap:14px}
+  .candy-games{padding:12px;border-radius:24px}
+  .candy-games-head h2{font-size:18px;white-space:nowrap}
+  .candy-seeall{padding:6px 13px;font-size:13px;white-space:nowrap}
+  .candy-main .grid,body.mode-mobile .candy-main .grid,body.mode-web .candy-main .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{border-radius:22px}
+  .candy-main .card-body{padding:9px 9px 12px}
+  .candy-main .card-body h3{font-size:15.5px;margin:0 0 8px}
+  .candy-main .card .btn{padding:9px 6px;font-size:14.5px;min-height:42px}
+  .candy-rail{gap:12px}
+  .candy-rail .candy-card{display:grid;grid-template-columns:minmax(0,1fr) 58px;column-gap:10px;
+    align-items:center;text-align:left;padding:14px 16px;border-radius:24px}
+  .candy-rail .candy-card h3{grid-column:1;font-size:15.5px;margin:0 0 4px}
+  .candy-rail .candy-card p{grid-column:1;font-size:13.5px;margin:0 0 8px}
+  .candy-rail .candy-card .candy-btn{grid-column:1;justify-self:start;padding:9px 22px;font-size:14.5px;white-space:nowrap}
+  .candy-rail .candy-bar{grid-column:1;margin:2px 0 4px}
+  .candy-rail #candyStarNum{margin:0;font-size:13px}
+  .candy-rail-emoji{grid-column:2;grid-row:1/span 4;margin:0;font-size:46px;text-align:center}
+  .modebar,.packbar,.themebar{padding:16px 14px;border-radius:24px}
+  .modebar-head{flex-direction:column;align-items:stretch;gap:12px}
+  .seg.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:0;width:100%;
+    background:none;border:none;padding:0}
+  .seg.big button{padding:11px 6px;font-size:14px;font-weight:800;white-space:nowrap;
+    background:#eef4ff;border:2px solid #d8ecff;border-radius:999px;color:#3a4a72;min-height:44px}
+  .seg.big button.on{background:linear-gradient(90deg,#7b5cff,#b45cff);color:#fff;border-color:transparent}
+  .chips{gap:8px}
+  .chip{flex:1 1 44%;min-width:0;text-align:left;padding:9px 12px;font-size:14.5px;line-height:1.35}
+  .chip small{display:block;margin:2px 0 0;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .theme-open-btn{font-size:15px;padding:12px 14px;min-height:52px}
+  .foot-note{font-size:12.5px;line-height:1.75;padding:0 4px}
+}
+@media (max-width:380px){
+  .brand .guest{display:none}
+  .candy-avatar{width:32px;height:32px}
+  .candy-user-txt b{font-size:12.5px}
+  .candy-top-icons button{width:34px;height:34px;font-size:18px;border-radius:11px}
+  #modeSeg button{padding:5px 9px;font-size:12.5px}
+  .candy-main .card-body h3{font-size:14.5px}
+  .candy-main .card .btn{font-size:13.5px}
+  .card .btn::before{width:21px;height:21px;font-size:10px}
+  .candy-rail .candy-card{grid-template-columns:minmax(0,1fr) 50px;padding:13px 14px}
+  .candy-rail-emoji{font-size:40px}
+  .theme-open-btn .theme-cur .dots{display:none}
+}
 
 </style>
 <script>document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/\.webp$/.test(t.getAttribute('src')||'')&&!t.dataset.b64){t.dataset.b64=1;var src=t.getAttribute('src');fetch(src+'.b64').then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim()),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);t.src=URL.createObjectURL(new Blob([arr],{type:'image/webp'}));}).catch(function(){});}},true);</script>
@@ -1006,16 +1076,16 @@ body{background:linear-gradient(180deg,#3db7f2 0,#7fd4f7 240px,#c9ecff 460px,#e9
       <aside class="candy-rail">
         <div class="candy-card reward"><h3>🎁 随机奖励局</h3>
           <p>不知道玩哪款？点一下随机挑一款开局！</p>
-          <img class="candy-rail-img" src="park-assets/ref-gift.webp" alt="礼物盒" />
+          <span class="candy-rail-emoji" aria-hidden="true">🎁</span>
           <button type="button" class="candy-btn" id="candyRandom">随机开局</button></div>
         <div class="candy-card progress"><h3>⭐ 星星进度</h3>
           <p>本次游玩累计，刷新重置。</p>
           <div class="candy-bar"><i id="candyStarBar"></i></div>
           <p id="candyStarNum">0 / 700</p>
-          <img class="candy-rail-img small" src="park-assets/ref-chest.webp" alt="宝箱" /></div>
+          <span class="candy-rail-emoji" aria-hidden="true">🏆</span></div>
         <div class="candy-card tip"><h3>💡 联机小提示</h3>
           <p>选「联机房间 · 真同步」建房，把邀请链接发给朋友，进同一个大厅一起玩！</p>
-          <img class="candy-rail-img" src="park-assets/ref-monster.webp" alt="紫色小怪兽" /></div>
+          <span class="candy-rail-emoji" aria-hidden="true">💡</span></div>
       </aside>
     </div>
     <p class="foot-note">游客版不用登录，点开就能玩；同屏多人把设备放在中间轮流操作，掼蛋和麻将轮到谁谁接手看牌，联机房间则各自打开邀请链接进同一个大厅，准备好一起开始；邀请码版保留作异步备用。<br>星星分和主题颜色只记这一次游玩，刷新页面就会重置；想把分数存下来慢慢攒，去正式版乐园。</p>
@@ -11170,7 +11240,7 @@ window.__parkRoom = { RoomClient:RoomClient, fakeBus:fakeBus,
   /* 模式/知识包/主题区移到热门游戏之后，首页顺序与参考图一致 */
   var main = document.querySelector(".candy-main");
   if(main){
-    [".modebar", ".packbar", ".themebar"].forEach(function(sel){
+    [".themebar", ".packbar", ".modebar"].forEach(function(sel){ /* 逐个插到 main 后，逆序插入得 模式→知识包→主题 */
       var el = document.querySelector(sel);
       if(el && el.parentNode) el.parentNode.insertBefore(el, main.nextSibling);
     });
