@@ -81,6 +81,32 @@ html = html.replace(
     "每包 50 条，十一款游戏共用同一个题池",
     "英语包 160 道以商务英语为主、销售 SOP 包 100 道、其余知识包各 85 道，十一款游戏共用同一个题池")
 
+# 2.1) 主题颜色：展开区收成一个按钮，点击弹出颜色设置面板（park-src/theme-panel.*）
+_theme_old = """    <div class="themebar">
+      <h2>主题颜色</h2>
+      <p class="sub">十二套和正式版一样的配色：浅色四套、深色八套鎏金。点选立即换全园颜色（刷新页面会回到莫兰迪）。</p>
+      <div class="theme-opts" id="themeOpts"></div>
+    </div>"""
+_theme_new = """    <div class="themebar">
+      <button type="button" class="theme-open-btn" id="themeOpenBtn" aria-haspopup="dialog" aria-expanded="false">
+        <span>🎨 主题颜色</span>
+        <span class="theme-cur"><span class="dots" id="themeCurDots" aria-hidden="true"></span><span id="themeCurName">莫兰迪</span></span>
+        <span class="theme-arrow" aria-hidden="true">›</span>
+      </button>
+      <p class="sub">十二套和正式版一样的配色：浅色四套、深色八套鎏金。点按钮打开面板选颜色，立即换全园（刷新页面会回到莫兰迪）。</p>
+    </div>
+    <div class="theme-panel-mask hidden" id="themePanelMask">
+      <div class="theme-panel" role="dialog" aria-modal="true" aria-label="主题颜色设置">
+        <div class="theme-panel-head"><h2>🎨 主题颜色</h2>
+          <button type="button" class="theme-panel-close" id="themePanelClose" aria-label="关闭主题颜色面板">✕</button></div>
+        <p class="sub">浅色四套、深色八套鎏金，点选立即换全园颜色（刷新页面会回到莫兰迪）。</p>
+        <div class="theme-opts" id="themeOpts"></div>
+      </div>
+    </div>"""
+assert html.count(_theme_old) == 1, f"主题区锚点不唯一({html.count(_theme_old)})"
+html = html.replace(_theme_old, _theme_new)
+print("theme panel patch ok")
+
 # 2.5) 单人版掼蛋补丁：进贡/还贡/抗贡 + 每局排行榜（锚点必须唯一，防游客版改版后静默失效）
 def gd_patch(old, new):
     global html
@@ -233,6 +259,7 @@ print("guandan single patch ok")
 
 # 3) 注入 CSS / 配置 / 房间层
 css = open(os.path.join(ROOT, "park-src/room.css"), encoding="utf-8").read()
+css += "\n" + open(os.path.join(ROOT, "park-src/theme-panel.css"), encoding="utf-8").read()
 html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
 
 config = open(os.path.join(ROOT, "public/config.js"), encoding="utf-8").read()
@@ -258,7 +285,9 @@ inject = (
     "for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);"
     "t.src=URL.createObjectURL(new Blob([arr],{type:'image/webp'}));"
     "}).catch(function(){});}},true);</script>\n"
-    f"<script>\n{table_js}\n{room_js}\n</script>\n"
+    f"<script>\n{table_js}\n{room_js}\n"
+    + open(os.path.join(ROOT, "park-src/theme-panel.js"), encoding="utf-8").read()
+    + "\n</script>\n"
 )
 html = html.replace("</body>", inject + "</body>", 1)
 

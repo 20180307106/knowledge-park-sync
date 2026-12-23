@@ -1,0 +1,32 @@
+/* 主题颜色：按钮 + 弹出面板（首页 UI，构建时注入） */
+.theme-open-btn{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;
+  padding:14px 16px;border:1.5px solid var(--border);border-radius:var(--radius,18px);
+  background:var(--surface);color:var(--text);font-size:16px;font-weight:800;cursor:pointer;
+  box-shadow:var(--shadow);text-align:left;min-height:56px}
+.theme-open-btn:hover{border-color:var(--camel)}
+.theme-open-btn .theme-cur{margin-left:auto;font-size:13px;font-weight:700;color:var(--dim);
+  display:flex;align-items:center;gap:8px;min-width:0}
+.theme-open-btn .theme-cur .dots{display:flex;flex:none}
+.theme-open-btn .theme-cur .dots i{width:14px;height:14px;border-radius:50%;margin-left:-4px;
+  border:2px solid var(--surface);display:block}
+.theme-open-btn .theme-cur .dots i:first-child{margin-left:0}
+.theme-open-btn .theme-arrow{flex:none;color:var(--dim);font-size:18px}
+.themebar .sub{margin:8px 2px 0;font-size:13px;color:var(--dim);line-height:1.6}
+.theme-panel-mask{position:fixed;inset:0;z-index:1200;background:rgba(30,22,16,.45);
+  display:flex;align-items:flex-end;justify-content:center;padding:0}
+.theme-panel-mask.hidden{display:none!important}
+.theme-panel{background:var(--bg);color:var(--text);width:100%;max-width:640px;box-sizing:border-box;
+  max-height:86vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 18px 24px;
+  box-shadow:0 -12px 40px rgba(0,0,0,.28)}
+@media(min-width:640px){
+  .theme-panel-mask{align-items:center;padding:20px}
+  .theme-panel{border-radius:20px;max-height:88vh}
+}
+.theme-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.theme-panel-head h2{margin:0;font-size:18px}
+.theme-panel-close{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);
+  background:var(--surface);color:var(--text);font-size:16px;cursor:pointer;line-height:1}
+.theme-panel .sub{margin:6px 0 14px;font-size:13px;color:var(--dim);line-height:1.6}
+.theme-panel .theme-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+@media(max-width:560px){.theme-panel .theme-opts{grid-template-columns:1fr 1fr}}
+.theme-panel .theme-opt{min-height:56px}
