@@ -1,0 +1,160 @@
+/* 糖果风展示层（参考儿童游戏 App 首页：蓝天渐变/彩色描边大标题/圆角卡片/紫色底栏）
+   只改展示，不动玩法；主题色变量仍由十二套主题驱动卡片与按钮。 */
+body{background:linear-gradient(180deg,#3db7f2 0,#7fd4f7 240px,#c9ecff 460px,#e9e4ff 760px,#f3efff 100%);
+  background-attachment:fixed;padding-bottom:96px}
+.topbar{background:rgba(255,255,255,.82);border-bottom:none;box-shadow:0 4px 18px rgba(40,110,190,.18)}
+.brand{font-size:19px;font-weight:900;color:#274b8f}
+.brand .guest{background:linear-gradient(90deg,#ff5f9e,#ff9a3d);color:#fff;border-radius:999px;
+  padding:2px 10px;font-size:12px;margin-left:6px;vertical-align:2px}
+.stars{background:#fff7d6;border:2px solid #ffd23d;border-radius:999px;padding:3px 12px;font-weight:900;color:#b97b00}
+.seg{background:rgba(255,255,255,.9);border:2px solid #d8ecff}
+.seg button.on{background:linear-gradient(90deg,#7b5cff,#b45cff);color:#fff}
+
+/* hero */
+.hero{border-radius:34px;box-shadow:0 16px 36px rgba(30,100,190,.30);
+  background:linear-gradient(180deg,#2fb3f5 0%,#6fd0fa 52%,#bdeaff 82%,#e6f7ff 100%)}
+.hero::before{content:"☁️ ☁️";position:absolute;top:10px;left:18px;font-size:30px;opacity:.85;letter-spacing:60px}
+.hero::after{content:"⭐ ✨ ⭐";position:absolute;top:14px;right:20px;font-size:20px;opacity:.95}
+.candy-hero-in{position:relative;padding:30px 22px 26px;display:flex;gap:14px;align-items:center;z-index:2}
+.candy-hero-copy{flex:1;min-width:0}
+.candy-title{margin:0;line-height:1.08;font-weight:900;letter-spacing:1px;
+  font-size:clamp(34px,8.5vw,58px)}
+.candy-title .l1{display:block;color:#ffd23d;-webkit-text-stroke:2px #fff;
+  text-shadow:0 3px 0 #e89b00,0 6px 14px rgba(0,80,160,.35)}
+.candy-title .l2{display:block;color:#ff5f9e;-webkit-text-stroke:2px #fff;
+  text-shadow:0 3px 0 #d63d7c,0 6px 14px rgba(0,80,160,.35)}
+.candy-title .l3{display:block;color:#2f9df4;-webkit-text-stroke:2px #fff;
+  text-shadow:0 3px 0 #1c6fc4,0 6px 14px rgba(0,80,160,.35)}
+.candy-sub{display:inline-block;margin-top:12px;background:linear-gradient(90deg,#7b5cff,#b45cff);
+  color:#fff;font-weight:900;border-radius:999px;padding:6px 16px;font-size:14px;
+  box-shadow:0 6px 14px rgba(110,60,220,.35)}
+.candy-hero-copy p{color:#14406e;font-weight:700;line-height:1.65;margin:12px 0 10px;font-size:14.5px}
+.candy-hero-copy .bubble{display:inline-block;background:#fff;color:#274b8f;font-weight:900;
+  border-radius:18px;padding:9px 14px;box-shadow:0 6px 16px rgba(30,100,190,.25)}
+.candy-hero-art{flex:none;width:min(34vw,190px);text-align:center}
+.candy-hero-art .big{font-size:clamp(64px,16vw,118px);line-height:1.1;display:block;
+  filter:drop-shadow(0 10px 14px rgba(0,80,160,.35));animation:candyBob 2.6s ease-in-out infinite}
+.candy-hero-art .row{font-size:clamp(26px,6vw,40px);letter-spacing:6px}
+@keyframes candyBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@media (max-width:560px){.candy-hero-art{width:104px}.candy-hero-copy p{font-size:13.5px}}
+
+/* 分类图标条 */
+.candy-cats{display:flex;gap:10px;background:#fff;border-radius:26px;padding:14px 12px;margin-top:16px;
+  box-shadow:0 10px 26px rgba(60,90,200,.16);overflow-x:auto;scrollbar-width:none}
+.candy-cats::-webkit-scrollbar{display:none}
+.candy-cat{flex:1 0 68px;border:none;background:none;cursor:pointer;text-align:center;padding:2px 0;
+  font:inherit;color:#3a4a72;font-weight:900;font-size:13px}
+.candy-cat .ic{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 6px;
+  border-radius:50%;font-size:27px;color:#fff;box-shadow:0 6px 14px rgba(60,90,200,.28);
+  transition:transform .12s}
+.candy-cat:active .ic{transform:scale(.92)}
+.candy-cat.on{color:#7b3ff2}
+.candy-cat.on .ic{outline:3px solid #ffd23d;outline-offset:2px;transform:scale(1.07)}
+
+/* 信息卡（奖励/进度/提示） */
+.candy-info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media (max-width:720px){.candy-info{grid-template-columns:1fr}}
+.candy-card{border-radius:26px;padding:18px;color:#fff;box-shadow:0 12px 26px rgba(60,60,180,.25)}
+.candy-card h3{margin:0 0 6px;font-size:15px;letter-spacing:1px}
+.candy-card p{margin:0 0 12px;font-weight:700;line-height:1.55;font-size:14px}
+.candy-card.reward{background:linear-gradient(135deg,#8b5cf6,#c026d3)}
+.candy-card.progress{background:linear-gradient(135deg,#38bdf8,#2563eb)}
+.candy-card.tip{background:linear-gradient(135deg,#fb7185,#f59e0b)}
+.candy-card .candy-btn{background:#22c55e;color:#fff;border:none;border-radius:999px;cursor:pointer;
+  font:inherit;font-weight:900;padding:10px 22px;box-shadow:0 5px 0 #15803d}
+.candy-card .candy-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #15803d}
+.candy-bar{height:16px;background:rgba(255,255,255,.35);border-radius:999px;overflow:hidden;margin:8px 0 6px}
+.candy-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23d,#ff9a3d);
+  border-radius:999px;transition:width .5s}
+
+/* 模式/知识包/主题区与游戏卡 */
+.modebar,.packbar,.themebar{background:rgba(255,255,255,.94);border:none;border-radius:26px;
+  box-shadow:0 10px 26px rgba(60,90,200,.16);padding:18px;margin-top:16px}
+.modebar h2,.packbar h2{color:#274b8f;font-weight:900}
+.chip{border-radius:999px;border:2px solid #d8ecff;background:#f4faff;font-weight:800}
+.chip.on{background:linear-gradient(90deg,#ff5f9e,#ff9a3d);color:#fff;border-color:transparent}
+.theme-open-btn{border-radius:999px;border:2px solid #ffd23d;background:#fff7d6;font-weight:900}
+.grid{gap:18px}
+.card{border:none;border-radius:28px;box-shadow:0 12px 28px rgba(60,90,200,.20)}
+.card-scene{height:150px}
+.card-scene img{border-radius:0}
+.card .who{background:rgba(39,75,143,.78);color:#fff;border-radius:999px;padding:3px 12px;font-weight:800}
+.card-body h3{font-size:19px;font-weight:900;color:#274b8f}
+.card .btn{border-radius:999px;font-weight:900;padding:12px 20px;
+  background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;box-shadow:0 5px 0 #15803d}
+.card .btn::before{content:"▶";display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;background:#fff;color:#16a34a;font-size:12px;margin-right:2px}
+.card .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #15803d}
+.foot-note{color:#4a5f8f;font-weight:700}
+
+/* 游戏页/大厅框架 */
+.panel{background:rgba(255,255,255,.96);border:none;border-radius:28px;
+  box-shadow:0 12px 28px rgba(60,90,200,.20)}
+.game-head h2{color:#274b8f;font-weight:900}
+.btn{border-radius:999px;font-weight:900}
+.generic-char{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+
+/* 紫色底部导航 */
+.candy-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;
+  display:flex;gap:4px;background:linear-gradient(90deg,#6d28d9,#9333ea);border-radius:999px;
+  padding:8px 10px;box-shadow:0 14px 32px rgba(90,40,200,.45);max-width:calc(100vw - 20px)}
+.candy-nav button{border:none;background:none;color:#e9d5ff;cursor:pointer;font:inherit;
+  font-weight:900;font-size:12px;padding:6px 16px;border-radius:999px;text-align:center;line-height:1.25}
+.candy-nav button .ic{display:block;font-size:21px}
+.candy-nav button.on{background:rgba(255,255,255,.22);color:#fff}
+@media (max-width:560px){.candy-nav button{padding:6px 11px}}
+
+/* 参考图排版：用户胶囊顶栏 / hero 图 / 热门游戏+右侧栏 / 紧凑卡片 */
+.candy-user{background:#fff;border-radius:999px;padding:4px 14px 4px 4px;
+  box-shadow:0 6px 16px rgba(40,110,190,.20);display:flex;align-items:center;gap:9px}
+.candy-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:3px solid #ffd23d}
+.candy-user-txt{display:flex;flex-direction:column;line-height:1.2}
+.candy-user-txt b{color:#274b8f;font-size:15px}
+.candy-user .stars{background:none;border:none;padding:0;font-size:13px}
+.candy-top-icons{display:flex;gap:8px}
+.candy-top-icons button{width:46px;height:46px;border:none;border-radius:16px;cursor:pointer;
+  font-size:23px;background:#fff;box-shadow:0 6px 14px rgba(40,110,190,.22)}
+.candy-top-icons button:active{transform:scale(.93)}
+.candy-hero{padding:0;background:#7fd4f7}
+.candy-hero-img{display:block;width:100%;height:auto}
+.candy-hero-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 18px 18px;
+  background:linear-gradient(180deg,#bdeaff,#eaf8ff)}
+.candy-hero-foot .candy-sub{margin-top:0}
+.candy-hero-foot .bubble{background:#fff;color:#274b8f;font-weight:900;border-radius:18px;
+  padding:9px 14px;box-shadow:0 6px 16px rgba(30,100,190,.22)}
+.candy-main{display:grid;grid-template-columns:1fr 300px;gap:16px;margin-top:16px;align-items:start}
+.candy-games{background:rgba(255,255,255,.72);border-radius:28px;padding:16px;
+  box-shadow:0 10px 26px rgba(60,90,200,.14)}
+.candy-games-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.candy-games-head h2{margin:0;color:#274b8f;font-weight:900;font-size:20px;letter-spacing:1px}
+.candy-seeall{border:none;cursor:pointer;font:inherit;font-weight:900;color:#fff;
+  background:linear-gradient(90deg,#8b5cf6,#c026d3);border-radius:999px;padding:7px 16px}
+.candy-rail{display:flex;flex-direction:column;gap:14px}
+.candy-rail-img{display:block;width:104px;height:auto;margin:6px auto;border-radius:18px}
+.candy-rail-img.small{width:64px}
+.candy-rail .candy-card{text-align:center}
+.candy-rail .candy-card p{text-align:left}
+.candy-main .grid{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.candy-main .card-scene{height:auto;aspect-ratio:1/1;padding:0}
+.candy-main .card-scene img{width:100%;height:100%;object-fit:cover}
+.candy-main .card .who{display:none}
+.candy-main .card-body{padding:10px 10px 14px;text-align:center}
+.candy-main .card-body h3{font-size:16px;margin:2px 0 8px}
+.candy-main .card-body p{display:none}
+.candy-main .card-body p.mp-rule{display:block;font-size:12px;line-height:1.5}
+.candy-main .card .btn{padding:9px 16px;font-size:14px}
+@media (max-width:720px){
+  .candy-main{grid-template-columns:1fr 122px;gap:10px}
+  .candy-games{padding:12px}
+  .candy-main .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .candy-main .card-body h3{font-size:14px}
+  .candy-main .card .btn{padding:8px 10px;font-size:13px}
+  .candy-rail .candy-card{padding:12px 10px;border-radius:22px}
+  .candy-rail .candy-card h3{font-size:13px}
+  .candy-rail .candy-card p{font-size:12px}
+  .candy-rail-img{width:72px}
+  .candy-user-txt b{font-size:13px}
+  .candy-top-icons button{width:40px;height:40px;font-size:20px;border-radius:13px}
+}
+.hero::before,.hero::after{content:none}
+.candy-main .card .btn{white-space:nowrap}

@@ -107,6 +107,129 @@ assert html.count(_theme_old) == 1, f"主题区锚点不唯一({html.count(_them
 html = html.replace(_theme_old, _theme_new)
 print("theme panel patch ok")
 
+# 2.2) 糖果风展示层（参考图同款风格）+ 移除绿团团/祖米/管理员人物形象
+# hero 换成蓝天大标题版式（保留 #heroBubble 引导气泡），角色图函数换通用图标，
+# 角色名文案统一换通用称呼；玩法/协议/题库不动。
+_hero_re = re.compile(r'    <div class="hero">.*?\n    </div>\n', re.S)
+_hero_new = '''    <div class="hero candy-hero">
+      <img class="candy-hero-img" src="park-assets/ref-hero.webp" alt="边玩边学知识乐园大冒险" />
+      <div class="candy-hero-foot">
+        <span class="candy-sub">⭐ 十一款游戏 · 十个知识包 · 940 道题</span>
+        <span class="bubble" id="heroBubble">欢迎来到知识乐园！选个知识包，再挑一款游戏开玩吧。</span>
+      </div>
+    </div>
+
+    <div class="candy-cats" role="group" aria-label="游戏分类">
+      <button type="button" class="candy-cat" data-cat="adventure"><span class="ic" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">🎮</span>冒险</button>
+      <button type="button" class="candy-cat" data-cat="puzzle"><span class="ic" style="background:linear-gradient(135deg,#f472b6,#db2777)">🧠</span>益智</button>
+      <button type="button" class="candy-cat" data-cat="learning"><span class="ic" style="background:linear-gradient(135deg,#fbbf24,#f59e0b)">123</span>学习</button>
+      <button type="button" class="candy-cat" data-cat="creative"><span class="ic" style="background:linear-gradient(135deg,#4ade80,#16a34a)">🎨</span>创意</button>
+      <button type="button" class="candy-cat" data-cat="sports"><span class="ic" style="background:linear-gradient(135deg,#38bdf8,#2563eb)">⚽</span>运动</button>
+      <button type="button" class="candy-cat on" data-cat="all"><span class="ic" style="background:linear-gradient(135deg,#a78bfa,#7c3aed)">✨</span>更多</button>
+    </div>
+'''
+html, _n = _hero_re.subn(_hero_new, html, count=1)
+assert _n == 1, "hero 锚点未找到"
+
+# 顶栏：用户胶囊（参考图头像+昵称+星星分）+ 右上图标钮（礼物=随机开局/奖杯=星星进度/声音=结算音效开关）
+_top_old = """<header class="topbar"><div class="topbar-in">
+  <div class="brand"><span id="brandChars"></span>知识游戏乐园<span class="guest">联机版</span></div>
+  <div class="spacer"></div>
+  <div class="stars" title="本次游玩累计星星分，刷新页面重置"><span class="star">★</span><span id="starCount">0</span></div>"""
+_top_new = """<header class="topbar"><div class="topbar-in">
+  <div class="brand candy-user"><img class="candy-avatar" src="park-assets/ref-avatar.webp" alt="玩家头像" />
+    <span class="candy-user-txt"><b>你好，玩家！👋</b>
+    <span class="stars" title="本次游玩累计星星分，刷新页面重置"><span class="star">⭐</span><span id="starCount">0</span></span></span>
+    <span class="guest">联机版</span></div>
+  <div class="spacer"></div>
+  <div class="candy-top-icons">
+    <button type="button" id="candyGiftBtn" aria-label="随机来一局" title="随机来一局">🎁</button>
+    <button type="button" id="candyTrophyBtn" aria-label="星星进度" title="星星进度">🏆</button>
+    <button type="button" id="candySoundBtn" aria-label="结算音效开关" title="结算音效开关">🔊</button>
+  </div>"""
+assert html.count(_top_old) == 1, "顶栏锚点不唯一"
+html = html.replace(_top_old, _top_new)
+# 热门游戏 + 右侧栏（参考图 POPULAR GAMES + 奖励/进度/提示卡，内容为真实数据与入口）
+_grid_old = '<div class="grid" id="gameGrid"></div>'
+_grid_new = """<div class="candy-main">
+      <div class="candy-games">
+        <div class="candy-games-head"><h2>🎲 热门游戏</h2>
+          <button type="button" class="candy-seeall" id="candySeeAll">查看全部</button></div>
+        <div class="grid" id="gameGrid"></div>
+      </div>
+      <aside class="candy-rail">
+        <div class="candy-card reward"><h3>🎁 随机奖励局</h3>
+          <p>不知道玩哪款？点一下随机挑一款开局！</p>
+          <img class="candy-rail-img" src="park-assets/ref-gift.webp" alt="礼物盒" />
+          <button type="button" class="candy-btn" id="candyRandom">随机开局</button></div>
+        <div class="candy-card progress"><h3>⭐ 星星进度</h3>
+          <p>本次游玩累计，刷新重置。</p>
+          <div class="candy-bar"><i id="candyStarBar"></i></div>
+          <p id="candyStarNum">0 / 700</p>
+          <img class="candy-rail-img small" src="park-assets/ref-chest.webp" alt="宝箱" /></div>
+        <div class="candy-card tip"><h3>💡 联机小提示</h3>
+          <p>选「联机房间 · 真同步」建房，把邀请链接发给朋友，进同一个大厅一起玩！</p>
+          <img class="candy-rail-img" src="park-assets/ref-monster.webp" alt="紫色小怪兽" /></div>
+      </aside>
+    </div>"""
+assert html.count(_grid_old) == 1, "游戏网格锚点不唯一"
+html = html.replace(_grid_old, _grid_new)
+# 底部导航（每个按钮对应真实功能）
+html = html.replace("</main>", '''</main>
+<nav class="candy-nav" aria-label="乐园导航">
+  <button type="button" class="on" data-nav="home"><span class="ic">🏠</span>首页</button>
+  <button type="button" data-nav="games"><span class="ic">🎮</span>游戏</button>
+  <button type="button" data-nav="packs"><span class="ic">📚</span>知识包</button>
+  <button type="button" data-nav="theme"><span class="ic">🎨</span>主题</button>
+</nav>''', 1)
+# 角色图函数 -> 通用图标（养成小伙伴用蛋/星星，结算与大厅用通用图形）
+_char_old = '''var ELEPHANT_IMGS = {
+  daily: "park-assets/img00.webp",
+  happy: "park-assets/img01.webp",
+  sad: "park-assets/img02.webp",
+  grumpy: "park-assets/img03.webp"
+};
+function elephantImg(size, mood){
+  var src = ELEPHANT_IMGS[mood] || ELEPHANT_IMGS.daily;
+  return '<img class="char-img" src="' + src + '" alt="绿色小象绿团团" style="height:' + size + 'px" />';
+}
+function catImg(size){
+  return '<img class="char-img" src="park-assets/img04.webp" alt="园长黑猫祖米" style="height:' + size + 'px" />';
+}
+function duckImg(size){
+  return '<img class="char-img" src="park-assets/img05.webp" alt="管理员白鸭" style="height:' + size + 'px" />';
+}'''
+_char_new = '''function elephantImg(size, mood){
+  var face = { daily:"🥚", happy:"🌟", sad:"🌧️", grumpy:"💤" }[mood] || "🥚";
+  return '<span class="generic-char" role="img" aria-label="养成小伙伴" style="font-size:' + size + 'px">' + face + '</span>';
+}
+function catImg(size){
+  return '<span class="generic-char" role="img" aria-label="乐园星星" style="font-size:' + size + 'px">⭐</span>';
+}
+function duckImg(size){
+  return '<span class="generic-char" role="img" aria-label="乐园气球" style="font-size:' + size + 'px">🎈</span>';
+}'''
+assert html.count(_char_old) == 1, "角色图函数锚点不唯一"
+html = html.replace(_char_old, _char_new)
+html = html.replace(
+    '  $("#brandChars").innerHTML = elephantImg(34);\n'
+    '  $("#heroElephant").innerHTML = elephantImg(148);\n'
+    '  $("#heroCat").innerHTML = catImg(132);',
+    '')
+# 角色名文案 -> 通用称呼（顺序：先长后短）
+for _a, _b in [("绿团团养成小屋", "养成小屋"), ("照顾绿团团七天", "照顾小伙伴七天"),
+               ("看看它会长成什么样的小象", "看看它会长成什么样"),
+               ("我是绿团团！选个知识包", "欢迎来到知识乐园！选个知识包"),
+               ("我是绿团团！这七天就拜托你照顾啦", "你好呀！这七天就拜托你照顾啦"),
+               ("绿团团 · 小小饲养员", "养成小屋 · 小小饲养员"),
+               ("绿团团", "小伙伴"), ("园长祖米", "乐园小助手"), ("祖米", "小助手"),
+               ("去园长那儿的正式版乐园", "去正式版乐园"),
+               ("管理员白鸭站在书架前", "通天书架前"),
+               ("图书管理员 · 咕咕", "记忆图书馆")]:
+    html = html.replace(_a, _b)
+assert "绿团团" not in html and "祖米" not in html, "角色名残留"
+print("candy style + character removal patch ok")
+
 # 2.5) 单人版掼蛋补丁：进贡/还贡/抗贡 + 每局排行榜（锚点必须唯一，防游客版改版后静默失效）
 def gd_patch(old, new):
     global html
@@ -260,7 +383,17 @@ print("guandan single patch ok")
 # 3) 注入 CSS / 配置 / 房间层
 css = open(os.path.join(ROOT, "park-src/room.css"), encoding="utf-8").read()
 css += "\n" + open(os.path.join(ROOT, "park-src/theme-panel.css"), encoding="utf-8").read()
+css += "\n" + open(os.path.join(ROOT, "park-src/candy.css"), encoding="utf-8").read()
 html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
+_b64_handler = ("<script>document.addEventListener('error',function(e){var t=e.target;"
+    "if(t&&t.tagName==='IMG'&&/\\.webp$/.test(t.getAttribute('src')||'')&&!t.dataset.b64){"
+    "t.dataset.b64=1;var src=t.getAttribute('src');"
+    "fetch(src+'.b64').then(function(r){return r.text();}).then(function(b){"
+    "var bin=atob(b.trim()),arr=new Uint8Array(bin.length);"
+    "for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);"
+    "t.src=URL.createObjectURL(new Blob([arr],{type:'image/webp'}));"
+    "}).catch(function(){});}},true);</script>\n")
+html = html.replace("</head>", _b64_handler + "</head>", 1)
 
 config = open(os.path.join(ROOT, "public/config.js"), encoding="utf-8").read()
 url = re.search(r"SUPABASE_URL\s*=\s*'([^']+)'", config).group(1)
@@ -276,17 +409,9 @@ for name in ("celebrate.js", "table-guandan-uno.js", "table-mahjong-werewolf.js"
 inject = (
     '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>\n'
     f'<script>window.PARK_SUPABASE = {{ url: "{url}", key: "{key}" }};</script>\n'
-    # 图片 .b64 运行时解码兜底（GitHub Pages 上只有 .b64 文本文件）
-    "<script>document.addEventListener('error',function(e){var t=e.target;"
-    "if(t&&t.tagName==='IMG'&&/\\.webp$/.test(t.getAttribute('src')||'')&&!t.dataset.b64){"
-    "t.dataset.b64=1;var src=t.getAttribute('src');"
-    "fetch(src+'.b64').then(function(r){return r.text();}).then(function(b){"
-    "var bin=atob(b.trim()),arr=new Uint8Array(bin.length);"
-    "for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);"
-    "t.src=URL.createObjectURL(new Blob([arr],{type:'image/webp'}));"
-    "}).catch(function(){});}},true);</script>\n"
     f"<script>\n{table_js}\n{room_js}\n"
     + open(os.path.join(ROOT, "park-src/theme-panel.js"), encoding="utf-8").read()
+    + "\n" + open(os.path.join(ROOT, "park-src/candy.js"), encoding="utf-8").read()
     + "\n</script>\n"
 )
 html = html.replace("</body>", inject + "</body>", 1)
@@ -306,5 +431,8 @@ for d in ("public", "docs"):
     for name, b64 in assets.values():
         with open(os.path.join(adir, name + ".b64"), "w") as f:
             f.write(b64)
+    refdir = os.path.join(ROOT, "park-src/ref-assets")
+    for fn in os.listdir(refdir):
+        shutil.copyfile(os.path.join(refdir, fn), os.path.join(adir, fn))
     print(d, "index.html", len(html), "bytes; assets", len(assets))
 print("done")
