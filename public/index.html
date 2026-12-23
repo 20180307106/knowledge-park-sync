@@ -729,6 +729,39 @@ body.mode-mobile .grid{grid-template-columns:1fr}
   .room-countdown{font-size:22px}
 }
 
+/* 主题颜色：按钮 + 弹出面板（首页 UI，构建时注入） */
+.theme-open-btn{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;
+  padding:14px 16px;border:1.5px solid var(--border);border-radius:var(--radius,18px);
+  background:var(--surface);color:var(--text);font-size:16px;font-weight:800;cursor:pointer;
+  box-shadow:var(--shadow);text-align:left;min-height:56px}
+.theme-open-btn:hover{border-color:var(--camel)}
+.theme-open-btn .theme-cur{margin-left:auto;font-size:13px;font-weight:700;color:var(--dim);
+  display:flex;align-items:center;gap:8px;min-width:0}
+.theme-open-btn .theme-cur .dots{display:flex;flex:none}
+.theme-open-btn .theme-cur .dots i{width:14px;height:14px;border-radius:50%;margin-left:-4px;
+  border:2px solid var(--surface);display:block}
+.theme-open-btn .theme-cur .dots i:first-child{margin-left:0}
+.theme-open-btn .theme-arrow{flex:none;color:var(--dim);font-size:18px}
+.themebar .sub{margin:8px 2px 0;font-size:13px;color:var(--dim);line-height:1.6}
+.theme-panel-mask{position:fixed;inset:0;z-index:1200;background:rgba(30,22,16,.45);
+  display:flex;align-items:flex-end;justify-content:center;padding:0}
+.theme-panel-mask.hidden{display:none!important}
+.theme-panel{background:var(--bg);color:var(--text);width:100%;max-width:640px;box-sizing:border-box;
+  max-height:86vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 18px 24px;
+  box-shadow:0 -12px 40px rgba(0,0,0,.28)}
+@media(min-width:640px){
+  .theme-panel-mask{align-items:center;padding:20px}
+  .theme-panel{border-radius:20px;max-height:88vh}
+}
+.theme-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.theme-panel-head h2{margin:0;font-size:18px}
+.theme-panel-close{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);
+  background:var(--surface);color:var(--text);font-size:16px;cursor:pointer;line-height:1}
+.theme-panel .sub{margin:6px 0 14px;font-size:13px;color:var(--dim);line-height:1.6}
+.theme-panel .theme-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+@media(max-width:560px){.theme-panel .theme-opts{grid-template-columns:1fr 1fr}}
+.theme-panel .theme-opt{min-height:56px}
+
 </style>
 </head>
 <body>
@@ -779,9 +812,20 @@ body.mode-mobile .grid{grid-template-columns:1fr}
     </div>
 
     <div class="themebar">
-      <h2>主题颜色</h2>
-      <p class="sub">十二套和正式版一样的配色：浅色四套、深色八套鎏金。点选立即换全园颜色（刷新页面会回到莫兰迪）。</p>
-      <div class="theme-opts" id="themeOpts"></div>
+      <button type="button" class="theme-open-btn" id="themeOpenBtn" aria-haspopup="dialog" aria-expanded="false">
+        <span>🎨 主题颜色</span>
+        <span class="theme-cur"><span class="dots" id="themeCurDots" aria-hidden="true"></span><span id="themeCurName">莫兰迪</span></span>
+        <span class="theme-arrow" aria-hidden="true">›</span>
+      </button>
+      <p class="sub">十二套和正式版一样的配色：浅色四套、深色八套鎏金。点按钮打开面板选颜色，立即换全园（刷新页面会回到莫兰迪）。</p>
+    </div>
+    <div class="theme-panel-mask hidden" id="themePanelMask">
+      <div class="theme-panel" role="dialog" aria-modal="true" aria-label="主题颜色设置">
+        <div class="theme-panel-head"><h2>🎨 主题颜色</h2>
+          <button type="button" class="theme-panel-close" id="themePanelClose" aria-label="关闭主题颜色面板">✕</button></div>
+        <p class="sub">浅色四套、深色八套鎏金，点选立即换全园颜色（刷新页面会回到莫兰迪）。</p>
+        <div class="theme-opts" id="themeOpts"></div>
+      </div>
     </div>
 
     <div class="grid" id="gameGrid"></div>
@@ -10828,6 +10872,60 @@ window.__parkRoom = { RoomClient:RoomClient, fakeBus:fakeBus,
     else room.send({ t:"act", seat:tableSession.mySeat, action:action });
     return true;
   } };
+})();
+
+/* 主题颜色按钮 + 弹出面板：只管首页 UI 开关与当前主题标记，
+   切换本身仍走原 applyTheme（全站生效、刷新回莫兰迪，不记住选择）。 */
+(function(){
+  var btn = document.getElementById("themeOpenBtn");
+  var mask = document.getElementById("themePanelMask");
+  if(!btn || !mask) return;
+  var closeBtn = document.getElementById("themePanelClose");
+  var curName = document.getElementById("themeCurName");
+  var curDots = document.getElementById("themeCurDots");
+
+  function currentTheme(){
+    var id = (window.state && state.theme) || document.documentElement.dataset.theme || "morandi";
+    var list = window.THEME_OPTIONS || [];
+    for(var i=0;i<list.length;i++) if(list[i].id === id) return list[i];
+    return list[0] || { name:id, colors:[] };
+  }
+  function refreshLabel(){
+    var t = currentTheme();
+    if(curName) curName.textContent = t.name;
+    if(curDots) curDots.innerHTML = (t.colors||[]).map(function(c){
+      return '<i style="background:' + c + '"></i>';
+    }).join("");
+  }
+  function open(){
+    refreshLabel();
+    mask.classList.remove("hidden");
+    btn.setAttribute("aria-expanded","true");
+    if(closeBtn) closeBtn.focus();
+  }
+  function close(){
+    mask.classList.add("hidden");
+    btn.setAttribute("aria-expanded","false");
+    btn.focus();
+  }
+  btn.addEventListener("click", open);
+  if(closeBtn) closeBtn.addEventListener("click", close);
+  mask.addEventListener("click", function(e){ if(e.target === mask) close(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !mask.classList.contains("hidden")) close();
+  });
+  /* 选完主题：更新按钮上的当前主题名/色点，稍停一下让用户看到选中态再收起 */
+  var opts = document.getElementById("themeOpts");
+  if(opts) opts.addEventListener("click", function(e){
+    if(!e.target.closest(".theme-opt")) return;
+    setTimeout(function(){ refreshLabel(); close(); }, 280);
+  });
+  /* 程序化切换主题时也同步按钮标记 */
+  if(typeof window.applyTheme === "function"){
+    var origApply = window.applyTheme;
+    window.applyTheme = function(id){ origApply(id); refreshLabel(); };
+  }
+  refreshLabel();
 })();
 
 </script>
