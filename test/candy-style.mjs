@@ -51,6 +51,72 @@ await page.click('#themePanelClose'); await sleep(300);
 check('移动端无横向溢出', await page.evaluate(() =>
   document.documentElement.scrollWidth <= window.innerWidth + 1),
   await page.evaluate(() => document.documentElement.scrollWidth + '/' + window.innerWidth));
+/* 移动端几何：2 列全宽卡、图 4/3、标题一行、按钮完整、三卡紧凑、底栏等宽不遮内容 */
+const geo = await page.evaluate(() => {
+  const cards = [...document.querySelectorAll('#gameGrid .card')].filter(c => c.style.display !== 'none');
+  const cols = new Set(cards.slice(0, 6).map(c => Math.round(c.getBoundingClientRect().x))).size;
+  const scene = cards[0].querySelector('.card-scene').getBoundingClientRect();
+  const rail = [...document.querySelectorAll('.candy-rail .candy-card')];
+  const navBtns = [...document.querySelectorAll('.candy-nav button')].map(b => b.getBoundingClientRect());
+  return {
+    cols, cardW: cards[0].getBoundingClientRect().width,
+    sceneRatio: scene.width / scene.height,
+    titlesOneLine: cards.every(c => { const h = c.querySelector('h3');
+      return h.scrollWidth <= h.clientWidth + 1 && h.getBoundingClientRect().height <= 24; }),
+    btnsFit: cards.every(c => { const b = c.querySelector('.btn'), r = b.getBoundingClientRect(),
+      cr = c.getBoundingClientRect(); return r.left >= cr.left && r.right <= cr.right + 1 && b.scrollWidth <= b.clientWidth + 1; }),
+    railBelowGames: rail[0].getBoundingClientRect().top >=
+      document.querySelector('.candy-games').getBoundingClientRect().bottom - 1,
+    railHeights: rail.map(c => Math.round(c.getBoundingClientRect().height)),
+    railNoImg: !document.querySelector('.candy-rail img'),
+    catsVisible: [...document.querySelectorAll('.candy-cat')].every(c => {
+      const r = c.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1; }),
+    navEqual: Math.max(...navBtns.map(r => r.width)) - Math.min(...navBtns.map(r => r.width)) <= 2 &&
+      new Set(navBtns.map(r => Math.round(r.height))).size === 1,
+    topbarH: document.querySelector('.topbar').getBoundingClientRect().height,
+    modeBtnsWide: [...document.querySelectorAll('#playModeSeg button')]
+      .every(b => b.getBoundingClientRect().width >= 120),
+    order: ['.modebar', '.packbar', '.themebar']
+      .map(s => document.querySelector(s).getBoundingClientRect().top + scrollY),
+  };
+});
+check('移动端游戏2列全宽', geo.cols === 2 && geo.cardW >= 150, JSON.stringify(geo));
+check('卡片图4/3完整显示', geo.sceneRatio > 1.28 && geo.sceneRatio < 1.39, String(geo.sceneRatio));
+check('标题一行按钮完整', geo.titlesOneLine && geo.btnsFit);
+check('三卡在游戏下方紧凑无裁切图', geo.railBelowGames && geo.railNoImg &&
+  geo.railHeights.every(h => h <= 150), JSON.stringify(geo.railHeights));
+check('分类条六项全可见', geo.catsVisible);
+check('底栏四项等宽对齐', geo.navEqual);
+check('顶栏不堆叠', geo.topbarH <= 112, String(geo.topbarH));
+check('模式按钮不竖排', geo.modeBtnsWide);
+check('模式→知识包→主题顺序', geo.order[0] < geo.order[1] && geo.order[1] < geo.order[2],
+  JSON.stringify(geo.order));
+await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await sleep(400);
+check('滚到底内容不被底栏遮', await page.evaluate(() => {
+  const foot = document.querySelector('.foot-note').getBoundingClientRect();
+  const nav = document.querySelector('.candy-nav').getBoundingClientRect();
+  return foot.bottom <= nav.top - 8;
+}));
+await page.evaluate(() => document.querySelector('.candy-rail').scrollIntoView({ block: 'center' }));
+await sleep(400);
+await page.screenshot({ path: '/tmp/candy-mobile-rail.png' });
+/* 320 窄屏 + 网页/移动模式在手机上都不挤压 */
+for (const [w, mode] of [[320, null], [390, 'web'], [390, 'mobile']]) {
+  const p = await newPage(w, 844);
+  if (mode) { await p.click(`#modeSeg button[data-mode="${mode}"]`); await sleep(400); }
+  const g = await p.evaluate(() => {
+    const cards = [...document.querySelectorAll('#gameGrid .card')].filter(c => c.style.display !== 'none');
+    return { cols: new Set(cards.slice(0, 6).map(c => Math.round(c.getBoundingClientRect().x))).size,
+      cardW: Math.round(cards[0].getBoundingClientRect().width),
+      docW: document.documentElement.scrollWidth, vw: innerWidth,
+      catsVisible: [...document.querySelectorAll('.candy-cat')].every(c => {
+        const r = c.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1; }) };
+  });
+  check(`${w}px${mode ? ' ' + mode + '模式' : ''} 2列无溢出`,
+    g.cols === 2 && g.cardW >= 120 && g.docW <= g.vw + 1 && g.catsVisible, JSON.stringify(g));
+  await p.context().close();
+}
+await page.evaluate(() => scrollTo(0, 0)); await sleep(300);
 await page.screenshot({ path: '/tmp/candy-mobile.png' });
 const desk = await newPage(1280, 900);
 check('桌面无横向溢出', await desk.evaluate(() =>

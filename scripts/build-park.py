@@ -160,16 +160,16 @@ _grid_new = """<div class="candy-main">
       <aside class="candy-rail">
         <div class="candy-card reward"><h3>🎁 随机奖励局</h3>
           <p>不知道玩哪款？点一下随机挑一款开局！</p>
-          <img class="candy-rail-img" src="park-assets/ref-gift.webp" alt="礼物盒" />
+          <span class="candy-rail-emoji" aria-hidden="true">🎁</span>
           <button type="button" class="candy-btn" id="candyRandom">随机开局</button></div>
         <div class="candy-card progress"><h3>⭐ 星星进度</h3>
           <p>本次游玩累计，刷新重置。</p>
           <div class="candy-bar"><i id="candyStarBar"></i></div>
           <p id="candyStarNum">0 / 700</p>
-          <img class="candy-rail-img small" src="park-assets/ref-chest.webp" alt="宝箱" /></div>
+          <span class="candy-rail-emoji" aria-hidden="true">🏆</span></div>
         <div class="candy-card tip"><h3>💡 联机小提示</h3>
           <p>选「联机房间 · 真同步」建房，把邀请链接发给朋友，进同一个大厅一起玩！</p>
-          <img class="candy-rail-img" src="park-assets/ref-monster.webp" alt="紫色小怪兽" /></div>
+          <span class="candy-rail-emoji" aria-hidden="true">💡</span></div>
       </aside>
     </div>"""
 assert html.count(_grid_old) == 1, "游戏网格锚点不唯一"

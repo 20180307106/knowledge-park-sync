@@ -54,7 +54,7 @@
   /* 模式/知识包/主题区移到热门游戏之后，首页顺序与参考图一致 */
   var main = document.querySelector(".candy-main");
   if(main){
-    [".modebar", ".packbar", ".themebar"].forEach(function(sel){
+    [".themebar", ".packbar", ".modebar"].forEach(function(sel){ /* 逐个插到 main 后，逆序插入得 模式→知识包→主题 */
       var el = document.querySelector(sel);
       if(el && el.parentNode) el.parentNode.insertBefore(el, main.nextSibling);
     });
