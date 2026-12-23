@@ -1,0 +1,1502 @@
+[
+ {
+  "key": "sop-0",
+  "term": "产品三大类",
+  "meaning": "LED电源、LED模组、柔性灯带/霓虹灯带",
+  "question": "虹霸产品架构的三大类是？",
+  "answer": "LED电源、LED模组、柔性灯带/霓虹灯带",
+  "distractors": [
+   "LED电源、太阳能板、风扇",
+   "灯具、家具、五金",
+   "芯片、电池、电机"
+  ],
+  "explanation": "SOP产品架构图分LED电源、LED模组、柔性灯带/霓虹灯带三大类。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-1",
+  "term": "LED电源分类",
+  "meaning": "室内型、防水型、防雨型",
+  "question": "LED电源按使用环境主要分哪三型？",
+  "answer": "室内型、防水型、防雨型",
+  "distractors": [
+   "室内型、车载型、航空型",
+   "家用型、工业型、军用型",
+   "直流型、交流型、脉冲型"
+  ],
+  "explanation": "产品架构中LED电源分室内、防水、防雨三型，选型先看使用环境。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-2",
+  "term": "户外选型",
+  "meaning": "防水型（如IP67/IP68）",
+  "question": "客户做欧盟户外花园系统、要真正防水，应优先推哪类电源？",
+  "answer": "防水型（如IP67/IP68）",
+  "distractors": [
+   "室内型",
+   "防雨型就足够",
+   "随便哪型都行"
+  ],
+  "explanation": "户外长期淋雨浸泡要真正防水型，防雨型只防雨淋不等于可浸泡。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-3",
+  "term": "防雨与防水",
+  "meaning": "防雨防雨淋，防水可耐浸泡/高压水",
+  "question": "防雨型和防水型的区别是？",
+  "answer": "防雨防雨淋，防水可耐浸泡/高压水",
+  "distractors": [
+   "两者完全一样",
+   "防水只能室内用",
+   "防雨等级更高"
+  ],
+  "explanation": "防雨≠防水，给客户选型时要讲清，避免用错场景导致售后。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-4",
+  "term": "认证背书",
+  "meaning": "ISO9001、CE、TUV、UL等",
+  "question": "对外展示资质时，SOP封面列了哪些认证图标？",
+  "answer": "ISO9001、CE、TUV、UL等",
+  "distractors": [
+   "只有营业执照",
+   "没有任何认证",
+   "只展示商标"
+  ],
+  "explanation": "封面有ISO9001、CE、TUV、SAA、CCC、SASO、UL、FC、BIS等认证。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-5",
+  "term": "OEM/ODM",
+  "meaning": "支持OEM/ODM定制",
+  "question": "客户问能否定制logo和包装，SOP的卖点回答是？",
+  "answer": "支持OEM/ODM定制",
+  "distractors": [
+   "不支持任何定制",
+   "只能改颜色",
+   "要先付全款才谈"
+  ],
+  "explanation": "OEM/ODM定制是Why choose us核心卖点之一。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-6",
+  "term": "获客渠道",
+  "meaning": "阿里国际站获客、小满CRM管客户",
+  "question": "公司主要靠什么获客、用什么管客户？",
+  "answer": "阿里国际站获客、小满CRM管客户",
+  "distractors": [
+   "线下地推、Excel管客户",
+   "只靠展会、不用系统",
+   "电话销售、纸质本子"
+  ],
+  "explanation": "SOP写明阿里国际站（金品诚企）获客、小满CRM管理客户。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-7",
+  "term": "公司定位",
+  "meaning": "为全球标识/照明客户提供LED电源一站式供应",
+  "question": "公司一句话定位强调什么？",
+  "answer": "为全球标识/照明客户提供LED电源一站式供应",
+  "distractors": [
+   "只做国内零售",
+   "只卖霓虹灯带",
+   "做消费电子代工"
+  ],
+  "explanation": "定位语强调Signage标识照明领域的LED电源一站式供应。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-8",
+  "term": "Why choose us",
+  "meaning": "全网最低价保证",
+  "question": "Why choose us卖点不包括哪项？",
+  "answer": "全网最低价保证",
+  "distractors": [
+   "工厂直供价格有竞争力",
+   "认证齐全、质保支持",
+   "产品线齐全有现货"
+  ],
+  "explanation": "卖点是经验、直供、现货、质检、交期、定制、认证、售后，不承诺最低价。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-9",
+  "term": "选型脚本",
+  "meaning": "按客户应用场景选型推荐的话术依据",
+  "question": "产品架构图脚本的用途是？",
+  "answer": "按客户应用场景选型推荐的话术依据",
+  "distractors": [
+   "装饰图片",
+   "财务报表",
+   "生产排程表"
+  ],
+  "explanation": "脚本逐项解释各系列定位与适用场景，销售照着选型。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-10",
+  "term": "工厂优势",
+  "meaning": "制造经验+产能+品控+认证+出口市场",
+  "question": "介绍公司时最能建立信任的组合是？",
+  "answer": "制造经验+产能+品控+认证+出口市场",
+  "distractors": [
+   "只说价格便宜",
+   "只发产品图",
+   "只说老板很好"
+  ],
+  "explanation": "公司介绍素材强调制造实力、产能、品控、认证与出口市场。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-11",
+  "term": "系列识别",
+  "meaning": "TLG-C、HPS、APS等",
+  "question": "客户问防水系列型号，下列哪组属于防水型？",
+  "answer": "TLG-C、HPS、APS等",
+  "distractors": [
+   "ELDV、TL、HS",
+   "RPDV、SHDV-W",
+   "以上都不是"
+  ],
+  "explanation": "架构图中防水型含TLG-C、HPS、APS、LNS、SE等系列。",
+  "category": "销售SOP·公司与产品",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-12",
+  "term": "客户结构",
+  "meaning": "一级经销商/批发商/进口商约80%",
+  "question": "客户结构中占比最高的是？",
+  "answer": "一级经销商/批发商/进口商约80%",
+  "distractors": [
+   "终端工程客户约80%",
+   "零售门店约80%",
+   "贸易公司约80%"
+  ],
+  "explanation": "一级经销批发进口约80%，是主力客户群。",
+  "category": "销售SOP·客户画像",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-13",
+  "term": "主要市场",
+  "meaning": "美国、沙特、欧洲、南美",
+  "question": "SOP列的主要市场是？",
+  "answer": "美国、沙特、欧洲、南美",
+  "distractors": [
+   "日本、韩国、澳洲",
+   "非洲、印度、俄罗斯",
+   "只做东南亚"
+  ],
+  "explanation": "主要市场为美国、沙特、欧洲、南美，背调和认证要对着市场看。",
+  "category": "销售SOP·客户画像",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-14",
+  "term": "决策角色",
+  "meaning": "采购或老板",
+  "question": "客户决策角色多为？",
+  "answer": "采购或老板",
+  "distractors": [
+   "前台文员",
+   "仓库管理员",
+   "兼职翻译"
+  ],
+  "explanation": "决策多在采购/老板手里，沟通要对准能拍板的人。",
+  "category": "销售SOP·客户画像",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-15",
+  "term": "客户痛点",
+  "meaning": "价格、质量稳定性、交期、认证、售后",
+  "question": "客户核心痛点集中在？",
+  "answer": "价格、质量稳定性、交期、认证、售后",
+  "distractors": [
+   "包装颜色",
+   "公司团建",
+   "广告投放"
+  ],
+  "explanation": "痛点五项：价格、质量稳定、交期、认证、售后。",
+  "category": "销售SOP·客户画像",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-16",
+  "term": "决策依据",
+  "meaning": "性价比、信任与响应速度",
+  "question": "客户下单决策最看重？",
+  "answer": "性价比、信任与响应速度",
+  "distractors": [
+   "谁广告多",
+   "谁话术长",
+   "谁先降价到底"
+  ],
+  "explanation": "性价比+信任+响应速度是决策关键。",
+  "category": "销售SOP·客户画像",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-17",
+  "term": "典型场景",
+  "meaning": "纯粹闲聊打发时间",
+  "question": "客户典型采购场景不包括？",
+  "answer": "纯粹闲聊打发时间",
+  "distractors": [
+   "补货",
+   "项目采购",
+   "新品引进"
+  ],
+  "explanation": "典型场景是补货、项目采购、新品引进。",
+  "category": "销售SOP·客户画像",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-18",
+  "term": "优质订单",
+  "meaning": "数量金额可观、规格明确、付款爽快、有复购",
+  "question": "优质订单的特征是？",
+  "answer": "数量金额可观、规格明确、付款爽快、有复购",
+  "distractors": [
+   "小额零散、反复压价",
+   "规格不清、拖延付款",
+   "售后风险高"
+  ],
+  "explanation": "优质订单值得重点投入精力与报价资源。",
+  "category": "销售SOP·客户画像",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-19",
+  "term": "低质订单",
+  "meaning": "小额零散、反复压价、规格不清、拖付款",
+  "question": "低质订单的信号是？",
+  "answer": "小额零散、反复压价、规格不清、拖付款",
+  "distractors": [
+   "大额整柜、预付全款",
+   "规格图纸齐全",
+   "长期复购"
+  ],
+  "explanation": "低质订单要控制投入，避免被拖住精力。",
+  "category": "销售SOP·客户画像",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-20",
+  "term": "采购流程",
+  "meaning": "发现供应商→询盘→比价→样品→谈判→下单付款→生产发货→售后复购",
+  "question": "客户采购流程的正确顺序是？",
+  "answer": "发现供应商→询盘→比价→样品→谈判→下单付款→生产发货→售后复购",
+  "distractors": [
+   "先付款再询盘",
+   "先发货再谈判",
+   "样品在复购之后"
+  ],
+  "explanation": "销售要在每个节点推进对应动作。",
+  "category": "销售SOP·客户画像",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-21",
+  "term": "年龄段",
+  "meaning": "35–60岁",
+  "question": "客户年龄多在哪个区间？",
+  "answer": "35–60岁",
+  "distractors": [
+   "18–25岁",
+   "60–80岁",
+   "不限年龄"
+  ],
+  "explanation": "画像显示客户多为35–60岁的采购/老板。",
+  "category": "销售SOP·客户画像",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-22",
+  "term": "优质询盘",
+  "meaning": "优质询盘，优先快速首回+背调后报价",
+  "question": "需求明确、规格数量用途齐全、有批发复购潜力，属于？",
+  "answer": "优质询盘，优先快速首回+背调后报价",
+  "distractors": [
+   "垃圾询盘，忽略",
+   "套价询盘，不报价",
+   "广告询盘，拉黑"
+  ],
+  "explanation": "优质询盘要抢首响、重点跟进。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-23",
+  "term": "普通可深挖",
+  "meaning": "普通可深挖，用十连环追问补全再报价",
+  "question": "产品对口但信息不全的询盘怎么处理？",
+  "answer": "普通可深挖，用十连环追问补全再报价",
+  "distractors": [
+   "直接报底价",
+   "直接放弃",
+   "只发目录不回复"
+  ],
+  "explanation": "信息不全先深挖规格数量市场交期，再报价。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-24",
+  "term": "一次性询盘",
+  "meaning": "非优质一次性，简短报价不多投入",
+  "question": "小量零售自用、只问价的询盘属于？",
+  "answer": "非优质一次性，简短报价不多投入",
+  "distractors": [
+   "优质询盘重点跟",
+   "钓鱼询盘报警",
+   "套价询盘"
+  ],
+  "explanation": "一次性小单控制精力投入。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-25",
+  "term": "垃圾询盘",
+  "meaning": "垃圾询盘，忽略",
+  "question": "与产品完全无关的群发消息属于？",
+  "answer": "垃圾询盘，忽略",
+  "distractors": [
+   "优质询盘",
+   "普通可深挖",
+   "套价询盘"
+  ],
+  "explanation": "无关群发直接忽略，不浪费首响精力。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-26",
+  "term": "钓鱼询盘",
+  "meaning": "钓鱼询盘，提高警惕不点链接不垫资",
+  "question": "异常链接、要求垫资付款的询盘要？",
+  "answer": "钓鱼询盘，提高警惕不点链接不垫资",
+  "distractors": [
+   "赶紧点开看",
+   "先垫资表诚意",
+   "报最低价挽留"
+  ],
+  "explanation": "钓鱼询盘防诈骗：不点链接、不垫资。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-27",
+  "term": "广告询盘",
+  "meaning": "广告询盘，忽略",
+  "question": "对方是来推销服务的，属于？",
+  "answer": "广告询盘，忽略",
+  "distractors": [
+   "优质询盘",
+   "普通可深挖",
+   "一次性询盘"
+  ],
+  "explanation": "推销服务的广告询盘直接忽略。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-28",
+  "term": "套价询盘",
+  "meaning": "套价询盘，不报底价，用规格数量反问",
+  "question": "疑似同行只探底价、无真实订单，应？",
+  "answer": "套价询盘，不报底价，用规格数量反问",
+  "distractors": [
+   "直接报成本价",
+   "报最低价抢单",
+   "发完整报价单"
+  ],
+  "explanation": "套价不露底价，模糊区间或反问规格数量。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-29",
+  "term": "只问单价",
+  "meaning": "追问规格数量用途，判断类别再报价",
+  "question": "客户只问单价、不给规格数量，最先该做？",
+  "answer": "追问规格数量用途，判断类别再报价",
+  "distractors": [
+   "立刻报最低单价",
+   "发公司介绍就结束",
+   "不回复"
+  ],
+  "explanation": "只问价不给规格是甄别信号，先问清再报价。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-30",
+  "term": "甄别目的",
+  "meaning": "分级决定跟进优先级和精力投入",
+  "question": "商机甄别的核心目的是？",
+  "answer": "分级决定跟进优先级和精力投入",
+  "distractors": [
+   "把客户都拉黑",
+   "统一报一个价",
+   "只看国家大小"
+  ],
+  "explanation": "甄别是为了把精力放在值得的商机上。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-31",
+  "term": "模板化询盘",
+  "meaning": "非优质/套价类，谨慎投入",
+  "question": "话术模板化、数量极小、只问价，更像？",
+  "answer": "非优质/套价类，谨慎投入",
+  "distractors": [
+   "优质大客户",
+   "战略客户",
+   "立刻寄样"
+  ],
+  "explanation": "模板化小量只问价是低质信号。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-32",
+  "term": "优质处理",
+  "meaning": "快速首回→背调→报价→重点跟进",
+  "question": "优质询盘的处理顺序是？",
+  "answer": "快速首回→背调→报价→重点跟进",
+  "distractors": [
+   "先晾三天",
+   "先报底价再背调",
+   "只发目录"
+  ],
+  "explanation": "优质询盘抢首响，背调后精准报价。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-33",
+  "term": "深挖问题",
+  "meaning": "规格、数量、目标市场、交期",
+  "question": "深挖普通询盘时优先补哪组信息？",
+  "answer": "规格、数量、目标市场、交期",
+  "distractors": [
+   "客户生日",
+   "公司团建",
+   "老板爱好"
+  ],
+  "explanation": "补全规格数量市场交期才能报价。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-34",
+  "term": "钓鱼识别",
+  "meaning": "付款方式异常、催点不明链接",
+  "question": "哪项是钓鱼询盘的典型信号？",
+  "answer": "付款方式异常、催点不明链接",
+  "distractors": [
+   "规格图纸齐全",
+   "主动要样品",
+   "问认证和质保"
+  ],
+  "explanation": "异常链接/付款要求是钓鱼信号。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-35",
+  "term": "套价应对",
+  "meaning": "给模糊区间并反问规格数量",
+  "question": "对套价客户报价的正确方式是？",
+  "answer": "给模糊区间并反问规格数量",
+  "distractors": [
+   "报出利润底线",
+   "给阶梯底价表",
+   "承诺全网最低"
+  ],
+  "explanation": "套价不报底价，保留谈判空间。",
+  "category": "销售SOP·商机甄别",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-36",
+  "term": "背调分支",
+  "meaning": "宏观、微观、背调途径",
+  "question": "背调思维导图的一级分支是？",
+  "answer": "宏观、微观、背调途径",
+  "distractors": [
+   "价格、质量、交期",
+   "售前、售中、售后",
+   "国内、国外、线上"
+  ],
+  "explanation": "背调分宏观、微观、途径三支。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-37",
+  "term": "宏观背调",
+  "meaning": "市场规模、关税认证、汇率、旺季、竞争格局",
+  "question": "宏观背调看什么？",
+  "answer": "市场规模、关税认证、汇率、旺季、竞争格局",
+  "distractors": [
+   "客户员工生日",
+   "客户办公室装修",
+   "销售个人喜好"
+  ],
+  "explanation": "宏观是国家市场层面的信息。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-38",
+  "term": "微观背调",
+  "meaning": "公司规模、主营、渠道、进口记录、决策人、信誉",
+  "question": "微观背调看什么？",
+  "answer": "公司规模、主营、渠道、进口记录、决策人、信誉",
+  "distractors": [
+   "全球经济形势",
+   "汇率走势",
+   "行业展会日期"
+  ],
+  "explanation": "微观聚焦客户公司本身。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-39",
+  "term": "背调途径",
+  "meaning": "偷看客户邮箱密码",
+  "question": "背调途径不包括？",
+  "answer": "偷看客户邮箱密码",
+  "distractors": [
+   "阿里客户档案",
+   "Google搜公司名/域名",
+   "海关数据与社媒"
+  ],
+  "explanation": "途径是公开信息：阿里档案、搜索、社媒、海关数据等。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-40",
+  "term": "背调用途",
+  "meaning": "客户分级、报价档位、是否寄样、跟进强度",
+  "question": "背调结论决定什么？",
+  "answer": "客户分级、报价档位、是否寄样、跟进强度",
+  "distractors": [
+   "公司放假安排",
+   "产品颜色",
+   "仓库位置"
+  ],
+  "explanation": "背调不是走形式，直接影响报价与投入。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-41",
+  "term": "先背调再报价",
+  "meaning": "判断客户类型实力，定报价策略",
+  "question": "报价前为什么先背调？",
+  "answer": "判断客户类型实力，定报价策略",
+  "distractors": [
+   "拖延回复",
+   "显得专业而已",
+   "为了多发消息"
+  ],
+  "explanation": "先背调再报价是SOP原则。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-42",
+  "term": "档案分析",
+  "meaning": "客户类型（批发/零售/终端）与采购实力",
+  "question": "看阿里客户档案先判断什么？",
+  "answer": "客户类型（批发/零售/终端）与采购实力",
+  "distractors": [
+   "客户长相",
+   "客户星座",
+   "客户打字速度"
+  ],
+  "explanation": "档案字段推断类型与实力。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-43",
+  "term": "档案字段",
+  "meaning": "国家、公司类型、活跃年限、历史采购、询盘频次",
+  "question": "档案分析要看的字段包括？",
+  "answer": "国家、公司类型、活跃年限、历史采购、询盘频次",
+  "distractors": [
+   "头像颜色",
+   "昵称长度",
+   "在线时长"
+  ],
+  "explanation": "国家类型年限采购记录是关键字段。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-44",
+  "term": "意向判断",
+  "meaning": "产品对口度、规格数量明确度、认证交期目标价、语气专业度",
+  "question": "询盘意向强度从哪看？",
+  "answer": "产品对口度、规格数量明确度、认证交期目标价、语气专业度",
+  "distractors": [
+   "消息字数多少",
+   "表情包数量",
+   "回复时间在凌晨"
+  ],
+  "explanation": "内容越具体专业，意向越强。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-45",
+  "term": "认证背调",
+  "meaning": "当地认证要求（如SASO）",
+  "question": "沙特客户背调要特别确认？",
+  "answer": "当地认证要求（如SASO）",
+  "distractors": [
+   "客户喜欢的颜色",
+   "时差几小时",
+   "饮食习惯"
+  ],
+  "explanation": "市场认证决定产品能不能卖进去。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-46",
+  "term": "供应商信息",
+  "meaning": "判断切换机会与竞品对比点",
+  "question": "背调客户现有供应商的价值是？",
+  "answer": "判断切换机会与竞品对比点",
+  "distractors": [
+   "八卦",
+   "压价借口",
+   "没有价值"
+  ],
+  "explanation": "知道现供应商才能找差异化切入。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-47",
+  "term": "聊天验证",
+  "meaning": "聊天中用十连环提问交叉验证",
+  "question": "背调信息如何验证？",
+  "answer": "聊天中用十连环提问交叉验证",
+  "distractors": [
+   "直接质问客户",
+   "不用验证",
+   "只看一次搜索"
+  ],
+  "explanation": "公开信息加聊天提问互相印证。",
+  "category": "销售SOP·背调分析",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-48",
+  "term": "首回原则",
+  "meaning": "快响应、先确认需求再报价",
+  "question": "询盘首回的第一原则是？",
+  "answer": "快响应、先确认需求再报价",
+  "distractors": [
+   "先甩最低价",
+   "等背调完再回",
+   "只发目录"
+  ],
+  "explanation": "首响要快，但不直接甩价格。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-49",
+  "term": "首回公式",
+  "meaning": "称呼感谢→确认型号→追问规格→实力背书→下一步",
+  "question": "首回公式的正确顺序是？",
+  "answer": "称呼感谢→确认型号→追问规格→实力背书→下一步",
+  "distractors": [
+   "报价→催款→告别",
+   "背书→报价→感谢",
+   "追问→告别→感谢"
+  ],
+  "explanation": "公式：感谢确认、追问规格、背书、推进下一步。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-50",
+  "term": "规格追问",
+  "meaning": "功率、电压、防水等级、数量、认证、交期",
+  "question": "首回要追问的关键规格是？",
+  "answer": "功率、电压、防水等级、数量、认证、交期",
+  "distractors": [
+   "客户家庭情况",
+   "公司年会时间",
+   "老板电话私人号"
+  ],
+  "explanation": "六项规格问清才能准确报价。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-51",
+  "term": "实力背书",
+  "meaning": "工厂身份、年限、认证",
+  "question": "首回背书一句话应包含？",
+  "answer": "工厂身份、年限、认证",
+  "distractors": [
+   "老板自传",
+   "全网最低价",
+   "员工人数八卦"
+  ],
+  "explanation": "制造商+年限+认证最有说服力。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-52",
+  "term": "下一步动作",
+  "meaning": "明确下一步：发目录/报价/样品并引导联系方式",
+  "question": "首回结尾要给出？",
+  "answer": "明确下一步：发目录/报价/样品并引导联系方式",
+  "distractors": [
+   "含糊结束",
+   "只说再见",
+   "要求立刻付款"
+  ],
+  "explanation": "给下一步并引导转WhatsApp/邮箱。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-53",
+  "term": "十连环",
+  "meaning": "连续提问把模糊询盘问成可报价需求",
+  "question": "链接十连环的目的是？",
+  "answer": "连续提问把模糊询盘问成可报价需求",
+  "distractors": [
+   "把客户问烦",
+   "凑消息条数",
+   "测试客户耐心"
+  ],
+  "explanation": "十连环避免一问一答低效沟通。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-54",
+  "term": "十连环内容",
+  "meaning": "用途规格数量市场认证包装交期付款样品决策时间",
+  "question": "十连环围绕哪些问题？",
+  "answer": "用途规格数量市场认证包装交期付款样品决策时间",
+  "distractors": [
+   "天气美食旅游",
+   "公司八卦",
+   "个人隐私"
+  ],
+  "explanation": "十个问题覆盖报价所需全部信息。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-55",
+  "term": "首回忌讳",
+  "meaning": "没问规格直接报底价",
+  "question": "首回最忌讳的是？",
+  "answer": "没问规格直接报底价",
+  "distractors": [
+   "感谢询盘",
+   "确认型号",
+   "问数量"
+  ],
+  "explanation": "没规格的报价既不准又露底。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-56",
+  "term": "转联系方式",
+  "meaning": "首回推进下一步时自然提出",
+  "question": "引导客户转WhatsApp/邮箱的时机是？",
+  "answer": "首回推进下一步时自然提出",
+  "distractors": [
+   "第一句就强要",
+   "成交后才提",
+   "永远不提"
+  ],
+  "explanation": "首回公式包含联系方式引导。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-57",
+  "term": "系列话术",
+  "meaning": "按系列调整确认的规格重点",
+  "question": "不同产品系列首回话术要？",
+  "answer": "按系列调整确认的规格重点",
+  "distractors": [
+   "一套话术发所有人",
+   "只改称呼",
+   "不提产品"
+  ],
+  "explanation": "LPS-C、HPS、TLG-C等系列各有示例。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-58",
+  "term": "响应速度",
+  "meaning": "响应速度是客户决策看重项之一",
+  "question": "为什么强调首响速度？",
+  "answer": "响应速度是客户决策看重项之一",
+  "distractors": [
+   "平台强制",
+   "显得不忙",
+   "可以早下班"
+  ],
+  "explanation": "信任与响应速度影响成交。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-59",
+  "term": "确认复述",
+  "meaning": "避免理解偏差、让客户感到被重视",
+  "question": "首回为什么复述确认产品型号？",
+  "answer": "避免理解偏差、让客户感到被重视",
+  "distractors": [
+   "凑字数",
+   "拖延报价",
+   "测试记忆"
+  ],
+  "explanation": "复述确认是专业感与准确性的体现。",
+  "category": "销售SOP·首回沟通",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-60",
+  "term": "报价准备",
+  "meaning": "型号功率电压防水认证数量阶梯包装运费交期",
+  "question": "报价前必须核对？",
+  "answer": "型号功率电压防水认证数量阶梯包装运费交期",
+  "distractors": [
+   "客户星座",
+   "天气",
+   "销售心情"
+  ],
+  "explanation": "报价准备清单逐项核对再出价。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-61",
+  "term": "报价单要素",
+  "meaning": "产品图规格单价MOQ交期付款条件有效期",
+  "question": "报价单应包含？",
+  "answer": "产品图规格单价MOQ交期付款条件有效期",
+  "distractors": [
+   "只有单价",
+   "只有总价",
+   "公司口号"
+  ],
+  "explanation": "要素齐全的报价单才专业可比。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-62",
+  "term": "阶梯报价",
+  "meaning": "按数量分档引导客户增量",
+  "question": "阶梯报价的作用是？",
+  "answer": "按数量分档引导客户增量",
+  "distractors": [
+   "把客户吓跑",
+   "隐藏真实价格",
+   "方便改价"
+  ],
+  "explanation": "阶梯价让增量有动力。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-63",
+  "term": "首报价",
+  "meaning": "预留谈判空间但不虚高",
+  "question": "首报价的原则是？",
+  "answer": "预留谈判空间但不虚高",
+  "distractors": [
+   "直接报底价",
+   "报天价试探",
+   "随口报数"
+  ],
+  "explanation": "留空间又不虚高才有博弈余地。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-64",
+  "term": "降价原则",
+  "meaning": "不主动先降、小步慢降、每次降价换条件",
+  "question": "降价的正确节奏是？",
+  "answer": "不主动先降、小步慢降、每次降价换条件",
+  "distractors": [
+   "一降到底",
+   "客户一压就降",
+   "降价不换条件"
+  ],
+  "explanation": "降价必须换增量/预付/长期合作等条件。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-65",
+  "term": "换条件",
+  "meaning": "增量、提高预付、长期订单、减少定制",
+  "question": "降价可换的条件包括？",
+  "answer": "增量、提高预付、长期订单、减少定制",
+  "distractors": [
+   "客户口头感谢",
+   "下次一定",
+   "什么都不换"
+  ],
+  "explanation": "每次让步都要换回价值。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-66",
+  "term": "利润底线",
+  "meaning": "利润底线",
+  "question": "谈判中必须守住？",
+  "answer": "利润底线",
+  "distractors": [
+   "面子",
+   "话术长度",
+   "回复速度"
+  ],
+  "explanation": "守底线，宁可推替代型号不破价。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-67",
+  "term": "压价应对",
+  "meaning": "问目标价与竞品情况，再论证价值",
+  "question": "客户压价时先做什么？",
+  "answer": "问目标价与竞品情况，再论证价值",
+  "distractors": [
+   "立刻降价",
+   "直接拒绝不谈",
+   "报成本明细"
+  ],
+  "explanation": "先探目标价竞品，再价值论证。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-68",
+  "term": "价格论证",
+  "meaning": "原材料工艺、认证、质保、故障率、交期、售后",
+  "question": "价格论证的角度包括？",
+  "answer": "原材料工艺、认证、质保、故障率、交期、售后",
+  "distractors": [
+   "老板不容易",
+   "仓库租金高",
+   "同行都贵"
+  ],
+  "explanation": "把贵论证成值：质量认证质保售后。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-69",
+  "term": "替代型号",
+  "meaning": "推低配替代型号而非同型号降价",
+  "question": "价格谈不拢时的好办法是？",
+  "answer": "推低配替代型号而非同型号降价",
+  "distractors": [
+   "同型号降到底",
+   "放弃客户",
+   "偷偷减配不告知"
+  ],
+  "explanation": "替代型号保利润又满足预算。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-70",
+  "term": "报价记录",
+  "meaning": "记录在CRM并注明有效期",
+  "question": "报价后要做什么？",
+  "answer": "记录在CRM并注明有效期",
+  "distractors": [
+   "发完就忘",
+   "只记在脑子里",
+   "删掉聊天记录"
+  ],
+  "explanation": "报价留有效期并入CRM跟进。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-71",
+  "term": "客户分级报价",
+  "meaning": "数量阶梯、客户等级、市场与利润底线",
+  "question": "报价档位依据包括？",
+  "answer": "数量阶梯、客户等级、市场与利润底线",
+  "distractors": [
+   "销售心情",
+   "客户头像",
+   "询盘时间"
+  ],
+  "explanation": "分级报价不是一口价乱报。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-72",
+  "term": "总成本",
+  "meaning": "总成本：质量故障率质保售后交期",
+  "question": "客户只比单价时应强调？",
+  "answer": "总成本：质量故障率质保售后交期",
+  "distractors": [
+   "我们最便宜",
+   "别家都是骗子",
+   "不解释"
+  ],
+  "explanation": "单价低但故障高，总成本反而更高。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-73",
+  "term": "谈判话术逻辑",
+  "meaning": "理解预算→强调价值构成→阶梯/替代方案→推进成交",
+  "question": "压价回复的话术逻辑是？",
+  "answer": "理解预算→强调价值构成→阶梯/替代方案→推进成交",
+  "distractors": [
+   "拒绝→沉默→降价",
+   "降价→再降价→成交",
+   "抱怨→解释→告别"
+  ],
+  "explanation": "理解、价值、方案、推进四步。",
+  "category": "销售SOP·报价谈判",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-74",
+  "term": "逼单催款",
+  "meaning": "复述规格数量金额、排产交期随付款顺延、付款方式",
+  "question": "催款话术要讲清什么？",
+  "answer": "复述规格数量金额、排产交期随付款顺延、付款方式",
+  "distractors": [
+   "只说快付款",
+   "威胁取消合作",
+   "不提交期"
+  ],
+  "explanation": "催款要给理由：排产与交期。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-75",
+  "term": "紧迫感",
+  "meaning": "原材料/排期/汇率变化",
+  "question": "制造付款紧迫感的正当理由是？",
+  "answer": "原材料/排期/汇率变化",
+  "distractors": [
+   "编造库存告急",
+   "假装老板催",
+   "虚构其他客户"
+  ],
+  "explanation": "紧迫感要基于真实排期与成本。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-76",
+  "term": "样品确认",
+  "meaning": "规格数量费用运费寄送信息反馈时限、样品费抵扣条件",
+  "question": "样品单确认要讲清？",
+  "answer": "规格数量费用运费寄送信息反馈时限、样品费抵扣条件",
+  "distractors": [
+   "只说寄样品",
+   "费用事后算",
+   "不确认地址"
+  ],
+  "explanation": "样品费能否抵大货款事先讲清。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-77",
+  "term": "大货确认",
+  "meaning": "逐项确认型号规格数量单价包装标签交期付款收货，客户书面确认",
+  "question": "大货生产前必须？",
+  "answer": "逐项确认型号规格数量单价包装标签交期付款收货，客户书面确认",
+  "distractors": [
+   "口头说好就生产",
+   "先生产再确认",
+   "只确认数量"
+  ],
+  "explanation": "书面确认后再生产，防规格错误。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-78",
+  "term": "生产指令单",
+  "meaning": "把客户确认的规格包装交期准确传给工厂",
+  "question": "生产指令单的作用是？",
+  "answer": "把客户确认的规格包装交期准确传给工厂",
+  "distractors": [
+   "装饰文件",
+   "财务凭证",
+   "物流单"
+  ],
+  "explanation": "指令单含型号规格数量包装标签交期特殊要求。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-79",
+  "term": "客户跟进",
+  "meaning": "新品促销节日问候库存交期复购提醒，有价值信息",
+  "question": "有效跟进的内容是？",
+  "answer": "新品促销节日问候库存交期复购提醒，有价值信息",
+  "distractors": [
+   "只问考虑得怎样",
+   "每天催付款",
+   "群发广告"
+  ],
+  "explanation": "跟进要有共同话题和价值。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-80",
+  "term": "客户分级",
+  "meaning": "重点/普通/沉睡分级维护",
+  "question": "客户管理分级是？",
+  "answer": "重点/普通/沉睡分级维护",
+  "distractors": [
+   "按年龄分",
+   "按国家字母分",
+   "不分级"
+  ],
+  "explanation": "分级决定跟进频率与内容。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-81",
+  "term": "沉睡唤醒",
+  "meaning": "多渠道唤醒+新品/话题制造共同话题",
+  "question": "沉睡客户唤醒靠？",
+  "answer": "多渠道唤醒+新品/话题制造共同话题",
+  "distractors": [
+   "只发催单",
+   "放弃不管",
+   "降价到底"
+  ],
+  "explanation": "多渠道+共同话题提高信任。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-82",
+  "term": "售后处理",
+  "meaning": "先安抚，要照片视频与批次信息判断责任",
+  "question": "质量问题售后第一步是？",
+  "answer": "先安抚，要照片视频与批次信息判断责任",
+  "distractors": [
+   "先推卸责任",
+   "直接拒绝",
+   "让客户自己修"
+  ],
+  "explanation": "安抚+证据+方案+时限。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-83",
+  "term": "售后方案",
+  "meaning": "补发/维修/抵扣并同步时限、记录反馈生产",
+  "question": "售后解决方案包括？",
+  "answer": "补发/维修/抵扣并同步时限、记录反馈生产",
+  "distractors": [
+   "只道歉不处理",
+   "拖延不回",
+   "让客户找物流"
+  ],
+  "explanation": "方案加时限，问题反馈改进。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-84",
+  "term": "FAQ",
+  "meaning": "MOQ交期质保认证OEM付款运费样品政策",
+  "question": "FAQ标准答复覆盖？",
+  "answer": "MOQ交期质保认证OEM付款运费样品政策",
+  "distractors": [
+   "公司八卦",
+   "销售私事",
+   "天气"
+  ],
+  "explanation": "高频问题有标准英文答复。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-85",
+  "term": "话术库",
+  "meaning": "按场景分类存放话术快速调用",
+  "question": "话术库的用途是？",
+  "answer": "按场景分类存放话术快速调用",
+  "distractors": [
+   "收藏好看",
+   "应付检查",
+   "代替思考"
+  ],
+  "explanation": "首回报价压价样品催款售后复购分类调用。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-86",
+  "term": "快捷短语",
+  "meaning": "阿里TM/WhatsApp常用英文快速回复",
+  "question": "快捷短语用在？",
+  "answer": "阿里TM/WhatsApp常用英文快速回复",
+  "distractors": [
+   "写论文",
+   "发朋友圈",
+   "内部会议"
+  ],
+  "explanation": "问候确认报价催回复感谢告别等短句。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-87",
+  "term": "付款后同步",
+  "meaning": "即安排生产并同步进度",
+  "question": "客户付款后应？",
+  "answer": "即安排生产并同步进度",
+  "distractors": [
+   "等客户来问",
+   "不回复",
+   "先放假"
+  ],
+  "explanation": "付款后同步进度建立信任。",
+  "category": "销售SOP·成交售后",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-88",
+  "term": "输单含义",
+  "meaning": "丢单/输掉订单的管理复盘",
+  "question": "SOP里输单管理指的是？",
+  "answer": "丢单/输掉订单的管理复盘",
+  "distractors": [
+   "订单录入系统",
+   "输送订单",
+   "输错单号"
+  ],
+  "explanation": "输单=丢单，正面总结防重复失误。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-89",
+  "term": "输单原因数",
+  "meaning": "19条",
+  "question": "输单原因汇总了多少条？",
+  "answer": "19条",
+  "distractors": [
+   "5条",
+   "10条",
+   "30条"
+  ],
+  "explanation": "19条原因从价格到局势不稳定。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-90",
+  "term": "输单原因",
+  "meaning": "十连环未建立链接、信任度不足",
+  "question": "下列哪项是输单原因？",
+  "answer": "十连环未建立链接、信任度不足",
+  "distractors": [
+   "客户太有钱",
+   "产品太好",
+   "回复太快"
+  ],
+  "explanation": "链接与信任不足是典型丢单因。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-91",
+  "term": "改进办法",
+  "meaning": "收集货代对比、持续跟进、竞品对比表、针对性公司介绍",
+  "question": "输单改进办法包括？",
+  "answer": "收集货代对比、持续跟进、竞品对比表、针对性公司介绍",
+  "distractors": [
+   "放弃复盘",
+   "只怪客户",
+   "降价到底"
+  ],
+  "explanation": "5条改进：货代、跟进、唤醒、竞品表、介绍。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-92",
+  "term": "竞品对比",
+  "meaning": "PK时有优势论据而非只拼价格",
+  "question": "做竞品对比表的目的是？",
+  "answer": "PK时有优势论据而非只拼价格",
+  "distractors": [
+   "贬低同行",
+   "装饰",
+   "应付领导"
+  ],
+  "explanation": "与竞品PK无优势是输单因，对比表补短板。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-93",
+  "term": "数据指标",
+  "meaning": "询盘数、有效询盘率、首响时长、报价转化、成交率、客单价、复购率",
+  "question": "核心数据指标包括？",
+  "answer": "询盘数、有效询盘率、首响时长、报价转化、成交率、客单价、复购率",
+  "distractors": [
+   "点赞数",
+   "粉丝数",
+   "阅读量"
+  ],
+  "explanation": "指标围绕询盘到复购全链路。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-94",
+  "term": "复盘框架",
+  "meaning": "目标完成、丢单原因、重点客户进展、话术报价问题、改进动作",
+  "question": "周/月复盘看什么？",
+  "answer": "目标完成、丢单原因、重点客户进展、话术报价问题、改进动作",
+  "distractors": [
+   "只看业绩数字",
+   "只表扬",
+   "不看丢单"
+  ],
+  "explanation": "丢单必复盘，经验沉淀话术库。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-95",
+  "term": "统计表",
+  "meaning": "时间段、月度询盘数、月度成交率、月度团队业绩",
+  "question": "月度统计表字段是？",
+  "answer": "时间段、月度询盘数、月度成交率、月度团队业绩",
+  "distractors": [
+   "天气、心情、假期",
+   "客户生日表",
+   "库存表"
+  ],
+  "explanation": "第03节统计表四字段（现为空白待填）。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-96",
+  "term": "动作清单",
+  "meaning": "约27项",
+  "question": "销售动作清单约多少项？",
+  "answer": "约27项",
+  "distractors": [
+   "5项",
+   "100项",
+   "3项"
+  ],
+  "explanation": "27项覆盖首响背调报价跟进样品催单复盘。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-97",
+  "term": "工具流程",
+  "meaning": "查询盘→回复→建档→报价→跟进→下单→售后记录",
+  "question": "日常工具操作顺序是？",
+  "answer": "查询盘→回复→建档→报价→跟进→下单→售后记录",
+  "distractors": [
+   "先下单再查询盘",
+   "只聊天不建档",
+   "报价后不跟进"
+  ],
+  "explanation": "阿里TM/RFQ/CRM/邮箱/WhatsApp协同流程。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-98",
+  "term": "丢单案例",
+  "meaning": "交期过长、付款条件不满转厂家、运输成本时效",
+  "question": "输单案例中常见标注原因是？",
+  "answer": "交期过长、付款条件不满转厂家、运输成本时效",
+  "distractors": [
+   "客户中彩票",
+   "产品太便宜",
+   "销售太热情"
+  ],
+  "explanation": "案例红字标注真实丢单原因。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ },
+ {
+  "key": "sop-99",
+  "term": "经验沉淀",
+  "meaning": "话术库与改进动作",
+  "question": "复盘经验最终沉淀到哪？",
+  "answer": "话术库与改进动作",
+  "distractors": [
+   "只记在脑子",
+   "聊天记录",
+   "删除"
+  ],
+  "explanation": "经验进话术库，团队共享。",
+  "category": "销售SOP·输单复盘",
+  "sourceKind": "topic"
+ }
+]

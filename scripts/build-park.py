@@ -47,6 +47,16 @@ for _pack in _packs:
     print("pack", _pack["key"], len(_pack["items"]))
     if _pack["key"] == "en":
         _pack["tagline"] = "商务英语为主 · 外贸职场"
+# 1.6) 新增「销售 SOP」知识包（虹霸销售SOP，100 道情景题，park-src/sales-sop-pack.json）
+_sop = json.load(open(os.path.join(ROOT, "park-src/sales-sop-pack.json"), encoding="utf-8"))
+assert len({i["question"] for i in _sop}) == len(_sop), "销售SOP题干重复"
+for _item in _sop:
+    assert len(_item["distractors"]) == 3 and _item["answer"] not in _item["distractors"]
+assert all(p["key"] != "sop" for p in _packs), "销售SOP包已存在"
+_packs.append({"key": "sop", "name": "销售 SOP", "tagline": "虹霸销售流程 · 情景判断",
+               "kind": "topic", "items": _sop})
+print("pack sop", len(_sop), "total packs", len(_packs),
+      "total items", sum(len(p["items"]) for p in _packs))
 html = html[:_m.start(1)] + json.dumps(_packs, ensure_ascii=False) + html[_m.end(1):]
 
 # 2) 文案与模式按钮
@@ -66,10 +76,10 @@ html = html.replace(
     "联机房间则各自打开邀请链接进同一个大厅，准备好一起开始；邀请码版保留作异步备用。")
 html = html.replace(
     "九个知识包每包 50 条，出题真随机、问法会变",
-    "九个知识包共 840 道题（英语包 160 道以商务英语为主，其余八包各 85 道），出题真随机、问法会变")
+    "十个知识包共 940 道题（英语包 160 道以商务英语为主，销售 SOP 包 100 道，其余八包各 85 道），出题真随机、问法会变")
 html = html.replace(
     "每包 50 条，十一款游戏共用同一个题池",
-    "英语包 160 道以商务英语为主，其余知识包各 85 道，十一款游戏共用同一个题池")
+    "英语包 160 道以商务英语为主、销售 SOP 包 100 道、其余知识包各 85 道，十一款游戏共用同一个题池")
 
 # 2.5) 单人版掼蛋补丁：进贡/还贡/抗贡 + 每局排行榜（锚点必须唯一，防游客版改版后静默失效）
 def gd_patch(old, new):
@@ -203,6 +213,20 @@ gd_patch(
     '      + (quizMode ? \'<span class="stat">本局答题 <b>\' + quizCount[viewer] + "/3</b>"'
     '          + (quizCount[viewer]>=3 ? " 答满✓正常玩" : " · 还剩 " + (3-quizCount[viewer]) + " 道") + "</span>" : "")'
     '      + "</div>";')
+# 牌局题全部四选一：强制正向选择题（题干+4选项+唯一答案），不用反向/挖空/判断变式
+gd_patch(
+    "/* 知识彩蛋题：答对得奖励，答错也不罚，讲清答案再继续 */",
+    "/* 牌局专用出题：全部四选一选择题，不做反向/挖空/判断变式 */\n"
+    "function makeChoiceQuestion(item){\n"
+    "  var opts = shuffle([item.answer].concat(pickDistractors(item.answer, item.distractors,\n"
+    "    state.pack.items.map(function(i){ return i.answer; }), 4)));\n"
+    "  return { kind:\"choice\", prompt:item.question, answer:item.answer, options:opts };\n"
+    "}\n"
+    "/* 知识彩蛋题：答对得奖励，答错也不罚，讲清答案再继续 */")
+gd_patch(
+    "  var item = drawFreshItems(gameId, 1)[0];\n  var q = makeQuestion(item);",
+    "  var item = drawFreshItems(gameId, 1)[0];\n  var q = makeChoiceQuestion(item); /* 牌局彩蛋全部选择题 */")
+print("card choice-only patch ok")
 print("guandan balanced patch ok")
 print("guandan quiz patch ok")
 print("guandan single patch ok")

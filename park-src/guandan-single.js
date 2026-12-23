@@ -214,7 +214,7 @@
   }
   function gdQuizTurn(){
     var seatIdx = current;
-    var q = makeQuestion(drawFreshItems("guandan-quiz", 1)[0], false);
+    var q = makeChoiceQuestion(drawFreshItems("guandan-quiz", 1)[0]) /* 牌局全部选择题 */;
     var settled = false, tickId = null;
     var deadline = Date.now() + 30000;
     function panelHTML(extra, hideQuestion){
