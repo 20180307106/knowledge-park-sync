@@ -8,29 +8,43 @@
 <title>知识游戏乐园 · 联机版</title>
 <style>
 :root{
-  /* 莫兰迪（默认，与正式版一致）：奶油灰底、米白卡片、鼠尾草绿主色 */
+  /* 油画风景系列默认：海边落日——珊瑚橙、海蓝、桃子奶油 */
   color-scheme:light;
-  --core-1:#64765a; --core-2:#3a332c; --core-3:#a3937f; --core-4:#c9a86a;
-  --bg:#efe6da; --surface:#faf5ec; --surface2:#f0e3d6; --text:#4a4038; --dim:#857462;
-  --border:#ddcfbe; --sage:#64765a; --sage-deep:#4c5c44; --on-sage:#fdfaf3;
-  --sky:#87a9ba; --sky-soft:#c5d4db; --rose:#a9665c; --rose-soft:#e3c4c0; --on-rose:#fdf3f1;
-  --violet:#7d6f9c; --violet-soft:#cfc6dd; --camel:#c9a86a; --camel-soft:#e8d5ae;
-  --terra:#b0754e; --good:#5f8577; --bad:#b05c5c; --shadow:0 10px 28px rgba(90,72,52,.14);
+  --core-1:#E76F51; --core-2:#264653; --core-3:#FDE8D7; --core-4:#F4A261;
+  --bg:#FBE3D3; --surface:#FFF8F0; --surface2:#FDE8D7; --text:#264653; --dim:#6B7A72;
+  --border:#F0C9AE; --sage:#C75B39; --sage-deep:#A84A2E; --on-sage:#FFF8F0;
+  --sky:#3A86A8; --sky-soft:#CDE6EF; --rose:#D95D43; --rose-soft:#F6CFC2; --on-rose:#FFF3EE;
+  --violet:#7B6DAD; --violet-soft:#DDD5EF; --camel:#F4A261; --camel-soft:#FBE0C4;
+  --terra:#D96C47; --good:#2E7D5B; --bad:#B23A2E; --shadow:0 10px 28px rgba(180,90,50,.16);
   --radius:18px;
-  --hero-bg:linear-gradient(180deg,#b9cdd6 0%,#d8dfd2 55%,#c3cfb4 100%);
-  --hero-text:#3f4638; --hero-dim:#55604c;
-  --sky-grad:linear-gradient(180deg,#aec6d1,#dfe4d2 78%);
-  --track-grad:linear-gradient(180deg,#c5d4db 0 34%,#8d8578 34% 100%);
-  --glow-1:rgba(193,154,142,.30); --glow-2:rgba(138,168,184,.26);
+  --hero-bg:linear-gradient(180deg,#F6B17A 0%,#FBD9B8 55%,#FDE8D7 100%);
+  --hero-text:#264653; --hero-dim:#5A6B62;
+  --sky-grad:linear-gradient(180deg,#8ECAE6,#FDE8D7 78%);
+  --track-grad:linear-gradient(180deg,#CDE6EF 0 34%,#8A7A68 34% 100%);
+  --glow-1:rgba(231,111,81,.28); --glow-2:rgba(244,162,97,.26);
 }
-/* 浅色三套：雾粉奶油 / 抹茶燕麦 / 雾蓝珍珠（核心色与正式版一致） */
-:root[data-theme="blush"]{--core-1:#C9A7A0;--core-2:#6B4F4A;--core-3:#E8D8CF;--core-4:#B98A5E;
-  --rose:#b06a5e;--bad:#a04a42;--good:#64855c;--sky:#87a9ba;--violet:#8a7496;--terra:#b0754e}
-:root[data-theme="matcha"]{--core-1:#7D8F69;--core-2:#33402A;--core-3:#E6E0C8;--core-4:#C7A86B;
-  --rose:#b06a5e;--bad:#a04a42;--good:#5c7a4e;--sky:#87a9ba;--violet:#7d6f9c;--terra:#b07a4e}
-:root[data-theme="pearl"]{--core-1:#7E97A8;--core-2:#243746;--core-3:#DCE6E8;--core-4:#C9A86A;
-  --rose:#b06a6e;--bad:#a04a52;--good:#5f8577;--sky:#7ea4ba;--violet:#7d74a8;--terra:#b07a4e}
-:root[data-theme="blush"],:root[data-theme="matcha"],:root[data-theme="pearl"]{
+/* 油画风景浅色十套 */
+:root[data-theme="sunset"]{--core-1:#E76F51;--core-2:#264653;--core-3:#FDE8D7;--core-4:#F4A261;
+  --rose:#D95D43;--bad:#B23A2E;--good:#2E7D5B;--sky:#3A86A8;--violet:#7B6DAD;--terra:#D96C47}
+:root[data-theme="monet"]{--core-1:#5E8C7B;--core-2:#234236;--core-3:#DCEEE6;--core-4:#E8A2BF;
+  --rose:#D67BA8;--bad:#B85450;--good:#4E7C59;--sky:#7FB3D5;--violet:#9B7EDE;--terra:#C98A5E}
+:root[data-theme="sunflower"]{--core-1:#D9A441;--core-2:#4A3520;--core-3:#FFF3D6;--core-4:#E9B949;
+  --rose:#D96C4A;--bad:#BC4749;--good:#6A994E;--sky:#5DA9C5;--violet:#8E6BA8;--terra:#B5651D}
+:root[data-theme="maple"]{--core-1:#C7512C;--core-2:#4A2418;--core-3:#FBE3D3;--core-4:#E9A13B;
+  --rose:#C7512C;--bad:#A93226;--good:#6B8E4E;--sky:#7FA8B8;--violet:#8A5A7D;--terra:#A44A24}
+:root[data-theme="lavender"]{--core-1:#7B6DAD;--core-2:#352A52;--core-3:#E9E2F7;--core-4:#E9C46A;
+  --rose:#C77DAB;--bad:#B85450;--good:#5E8C61;--sky:#8ECAE6;--violet:#7B6DAD;--terra:#C98A5E}
+:root[data-theme="snowpeak"]{--core-1:#5B8DB8;--core-2:#1E3A4C;--core-3:#EAF4FB;--core-4:#F2C572;
+  --rose:#D98A9E;--bad:#B85450;--good:#4E8577;--sky:#7FC8E8;--violet:#7D8CC4;--terra:#C98A5E}
+:root[data-theme="stream"]{--core-1:#3E7C4F;--core-2:#17301F;--core-3:#DFF0E2;--core-4:#A7C957;
+  --rose:#C97B63;--bad:#B23A48;--good:#2E7D4F;--sky:#4FA3A5;--violet:#6D8EA0;--terra:#A9713F}
+:root[data-theme="desert"]{--core-1:#C98A3D;--core-2:#4A2E1B;--core-3:#F7E8CF;--core-4:#E07A3F;
+  --rose:#C96F4A;--bad:#A93226;--good:#7A8B3D;--sky:#7FB3C8;--violet:#9C6B8A;--terra:#B5651D}
+:root[data-theme="sakura"]{--core-1:#D97FA6;--core-2:#4A2A3A;--core-3:#FDEAF2;--core-4:#A8C686;
+  --rose:#D97FA6;--bad:#C0395A;--good:#5E9367;--sky:#8ECAE6;--violet:#B583B8;--terra:#C98A7D}
+:root[data-theme="wheat"]{--core-1:#C9A227;--core-2:#3D3A1E;--core-3:#FBF3D9;--core-4:#7FB3D5;
+  --rose:#D98A6A;--bad:#BC4749;--good:#6A994E;--sky:#6EC1E4;--violet:#8E7CC3;--terra:#B98A3D}
+:root[data-theme="sunset"],:root[data-theme="monet"],:root[data-theme="sunflower"],:root[data-theme="maple"],:root[data-theme="lavender"],:root[data-theme="snowpeak"],:root[data-theme="stream"],:root[data-theme="desert"],:root[data-theme="sakura"],:root[data-theme="wheat"]{
   color-scheme:light;
   --bg:color-mix(in srgb,var(--core-3) 82%,var(--core-1) 18%);
   --surface:color-mix(in srgb,var(--core-3) 32%,#fffaf4);
@@ -55,26 +69,12 @@
   --glow-1:color-mix(in srgb,var(--core-1) 26%,transparent);
   --glow-2:color-mix(in srgb,var(--core-4) 24%,transparent);
 }
-/* 深色八套：五套鎏金 + 紫藤夜幕 / 焦糖咖啡 / 石墨玫瑰 */
-:root[data-theme="wine"]{--core-1:#611412;--core-2:#02121F;--core-3:#A3936F;--core-4:#D4B275;
-  --rose:#c47a6d;--bad:#c96a5c;--good:#8fae7d;--sky:#7fa3b5;--violet:#a58fc0;--terra:#cf925e}
-:root[data-theme="teal"]{--core-1:#125E61;--core-2:#13143B;--core-3:#86919E;--core-4:#D4B275;
-  --rose:#c47a72;--bad:#c96a5c;--good:#7fb08a;--sky:#7fb3c8;--violet:#9a8fc4;--terra:#cf9a5e}
-:root[data-theme="olive"]{--core-1:#594B29;--core-2:#021F02;--core-3:#A37E6F;--core-4:#D4B275;
-  --rose:#c48a76;--bad:#c96a5c;--good:#9ab87a;--sky:#8aa8b5;--violet:#b08fa8;--terra:#c98f56}
-:root[data-theme="navy"]{--core-1:#123361;--core-2:#1F1402;--core-3:#98819E;--core-4:#D4B275;
-  --rose:#c47a84;--bad:#c96a68;--good:#8aab8d;--sky:#82a8cc;--violet:#b294c4;--terra:#cf9a62}
-:root[data-theme="forest"]{--core-1:#3D5231;--core-2:#200D38;--core-3:#8B9684;--core-4:#D4B275;
-  --rose:#c47a72;--bad:#c96a5c;--good:#93b57e;--sky:#84a8b8;--violet:#a58fc8;--terra:#c9925c}
-:root[data-theme="wisteria"]{--core-1:#5B4A72;--core-2:#1E1830;--core-3:#B7A8C9;--core-4:#D4B275;
-  --rose:#c47a94;--bad:#c96a7c;--good:#93b57e;--sky:#8aa8cc;--violet:#b294c4;--terra:#cf9a62}
-:root[data-theme="caramel"]{--core-1:#8A5A3B;--core-2:#2B1B12;--core-3:#D9BE9C;--core-4:#B7794C;
-  --rose:#c47a6d;--bad:#c96a5c;--good:#9ab87a;--sky:#8aa8b5;--violet:#b08fa8;--terra:#d99a5c}
-:root[data-theme="graphite"]{--core-1:#4A4A52;--core-2:#1C1C22;--core-3:#C4A3A8;--core-4:#D4B275;
-  --rose:#c48a94;--bad:#c96a72;--good:#8aab8d;--sky:#82a8cc;--violet:#a58fc0;--terra:#cf9a62}
-:root[data-theme="wine"],:root[data-theme="teal"],:root[data-theme="olive"],
-:root[data-theme="navy"],:root[data-theme="forest"],:root[data-theme="wisteria"],
-:root[data-theme="caramel"],:root[data-theme="graphite"]{
+/* 油画风景深色两套：星夜 / 极光 */
+:root[data-theme="starry"]{--core-1:#1D3557;--core-2:#0B132B;--core-3:#8ECAE6;--core-4:#FFC300;
+  --rose:#EF7AA0;--bad:#FF7A7A;--good:#7FB069;--sky:#48CAE4;--violet:#9D7BDE;--terra:#F77F00}
+:root[data-theme="aurora"]{--core-1:#0F3D3E;--core-2:#06181F;--core-3:#9AD1C8;--core-4:#7CF2C8;
+  --rose:#EF7AA0;--bad:#FF7A7A;--good:#6EE7A8;--sky:#48CAE4;--violet:#9D7BDE;--terra:#E0A458}
+:root[data-theme="starry"],:root[data-theme="aurora"]{
   color-scheme:dark;
   --bg:var(--core-2);
   --surface:color-mix(in srgb,var(--core-2) 80%,var(--core-3) 20%);
@@ -100,7 +100,6 @@
   --glow-1:color-mix(in srgb,var(--core-1) 40%,transparent);
   --glow-2:color-mix(in srgb,var(--core-4) 16%,transparent);
 }
-:root[data-theme="caramel"]{--sage-deep:#d9a06b}
 @media (prefers-reduced-motion:no-preference){
   body,.card,.packbar,.modebar,.themebar,.panel,.chip,.btn,.opt,.tile,.theme-card,.inv-card,.mp-board{
     transition:background-color .35s,border-color .35s,color .35s}
@@ -902,6 +901,9 @@ body{background:linear-gradient(180deg,#3db7f2 0,#7fd4f7 240px,#c9ecff 460px,#e9
 .candy-main .card{min-width:0}
 .candy-main .card-scene{height:auto;aspect-ratio:4/3;padding:0}
 .candy-main .card-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+/* 气球射击/知识消消乐主体靠右，4:3 裁切时偏右保主体完整 */
+.candy-main .grid .card:nth-child(1) .card-scene img,
+.candy-main .grid .card:nth-child(2) .card-scene img{object-position:72% center}
 .candy-main .card .who{display:none}
 .candy-main .card-body{padding:10px 10px 14px;text-align:center}
 .candy-main .card-body h3{font-size:16px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -993,6 +995,35 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
   .theme-open-btn .theme-cur .dots{display:none}
 }
 
+/* 油画风景主题驱动框架：背景/顶栏/卡片区/底栏随主题变色，横幅与卡图不改色 */
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 42%,var(--bg)) 0,var(--bg) 340px,color-mix(in srgb,var(--core-3) 55%,var(--bg)) 760px,var(--bg) 100%);
+  background-attachment:fixed}
+.topbar{background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.brand,.modebar h2,.packbar h2,.card-body h3,.candy-games-head h2,.game-head h2,
+.candy-user-txt b,.candy-hero-foot .bubble{color:var(--text)}
+.candy-user,.candy-top-icons button,.candy-cats,.candy-hero-foot .bubble{background:var(--surface)}
+.candy-hero-foot{background:linear-gradient(180deg,color-mix(in srgb,var(--core-3) 70%,var(--surface)),var(--surface))}
+.candy-games{background:color-mix(in srgb,var(--surface) 72%,transparent)}
+.modebar,.packbar,.themebar,.panel{background:color-mix(in srgb,var(--surface) 94%,transparent)}
+.card{background:var(--surface)}
+.chip{border-color:var(--border);background:var(--surface2);color:var(--text)}
+.chip.on{background:linear-gradient(90deg,var(--core-1),var(--violet));color:#fff}
+.seg{background:color-mix(in srgb,var(--surface) 90%,transparent);border-color:var(--border)}
+.seg button{color:var(--text)}
+.seg button.on{background:linear-gradient(90deg,var(--core-1),var(--violet));color:#fff}
+.candy-cat{color:var(--dim)}
+.candy-cat.on{color:var(--core-1)}
+.candy-seeall{background:linear-gradient(90deg,var(--core-1),var(--violet))}
+.candy-sub{background:linear-gradient(90deg,var(--core-1),var(--violet))}
+.candy-nav{background:linear-gradient(90deg,var(--core-2),var(--violet))}
+.candy-nav button{color:color-mix(in srgb,var(--core-3) 80%,#fff)}
+.theme-open-btn{border-color:var(--core-4);background:var(--camel-soft);color:var(--text)}
+.foot-note{color:var(--dim)}
+@media (max-width:720px){
+  .seg.big button{background:var(--surface2);border-color:var(--border);color:var(--text)}
+  .seg.big button.on{background:linear-gradient(90deg,var(--core-1),var(--violet));color:#fff}
+}
+
 </style>
 <script>document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/\.webp$/.test(t.getAttribute('src')||'')&&!t.dataset.b64){t.dataset.b64=1;var src=t.getAttribute('src');fetch(src+'.b64').then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim()),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);t.src=URL.createObjectURL(new Blob([arr],{type:'image/webp'}));}).catch(function(){});}},true);</script>
 </head>
@@ -1053,16 +1084,16 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
     <div class="themebar">
       <button type="button" class="theme-open-btn" id="themeOpenBtn" aria-haspopup="dialog" aria-expanded="false">
         <span>🎨 主题颜色</span>
-        <span class="theme-cur"><span class="dots" id="themeCurDots" aria-hidden="true"></span><span id="themeCurName">莫兰迪</span></span>
+        <span class="theme-cur"><span class="dots" id="themeCurDots" aria-hidden="true"></span><span id="themeCurName">海边落日</span></span>
         <span class="theme-arrow" aria-hidden="true">›</span>
       </button>
-      <p class="sub">十二套和正式版一样的配色：浅色四套、深色八套鎏金。点按钮打开面板选颜色，立即换全园（刷新页面会回到莫兰迪）。</p>
+      <p class="sub">油画风景系列 · 十二套。点按钮打开面板选颜色，立即换全园（刷新页面会回到海边落日）。</p>
     </div>
     <div class="theme-panel-mask hidden" id="themePanelMask">
       <div class="theme-panel" role="dialog" aria-modal="true" aria-label="主题颜色设置">
         <div class="theme-panel-head"><h2>🎨 主题颜色</h2>
           <button type="button" class="theme-panel-close" id="themePanelClose" aria-label="关闭主题颜色面板">✕</button></div>
-        <p class="sub">浅色四套、深色八套鎏金，点选立即换全园颜色（刷新页面会回到莫兰迪）。</p>
+        <p class="sub">油画风景系列 · 十二套，点选立即换全园颜色（刷新页面会回到海边落日）。</p>
         <div class="theme-opts" id="themeOpts"></div>
       </div>
     </div>
@@ -1143,7 +1174,7 @@ function carSVG(color){
 }
 
 /* ---------- shared state & helpers ---------- */
-var state = { pack: PACKS[0], stars: 0, game: null, mode: "solo", playerCount: 2, theme: "morandi",
+var state = { pack: PACKS[0], stars: 0, game: null, mode: "solo", playerCount: 2, theme: "sunset",
   myName: "", invite: null, invitePreset: null, inviteStart: 0, inviteDone: false, inviteScore: 0, friends: [],
   draftPlayers: [ {name:"玩家1",color:0}, {name:"玩家2",color:1},
                   {name:"玩家3",color:2}, {name:"玩家4",color:3} ],
@@ -1276,18 +1307,18 @@ function makeQuestion(item, allowJudge){
 
 /* ---------- home ---------- */
 var THEME_OPTIONS = [
-  { id:"morandi", name:"莫兰迪", desc:"奶油灰 · 鼠尾草绿（默认）", colors:["#64765A","#87A9BA","#C9A86A","#EFE6DA"] },
-  { id:"blush", name:"雾粉奶油", desc:"雾粉 · 奶油 · 焦糖金", colors:["#C9A7A0","#6B4F4A","#E8D8CF","#B98A5E"] },
-  { id:"matcha", name:"抹茶燕麦", desc:"抹茶绿 · 燕麦 · 蜂蜜金", colors:["#7D8F69","#33402A","#E6E0C8","#C7A86B"] },
-  { id:"pearl", name:"雾蓝珍珠", desc:"雾蓝 · 珍珠白 · 香槟金", colors:["#7E97A8","#243746","#DCE6E8","#C9A86A"] },
-  { id:"wine", name:"酒红鎏金", desc:"深酒红 · 墨蓝夜 · 鎏金", colors:["#611412","#02121F","#A3936F","#D4B275"] },
-  { id:"teal", name:"青绿深海", desc:"孔雀青绿 · 深海蓝紫", colors:["#125E61","#13143B","#86919E","#D4B275"] },
-  { id:"olive", name:"橄榄玫瑰", desc:"橄榄棕 · 墨绿夜 · 干枯玫瑰", colors:["#594B29","#021F02","#A37E6F","#D4B275"] },
-  { id:"navy", name:"藏蓝灰紫", desc:"藏蓝 · 暖黑夜 · 灰紫", colors:["#123361","#1F1402","#98819E","#D4B275"] },
-  { id:"forest", name:"森绿夜紫", desc:"森林绿 · 夜紫 · 鼠尾草", colors:["#3D5231","#200D38","#8B9684","#D4B275"] },
-  { id:"wisteria", name:"紫藤夜幕", desc:"紫藤 · 夜幕紫 · 鎏金", colors:["#5B4A72","#1E1830","#B7A8C9","#D4B275"] },
-  { id:"caramel", name:"焦糖咖啡", desc:"焦糖 · 深烘咖啡 · 铜金", colors:["#8A5A3B","#2B1B12","#D9BE9C","#B7794C"] },
-  { id:"graphite", name:"石墨玫瑰", desc:"石墨灰 · 玫瑰灰 · 鎏金", colors:["#4A4A52","#1C1C22","#C4A3A8","#D4B275"] }
+  { id:"sunset", name:"海边落日", desc:"珊瑚橙 · 海蓝，晚霞落在海面上（默认）", colors:["#E76F51","#264653","#FDE8D7","#F4A261"] },
+  { id:"starry", name:"梵高星夜", desc:"深蓝夜空 · 金黄漩涡，星星在转", colors:["#1D3557","#FFC300","#8ECAE6","#0B132B"] },
+  { id:"monet", name:"莫奈睡莲", desc:"雾蓝绿 · 粉紫，池面浮着光", colors:["#5E8C7B","#E8A2BF","#DCEEE6","#7FB3D5"] },
+  { id:"sunflower", name:"向日葵田", desc:"金黄 · 赭石 · 橄榄绿，整片田在发光", colors:["#D9A441","#F4D35E","#FFF3D6","#6A994E"] },
+  { id:"maple", name:"秋日枫林", desc:"橙红 · 金 · 深棕，落叶铺满小路", colors:["#C7512C","#E9A13B","#FBE3D3","#4A2418"] },
+  { id:"lavender", name:"普罗旺斯薰衣草", desc:"紫色花海 · 麦金，风里有香气", colors:["#7B6DAD","#E9C46A","#E9E2F7","#352A52"] },
+  { id:"snowpeak", name:"雪山晨光", desc:"冰蓝 · 晨金 · 雪白，山尖先亮起来", colors:["#5B8DB8","#F2C572","#EAF4FB","#1E3A4C"] },
+  { id:"stream", name:"森林溪流", desc:"苔绿 · 溪蓝，林间水声潺潺", colors:["#3E7C4F","#4FA3A5","#DFF0E2","#A7C957"] },
+  { id:"desert", name:"沙漠驼铃", desc:"沙金 · 陶土红，驼队走过落日", colors:["#C98A3D","#E07A3F","#F7E8CF","#4A2E1B"] },
+  { id:"sakura", name:"樱花庭院", desc:"樱粉 · 嫩绿，花瓣落在石阶上", colors:["#D97FA6","#A8C686","#FDEAF2","#4A2A3A"] },
+  { id:"aurora", name:"极光之夜", desc:"墨绿夜空 · 极光青紫，光带在流动", colors:["#0F3D3E","#7CF2C8","#9D7BDE","#06181F"] },
+  { id:"wheat", name:"田园麦浪", desc:"麦金 · 天青，风吹过整片田野", colors:["#C9A227","#7FB3D5","#FBF3D9","#3D3A1E"] }
 ];
 function applyTheme(id){
   state.theme = id;
@@ -11131,7 +11162,7 @@ window.__parkRoom = { RoomClient:RoomClient, fakeBus:fakeBus,
 })();
 
 /* 主题颜色按钮 + 弹出面板：只管首页 UI 开关与当前主题标记，
-   切换本身仍走原 applyTheme（全站生效、刷新回莫兰迪，不记住选择）。 */
+   切换本身仍走原 applyTheme（全站生效、刷新回海边落日，不记住选择）。 */
 (function(){
   var btn = document.getElementById("themeOpenBtn");
   var mask = document.getElementById("themePanelMask");
@@ -11141,7 +11172,7 @@ window.__parkRoom = { RoomClient:RoomClient, fakeBus:fakeBus,
   var curDots = document.getElementById("themeCurDots");
 
   function currentTheme(){
-    var id = (window.state && state.theme) || document.documentElement.dataset.theme || "morandi";
+    var id = (window.state && state.theme) || document.documentElement.dataset.theme || "sunset";
     var list = window.THEME_OPTIONS || [];
     for(var i=0;i<list.length;i++) if(list[i].id === id) return list[i];
     return list[0] || { name:id, colors:[] };
@@ -11197,9 +11228,7 @@ window.__parkRoom = { RoomClient:RoomClient, fakeBus:fakeBus,
     sports:    ["race","balloon","guandan"],
     all:       ORDER.slice()
   };
-  /* 前六款卡片配图用参考图裁切图块（丛林/积木猫/火箭/数字/绘画/恐龙） */
-  var TILES = { balloon:"ref-tile-number", match:"ref-tile-block", spot:"ref-tile-dino",
-                memory:"ref-tile-color", race:"ref-tile-space", escape:"ref-tile-jungle" };
+  /* 前六款卡片配图用各游戏之前的写实场景图（卡片定义原图 img06–img11），不覆盖 */
   var curCat = "all";
   function cards(){ return Array.prototype.slice.call(document.querySelectorAll("#gameGrid .card")); }
   function tagCards(){
@@ -11208,11 +11237,6 @@ window.__parkRoom = { RoomClient:RoomClient, fakeBus:fakeBus,
       var id = ORDER[i] || "";
       var vis = show.indexOf(id) >= 0;
       if(card.style.display !== (vis ? "" : "none")) card.style.display = vis ? "" : "none";
-      var tile = TILES[id], img = card.querySelector(".card-scene img");
-      if(tile && img && img.getAttribute("src") !== "park-assets/" + tile + ".webp"){
-        delete img.dataset.b64;
-        img.setAttribute("src", "park-assets/" + tile + ".webp");
-      }
     });
   }
   function setCat(cat){
