@@ -75,7 +75,14 @@ const geo = await page.evaluate(() => {
     railBelowGames: rail[0].getBoundingClientRect().top >=
       document.querySelector('.candy-games').getBoundingClientRect().bottom - 1,
     railHeights: rail.map(c => Math.round(c.getBoundingClientRect().height)),
-    railNoImg: !document.querySelector('.candy-rail img'),
+    duck: (() => { const img = document.querySelector('.candy-card.reward .candy-reward-img');
+      const card = document.querySelector('.candy-card.reward').getBoundingClientRect();
+      const r = img.getBoundingClientRect(), b = document.querySelector('#candyRandom').getBoundingClientRect();
+      return { src: img.getAttribute('src'), natural: [img.naturalWidth, img.naturalHeight],
+        ratio: r.width / r.height, w: Math.round(r.width),
+        inside: r.left >= card.left && r.right <= card.right + 1 && r.top >= card.top && r.bottom <= card.bottom + 1,
+        btnInside: b.left >= card.left && b.right <= card.right + 1 && b.bottom <= card.bottom + 1,
+        noOverlap: r.right <= b.left + 1 || r.bottom <= b.top + 1 || b.right <= r.left + 1 }; })(),
     catsVisible: [...document.querySelectorAll('.candy-cat')].every(c => {
       const r = c.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1; }),
     navEqual: Math.max(...navBtns.map(r => r.width)) - Math.min(...navBtns.map(r => r.width)) <= 2 &&
@@ -90,8 +97,13 @@ const geo = await page.evaluate(() => {
 check('移动端游戏2列全宽', geo.cols === 2 && geo.cardW >= 150, JSON.stringify(geo));
 check('卡片图4/3完整显示', geo.sceneRatio > 1.28 && geo.sceneRatio < 1.39, String(geo.sceneRatio));
 check('标题一行按钮完整', geo.titlesOneLine && geo.btnsFit);
-check('三卡在游戏下方紧凑无裁切图', geo.railBelowGames && geo.railNoImg &&
-  geo.railHeights.every(h => h <= 150), JSON.stringify(geo.railHeights));
+check('三卡在游戏下方紧凑', geo.railBelowGames &&
+  geo.railHeights[0] <= 175 && geo.railHeights.slice(1).every(h => h <= 150),
+  JSON.stringify(geo.railHeights));
+check('随机奖励局双鸭图完整显示不裁切', (geo.duck.src === 'park-assets/ref-ducks.webp' || geo.duck.src.startsWith('blob:')) &&
+  geo.duck.natural[0] === 512 && geo.duck.natural[1] === 512 &&
+  geo.duck.ratio > 0.98 && geo.duck.ratio < 1.02 && geo.duck.w >= 110 &&
+  geo.duck.inside && geo.duck.btnInside && geo.duck.noOverlap, JSON.stringify(geo.duck));
 check('分类条六项全可见', geo.catsVisible);
 check('底栏四项等宽对齐', geo.navEqual);
 check('顶栏不堆叠', geo.topbarH <= 112, String(geo.topbarH));
@@ -110,6 +122,7 @@ await page.screenshot({ path: '/tmp/candy-mobile-rail.png' });
 /* 320 窄屏 + 网页/移动模式在手机上都不挤压 */
 for (const [w, mode] of [[320, null], [390, 'web'], [390, 'mobile']]) {
   const p = await newPage(w, 844);
+  await p.waitForFunction(() => document.querySelector('.candy-reward-img').naturalWidth > 0).catch(() => {});
   if (mode) { await p.click(`#modeSeg button[data-mode="${mode}"]`); await sleep(400); }
   const g = await p.evaluate(() => {
     const cards = [...document.querySelectorAll('#gameGrid .card')].filter(c => c.style.display !== 'none');
@@ -117,10 +130,15 @@ for (const [w, mode] of [[320, null], [390, 'web'], [390, 'mobile']]) {
       cardW: Math.round(cards[0].getBoundingClientRect().width),
       docW: document.documentElement.scrollWidth, vw: innerWidth,
       catsVisible: [...document.querySelectorAll('.candy-cat')].every(c => {
-        const r = c.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1; }) };
+        const r = c.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1; }),
+      duckFit: (() => { const img = document.querySelector('.candy-reward-img');
+        const card = document.querySelector('.candy-card.reward').getBoundingClientRect();
+        const r = img.getBoundingClientRect(), b = document.querySelector('#candyRandom').getBoundingClientRect();
+        return img.naturalWidth > 0 && r.left >= card.left && r.right <= card.right + 1 &&
+          b.right <= card.right + 1 && (b.right <= r.left + 1 || r.bottom <= b.top + 1); })() };
   });
   check(`${w}px${mode ? ' ' + mode + '模式' : ''} 2列无溢出`,
-    g.cols === 2 && g.cardW >= 120 && g.docW <= g.vw + 1 && g.catsVisible, JSON.stringify(g));
+    g.cols === 2 && g.cardW >= 120 && g.docW <= g.vw + 1 && g.catsVisible && g.duckFit, JSON.stringify(g));
   await p.context().close();
 }
 await page.evaluate(() => scrollTo(0, 0)); await sleep(300);
@@ -128,7 +146,22 @@ await page.screenshot({ path: '/tmp/candy-mobile.png' });
 const desk = await newPage(1280, 900);
 check('桌面无横向溢出', await desk.evaluate(() =>
   document.documentElement.scrollWidth <= window.innerWidth + 1));
+check('桌面双鸭图完整居中按钮不重叠', await desk.evaluate(() => {
+  const img = document.querySelector('.candy-reward-img');
+  const card = document.querySelector('.candy-card.reward').getBoundingClientRect();
+  const r = img.getBoundingClientRect(), b = document.querySelector('#candyRandom').getBoundingClientRect();
+  return img.naturalWidth === 512 && Math.abs(r.width / r.height - 1) < 0.02 && r.width >= 200 &&
+    r.left >= card.left && r.right <= card.right + 1 && r.bottom <= b.top + 1 &&
+    b.left >= card.left && b.right <= card.right + 1;
+}));
+await desk.evaluate(() => document.querySelector('.candy-rail').scrollIntoView({ block: 'center' }));
+await sleep(400);
+await desk.screenshot({ path: '/tmp/candy-desktop-rail.png' });
+await desk.evaluate(() => scrollTo(0, 0)); await sleep(300);
 await desk.screenshot({ path: '/tmp/candy-desktop.png' });
+await desk.click('#candyRandom'); await sleep(600);
+check('随机开局按钮可用', await desk.evaluate(() =>
+  !document.querySelector('#gameView').classList.contains('hidden')));
 check('无页面错误', errors.length === 0, errors.join(' | '));
 await browser.close();
 console.log(`candy-style: ${pass} passed, ${fail} failed`);

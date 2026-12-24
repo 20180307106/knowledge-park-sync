@@ -132,6 +132,10 @@ body{background:linear-gradient(180deg,#3db7f2 0,#7fd4f7 240px,#c9ecff 460px,#e9
 .candy-rail{display:flex;flex-direction:column;gap:14px;min-width:0}
 .candy-rail-emoji{display:block;font-size:52px;line-height:1.15;margin:2px auto 6px;
   filter:drop-shadow(0 6px 10px rgba(40,20,120,.35))}
+/* 随机奖励局双鸭图：原图方形完整显示不裁切，圆角图块居中 */
+.candy-reward-img{display:block;width:min(100%,224px);height:auto;aspect-ratio:1;object-fit:contain;
+  margin:4px auto 12px;border-radius:20px;border:3px solid rgba(255,255,255,.55);
+  box-shadow:0 10px 22px rgba(40,20,120,.35);background:#7ec8f7}
 .candy-rail .candy-card{text-align:center}
 .candy-rail .candy-card p{text-align:left}
 .candy-main .grid{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
@@ -205,6 +209,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
   .candy-rail .candy-bar{grid-column:1;margin:2px 0 4px}
   .candy-rail #candyStarNum{margin:0;font-size:13px}
   .candy-rail-emoji{grid-column:2;grid-row:1/span 4;margin:0;font-size:46px;text-align:center}
+  .candy-rail .candy-card.reward{grid-template-columns:minmax(0,1fr) 124px}
+  .candy-reward-img{grid-column:2;grid-row:1/span 4;width:100%;margin:0;border-radius:16px;border-width:2px}
   .modebar,.packbar,.themebar{padding:16px 14px;border-radius:24px}
   .modebar-head{flex-direction:column;align-items:stretch;gap:12px}
   .seg.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:0;width:100%;
@@ -229,6 +235,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
   .card .btn::before{width:21px;height:21px;font-size:10px}
   .candy-rail .candy-card{grid-template-columns:minmax(0,1fr) 50px;padding:13px 14px}
   .candy-rail-emoji{font-size:40px}
+  .candy-rail .candy-card.reward{grid-template-columns:minmax(0,1fr) 104px}
   .theme-open-btn .theme-cur .dots{display:none}
 }
 

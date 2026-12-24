@@ -235,7 +235,7 @@ _grid_new = """<div class="candy-main">
       <aside class="candy-rail">
         <div class="candy-card reward"><h3>🎁 随机奖励局</h3>
           <p>不知道玩哪款？点一下随机挑一款开局！</p>
-          <span class="candy-rail-emoji" aria-hidden="true">🎁</span>
+          <img class="candy-reward-img" src="park-assets/ref-ducks.webp" alt="两只戴蝴蝶结的白鸭子站在蓝天花丛前" width="512" height="512" />
           <button type="button" class="candy-btn" id="candyRandom">随机开局</button></div>
         <div class="candy-card progress"><h3>⭐ 星星进度</h3>
           <p>本次游玩累计，刷新重置。</p>
