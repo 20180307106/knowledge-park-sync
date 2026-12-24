@@ -1,5 +1,5 @@
 /* 主题颜色按钮 + 弹出面板：只管首页 UI 开关与当前主题标记，
-   切换本身仍走原 applyTheme（全站生效、刷新回莫兰迪，不记住选择）。 */
+   切换本身仍走原 applyTheme（全站生效、刷新回海边落日，不记住选择）。 */
 (function(){
   var btn = document.getElementById("themeOpenBtn");
   var mask = document.getElementById("themePanelMask");
@@ -9,7 +9,7 @@
   var curDots = document.getElementById("themeCurDots");
 
   function currentTheme(){
-    var id = (window.state && state.theme) || document.documentElement.dataset.theme || "morandi";
+    var id = (window.state && state.theme) || document.documentElement.dataset.theme || "sunset";
     var list = window.THEME_OPTIONS || [];
     for(var i=0;i<list.length;i++) if(list[i].id === id) return list[i];
     return list[0] || { name:id, colors:[] };

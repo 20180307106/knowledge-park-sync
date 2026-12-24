@@ -30,6 +30,13 @@ const page = await newPage(390, 844);
 check('参考图hero', await page.evaluate(() => !!document.querySelector('.candy-hero-img')));
 check('用户胶囊+顶栏图标', await page.evaluate(() => !!document.querySelector('.candy-avatar') && document.querySelectorAll('.candy-top-icons button').length === 3));
 check('十一款卡片', await page.evaluate(() => document.querySelectorAll('#gameGrid .card').length) === 11);
+check('前六卡为原写实场景图无参考图裁切残留', await page.evaluate(() => {
+  const imgs = [...document.querySelectorAll('#gameGrid .card .card-scene img')];
+  return window.GAMES.slice(0, 6).every((g, i) =>
+      g.img === `park-assets/img${String(i + 6).padStart(2, '0')}.webp`)
+    && imgs.slice(0, 6).every(i => i.naturalWidth > 0)
+    && !imgs.some(i => (i.getAttribute('src') || '').includes('ref-tile'));
+}));
 check('无角色名残留', await page.evaluate(() => !/绿团团|祖米/.test(document.body.innerText)));
 check('无角色图引用', await page.evaluate(() =>
   ![...document.images].some(i => /img0[0-5]\.webp/.test(i.getAttribute('src') || ''))));

@@ -11,9 +11,7 @@
     sports:    ["race","balloon","guandan"],
     all:       ORDER.slice()
   };
-  /* 前六款卡片配图用参考图裁切图块（丛林/积木猫/火箭/数字/绘画/恐龙） */
-  var TILES = { balloon:"ref-tile-number", match:"ref-tile-block", spot:"ref-tile-dino",
-                memory:"ref-tile-color", race:"ref-tile-space", escape:"ref-tile-jungle" };
+  /* 前六款卡片配图用各游戏之前的写实场景图（卡片定义原图 img06–img11），不覆盖 */
   var curCat = "all";
   function cards(){ return Array.prototype.slice.call(document.querySelectorAll("#gameGrid .card")); }
   function tagCards(){
@@ -22,11 +20,6 @@
       var id = ORDER[i] || "";
       var vis = show.indexOf(id) >= 0;
       if(card.style.display !== (vis ? "" : "none")) card.style.display = vis ? "" : "none";
-      var tile = TILES[id], img = card.querySelector(".card-scene img");
-      if(tile && img && img.getAttribute("src") !== "park-assets/" + tile + ".webp"){
-        delete img.dataset.b64;
-        img.setAttribute("src", "park-assets/" + tile + ".webp");
-      }
     });
   }
   function setCat(cat){

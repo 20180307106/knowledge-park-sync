@@ -37,8 +37,8 @@ check('主题按钮可见', await page.evaluate(() => {
   const b = document.querySelector('#themeOpenBtn');
   return !!b && b.offsetParent !== null && b.textContent.includes('主题颜色');
 }));
-check('按钮显示当前主题莫兰迪', await page.evaluate(() =>
-  document.querySelector('#themeCurName').textContent === '莫兰迪'));
+check('按钮显示当前主题海边落日', await page.evaluate(() =>
+  document.querySelector('#themeCurName').textContent === '海边落日'));
 check('面板默认收起、色卡不在首页展开', await page.evaluate(() =>
   document.querySelector('#themePanelMask').classList.contains('hidden') &&
   document.querySelector('#themeOpts').closest('#themePanelMask') !== null));
@@ -49,20 +49,38 @@ check('点击弹出面板', await page.evaluate(() =>
   document.querySelector('#themeOpenBtn').getAttribute('aria-expanded') === 'true'));
 check('面板十二套色卡', await page.evaluate(() =>
   document.querySelectorAll('#themeOpts .theme-opt').length) === 12);
+check('油画系列十二套无旧主题残留', await page.evaluate(() => {
+  const names = [...document.querySelectorAll('#themeOpts .theme-opt')].map(b => b.textContent);
+  const oil = ['海边落日','梵高星夜','莫奈睡莲','向日葵田','秋日枫林','普罗旺斯薰衣草','雪山晨光','森林溪流','沙漠驼铃','樱花庭院','极光之夜','田园麦浪'];
+  const old = ['莫兰迪','雾粉奶油','抹茶燕麦','雾蓝珍珠','酒红鎏金','青绿深海','橄榄玫瑰','藏蓝灰紫','森绿夜紫','紫藤夜幕','焦糖咖啡','石墨玫瑰'];
+  return oil.every(n => names.some(t => t.includes(n))) && !old.some(n => document.body.innerText.includes(n));
+}));
+check('逐套点选生效且框架变色', await page.evaluate(async () => {
+  const bgs = new Set();
+  for (const t of window.THEME_OPTIONS) {
+    window.applyTheme(t.id);
+    await new Promise(r => setTimeout(r, 60));
+    if (document.documentElement.dataset.theme !== t.id) return false;
+    bgs.add(getComputedStyle(document.body).backgroundImage + '|' +
+            getComputedStyle(document.documentElement).getPropertyValue('--bg'));
+  }
+  window.applyTheme('sunset');
+  return bgs.size >= 10;
+}));
 check('当前主题有选中标记', await page.evaluate(() =>
-  document.querySelector('#themeOpts .theme-opt.on')?.textContent.includes('莫兰迪')));
-/* 选酒红鎏金 */
+  document.querySelector('#themeOpts .theme-opt.on')?.textContent.includes('海边落日')));
+/* 选梵高星夜 */
 await page.evaluate(() => {
   [...document.querySelectorAll('#themeOpts .theme-opt')]
-    .find(b => b.textContent.includes('酒红鎏金')).click();
+    .find(b => b.textContent.includes('梵高星夜')).click();
 });
 await sleep(600);
 check('选主题立即全站生效', await page.evaluate(() =>
-  document.documentElement.dataset.theme === 'wine' && state.theme === 'wine'));
+  document.documentElement.dataset.theme === 'starry' && state.theme === 'starry'));
 check('选完面板自动收起', await page.evaluate(() =>
   document.querySelector('#themePanelMask').classList.contains('hidden')));
 check('按钮更新当前主题名', await page.evaluate(() =>
-  document.querySelector('#themeCurName').textContent === '酒红鎏金'));
+  document.querySelector('#themeCurName').textContent === '梵高星夜'));
 /* 遮罩关闭 */
 await page.click('#themeOpenBtn'); await sleep(200);
 await page.mouse.click(30, 30); await sleep(200);
@@ -73,11 +91,11 @@ await page.click('#themeOpenBtn'); await sleep(200);
 await page.click('#themePanelClose'); await sleep(200);
 check('关闭按钮关闭面板', await page.evaluate(() =>
   document.querySelector('#themePanelMask').classList.contains('hidden')));
-/* 刷新回莫兰迪（原有行为不变） */
+/* 刷新回海边落日（原有行为不变） */
 await page.reload(); await sleep(1500);
-check('刷新回莫兰迪', await page.evaluate(() =>
-  document.querySelector('#themeCurName').textContent === '莫兰迪' &&
-  (document.documentElement.dataset.theme || 'morandi') === 'morandi'));
+check('刷新回海边落日', await page.evaluate(() =>
+  document.querySelector('#themeCurName').textContent === '海边落日' &&
+  (document.documentElement.dataset.theme || 'sunset') === 'sunset'));
 
 /* 移动端 */
 const m = await newPage(390, 844);
@@ -91,10 +109,10 @@ check('移动端色卡可点区域足够', await m.evaluate(() =>
   [...document.querySelectorAll('#themeOpts .theme-opt')].every(b => b.getBoundingClientRect().height >= 48)));
 await m.evaluate(() => {
   [...document.querySelectorAll('#themeOpts .theme-opt')]
-    .find(b => b.textContent.includes('抹茶燕麦')).click();
+    .find(b => b.textContent.includes('莫奈睡莲')).click();
 });
 await sleep(600);
-check('移动端选主题生效', await m.evaluate(() => document.documentElement.dataset.theme === 'matcha'));
+check('移动端选主题生效', await m.evaluate(() => document.documentElement.dataset.theme === 'monet'));
 
 check('无页面错误', errors.length === 0, errors.join(' | '));
 console.log(`theme-panel: ${pass} pass, ${fail} fail`);

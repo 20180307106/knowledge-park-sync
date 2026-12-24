@@ -138,6 +138,9 @@ body{background:linear-gradient(180deg,#3db7f2 0,#7fd4f7 240px,#c9ecff 460px,#e9
 .candy-main .card{min-width:0}
 .candy-main .card-scene{height:auto;aspect-ratio:4/3;padding:0}
 .candy-main .card-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+/* 气球射击/知识消消乐主体靠右，4:3 裁切时偏右保主体完整 */
+.candy-main .grid .card:nth-child(1) .card-scene img,
+.candy-main .grid .card:nth-child(2) .card-scene img{object-position:72% center}
 .candy-main .card .who{display:none}
 .candy-main .card-body{padding:10px 10px 14px;text-align:center}
 .candy-main .card-body h3{font-size:16px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -227,4 +230,33 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
   .candy-rail .candy-card{grid-template-columns:minmax(0,1fr) 50px;padding:13px 14px}
   .candy-rail-emoji{font-size:40px}
   .theme-open-btn .theme-cur .dots{display:none}
+}
+
+/* 油画风景主题驱动框架：背景/顶栏/卡片区/底栏随主题变色，横幅与卡图不改色 */
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 42%,var(--bg)) 0,var(--bg) 340px,color-mix(in srgb,var(--core-3) 55%,var(--bg)) 760px,var(--bg) 100%);
+  background-attachment:fixed}
+.topbar{background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.brand,.modebar h2,.packbar h2,.card-body h3,.candy-games-head h2,.game-head h2,
+.candy-user-txt b,.candy-hero-foot .bubble{color:var(--text)}
+.candy-user,.candy-top-icons button,.candy-cats,.candy-hero-foot .bubble{background:var(--surface)}
+.candy-hero-foot{background:linear-gradient(180deg,color-mix(in srgb,var(--core-3) 70%,var(--surface)),var(--surface))}
+.candy-games{background:color-mix(in srgb,var(--surface) 72%,transparent)}
+.modebar,.packbar,.themebar,.panel{background:color-mix(in srgb,var(--surface) 94%,transparent)}
+.card{background:var(--surface)}
+.chip{border-color:var(--border);background:var(--surface2);color:var(--text)}
+.chip.on{background:linear-gradient(90deg,var(--core-1),var(--violet));color:#fff}
+.seg{background:color-mix(in srgb,var(--surface) 90%,transparent);border-color:var(--border)}
+.seg button{color:var(--text)}
+.seg button.on{background:linear-gradient(90deg,var(--core-1),var(--violet));color:#fff}
+.candy-cat{color:var(--dim)}
+.candy-cat.on{color:var(--core-1)}
+.candy-seeall{background:linear-gradient(90deg,var(--core-1),var(--violet))}
+.candy-sub{background:linear-gradient(90deg,var(--core-1),var(--violet))}
+.candy-nav{background:linear-gradient(90deg,var(--core-2),var(--violet))}
+.candy-nav button{color:color-mix(in srgb,var(--core-3) 80%,#fff)}
+.theme-open-btn{border-color:var(--core-4);background:var(--camel-soft);color:var(--text)}
+.foot-note{color:var(--dim)}
+@media (max-width:720px){
+  .seg.big button{background:var(--surface2);border-color:var(--border);color:var(--text)}
+  .seg.big button.on{background:linear-gradient(90deg,var(--core-1),var(--violet));color:#fff}
 }

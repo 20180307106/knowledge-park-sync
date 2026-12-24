@@ -90,22 +90,97 @@ _theme_old = """    <div class="themebar">
 _theme_new = """    <div class="themebar">
       <button type="button" class="theme-open-btn" id="themeOpenBtn" aria-haspopup="dialog" aria-expanded="false">
         <span>🎨 主题颜色</span>
-        <span class="theme-cur"><span class="dots" id="themeCurDots" aria-hidden="true"></span><span id="themeCurName">莫兰迪</span></span>
+        <span class="theme-cur"><span class="dots" id="themeCurDots" aria-hidden="true"></span><span id="themeCurName">海边落日</span></span>
         <span class="theme-arrow" aria-hidden="true">›</span>
       </button>
-      <p class="sub">十二套和正式版一样的配色：浅色四套、深色八套鎏金。点按钮打开面板选颜色，立即换全园（刷新页面会回到莫兰迪）。</p>
+      <p class="sub">油画风景系列 · 十二套。点按钮打开面板选颜色，立即换全园（刷新页面会回到海边落日）。</p>
     </div>
     <div class="theme-panel-mask hidden" id="themePanelMask">
       <div class="theme-panel" role="dialog" aria-modal="true" aria-label="主题颜色设置">
         <div class="theme-panel-head"><h2>🎨 主题颜色</h2>
           <button type="button" class="theme-panel-close" id="themePanelClose" aria-label="关闭主题颜色面板">✕</button></div>
-        <p class="sub">浅色四套、深色八套鎏金，点选立即换全园颜色（刷新页面会回到莫兰迪）。</p>
+        <p class="sub">油画风景系列 · 十二套，点选立即换全园颜色（刷新页面会回到海边落日）。</p>
         <div class="theme-opts" id="themeOpts"></div>
       </div>
     </div>"""
 assert html.count(_theme_old) == 1, f"主题区锚点不唯一({html.count(_theme_old)})"
 html = html.replace(_theme_old, _theme_new)
 print("theme panel patch ok")
+
+# 2.15) 主题全部清空换油画风景系列十二套（旧十二套不保留）
+# 核心四色语义同原体系：core-1 主色 / core-2 深色文字或夜底 / core-3 浅底或雾色 / core-4 强调
+_OIL_LIGHT = [
+    ("sunset",    "#E76F51", "#264653", "#FDE8D7", "#F4A261", "#D95D43", "#B23A2E", "#2E7D5B", "#3A86A8", "#7B6DAD", "#D96C47"),
+    ("monet",     "#5E8C7B", "#234236", "#DCEEE6", "#E8A2BF", "#D67BA8", "#B85450", "#4E7C59", "#7FB3D5", "#9B7EDE", "#C98A5E"),
+    ("sunflower", "#D9A441", "#4A3520", "#FFF3D6", "#E9B949", "#D96C4A", "#BC4749", "#6A994E", "#5DA9C5", "#8E6BA8", "#B5651D"),
+    ("maple",     "#C7512C", "#4A2418", "#FBE3D3", "#E9A13B", "#C7512C", "#A93226", "#6B8E4E", "#7FA8B8", "#8A5A7D", "#A44A24"),
+    ("lavender",  "#7B6DAD", "#352A52", "#E9E2F7", "#E9C46A", "#C77DAB", "#B85450", "#5E8C61", "#8ECAE6", "#7B6DAD", "#C98A5E"),
+    ("snowpeak",  "#5B8DB8", "#1E3A4C", "#EAF4FB", "#F2C572", "#D98A9E", "#B85450", "#4E8577", "#7FC8E8", "#7D8CC4", "#C98A5E"),
+    ("stream",    "#3E7C4F", "#17301F", "#DFF0E2", "#A7C957", "#C97B63", "#B23A48", "#2E7D4F", "#4FA3A5", "#6D8EA0", "#A9713F"),
+    ("desert",    "#C98A3D", "#4A2E1B", "#F7E8CF", "#E07A3F", "#C96F4A", "#A93226", "#7A8B3D", "#7FB3C8", "#9C6B8A", "#B5651D"),
+    ("sakura",    "#D97FA6", "#4A2A3A", "#FDEAF2", "#A8C686", "#D97FA6", "#C0395A", "#5E9367", "#8ECAE6", "#B583B8", "#C98A7D"),
+    ("wheat",     "#C9A227", "#3D3A1E", "#FBF3D9", "#7FB3D5", "#D98A6A", "#BC4749", "#6A994E", "#6EC1E4", "#8E7CC3", "#B98A3D"),
+]
+_OIL_DARK = [
+    ("starry",    "#1D3557", "#0B132B", "#8ECAE6", "#FFC300", "#EF7AA0", "#FF7A7A", "#7FB069", "#48CAE4", "#9D7BDE", "#F77F00"),
+    ("aurora",    "#0F3D3E", "#06181F", "#9AD1C8", "#7CF2C8", "#EF7AA0", "#FF7A7A", "#6EE7A8", "#48CAE4", "#9D7BDE", "#E0A458"),
+]
+def _oil_core(t):
+    return (f':root[data-theme="{t[0]}"]{{--core-1:{t[1]};--core-2:{t[2]};--core-3:{t[3]};--core-4:{t[4]};\n'
+            f'  --rose:{t[5]};--bad:{t[6]};--good:{t[7]};--sky:{t[8]};--violet:{t[9]};--terra:{t[10]}}}')
+# 默认 :root = 海边落日（明亮款，搭参考图横幅）
+html, _n = re.subn(r':root\{\n  /\* 莫兰迪.*?\n\}\n', """:root{
+  /* 油画风景系列默认：海边落日——珊瑚橙、海蓝、桃子奶油 */
+  color-scheme:light;
+  --core-1:#E76F51; --core-2:#264653; --core-3:#FDE8D7; --core-4:#F4A261;
+  --bg:#FBE3D3; --surface:#FFF8F0; --surface2:#FDE8D7; --text:#264653; --dim:#6B7A72;
+  --border:#F0C9AE; --sage:#C75B39; --sage-deep:#A84A2E; --on-sage:#FFF8F0;
+  --sky:#3A86A8; --sky-soft:#CDE6EF; --rose:#D95D43; --rose-soft:#F6CFC2; --on-rose:#FFF3EE;
+  --violet:#7B6DAD; --violet-soft:#DDD5EF; --camel:#F4A261; --camel-soft:#FBE0C4;
+  --terra:#D96C47; --good:#2E7D5B; --bad:#B23A2E; --shadow:0 10px 28px rgba(180,90,50,.16);
+  --radius:18px;
+  --hero-bg:linear-gradient(180deg,#F6B17A 0%,#FBD9B8 55%,#FDE8D7 100%);
+  --hero-text:#264653; --hero-dim:#5A6B62;
+  --sky-grad:linear-gradient(180deg,#8ECAE6,#FDE8D7 78%);
+  --track-grad:linear-gradient(180deg,#CDE6EF 0 34%,#8A7A68 34% 100%);
+  --glow-1:rgba(231,111,81,.28); --glow-2:rgba(244,162,97,.26);
+}
+""", html, count=1, flags=re.S)
+assert _n == 1, "默认主题块锚点未找到"
+# 浅色核心色 + 浅色派生选择器（派生公式保留）
+_light_css = ("/* 油画风景浅色十套 */\n" + "\n".join(_oil_core(t) for t in _OIL_LIGHT) + "\n"
+              + ",".join(f':root[data-theme="{t[0]}"]' for t in _OIL_LIGHT) + "{")
+html, _n = re.subn(r'/\* 浅色三套.*?:root\[data-theme="blush"\],:root\[data-theme="matcha"\],:root\[data-theme="pearl"\]\{', _light_css, html, count=1, flags=re.S)
+assert _n == 1, "浅色主题块锚点未找到"
+_dark_css = ("/* 油画风景深色两套：星夜 / 极光 */\n" + "\n".join(_oil_core(t) for t in _OIL_DARK) + "\n"
+             + ",".join(f':root[data-theme="{t[0]}"]' for t in _OIL_DARK) + "{")
+html, _n = re.subn(r'/\* 深色八套.*?:root\[data-theme="caramel"\],:root\[data-theme="graphite"\]\{', _dark_css, html, count=1, flags=re.S)
+assert _n == 1, "深色主题块锚点未找到"
+html = html.replace(':root[data-theme="caramel"]{--sage-deep:#d9a06b}\n', "")
+# THEME_OPTIONS 换油画系列（色点+名称+一句话意境）
+_OIL_OPTS = """var THEME_OPTIONS = [
+  { id:"sunset", name:"海边落日", desc:"珊瑚橙 · 海蓝，晚霞落在海面上（默认）", colors:["#E76F51","#264653","#FDE8D7","#F4A261"] },
+  { id:"starry", name:"梵高星夜", desc:"深蓝夜空 · 金黄漩涡，星星在转", colors:["#1D3557","#FFC300","#8ECAE6","#0B132B"] },
+  { id:"monet", name:"莫奈睡莲", desc:"雾蓝绿 · 粉紫，池面浮着光", colors:["#5E8C7B","#E8A2BF","#DCEEE6","#7FB3D5"] },
+  { id:"sunflower", name:"向日葵田", desc:"金黄 · 赭石 · 橄榄绿，整片田在发光", colors:["#D9A441","#F4D35E","#FFF3D6","#6A994E"] },
+  { id:"maple", name:"秋日枫林", desc:"橙红 · 金 · 深棕，落叶铺满小路", colors:["#C7512C","#E9A13B","#FBE3D3","#4A2418"] },
+  { id:"lavender", name:"普罗旺斯薰衣草", desc:"紫色花海 · 麦金，风里有香气", colors:["#7B6DAD","#E9C46A","#E9E2F7","#352A52"] },
+  { id:"snowpeak", name:"雪山晨光", desc:"冰蓝 · 晨金 · 雪白，山尖先亮起来", colors:["#5B8DB8","#F2C572","#EAF4FB","#1E3A4C"] },
+  { id:"stream", name:"森林溪流", desc:"苔绿 · 溪蓝，林间水声潺潺", colors:["#3E7C4F","#4FA3A5","#DFF0E2","#A7C957"] },
+  { id:"desert", name:"沙漠驼铃", desc:"沙金 · 陶土红，驼队走过落日", colors:["#C98A3D","#E07A3F","#F7E8CF","#4A2E1B"] },
+  { id:"sakura", name:"樱花庭院", desc:"樱粉 · 嫩绿，花瓣落在石阶上", colors:["#D97FA6","#A8C686","#FDEAF2","#4A2A3A"] },
+  { id:"aurora", name:"极光之夜", desc:"墨绿夜空 · 极光青紫，光带在流动", colors:["#0F3D3E","#7CF2C8","#9D7BDE","#06181F"] },
+  { id:"wheat", name:"田园麦浪", desc:"麦金 · 天青，风吹过整片田野", colors:["#C9A227","#7FB3D5","#FBF3D9","#3D3A1E"] }
+];"""
+html, _n = re.subn(r'var THEME_OPTIONS = \[.*?\n\];', _OIL_OPTS, html, count=1, flags=re.S)
+assert _n == 1, "THEME_OPTIONS 锚点未找到"
+assert 'theme: "morandi"' in html
+html = html.replace('theme: "morandi"', 'theme: "sunset"')
+for _old_name in ("雾粉奶油", "抹茶燕麦", "雾蓝珍珠", "酒红鎏金", "青绿深海",
+                  "橄榄玫瑰", "藏蓝灰紫", "森绿夜紫", "紫藤夜幕", "焦糖咖啡", "石墨玫瑰"):
+    assert _old_name not in html, f"旧主题残留 {_old_name}"
+assert '"morandi"' not in html and 'data-theme="wine"' not in html
+print("oil painting themes patch ok")
 
 # 2.2) 糖果风展示层（参考图同款风格）+ 移除绿团团/祖米/管理员人物形象
 # hero 换成蓝天大标题版式（保留 #heroBubble 引导气泡），角色图函数换通用图标，
