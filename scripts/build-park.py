@@ -461,6 +461,50 @@ gd_patch(
     "  var item = drawFreshItems(gameId, 1)[0];\n  var q = makeQuestion(item);",
     "  var item = drawFreshItems(gameId, 1)[0];\n  var q = makeChoiceQuestion(item); /* 牌局彩蛋全部选择题 */")
 print("card choice-only patch ok")
+# 牌型三段式特效 + 嘲讽道具（单人/同屏/邀请码本地特效，与游客版一致）
+gd_patch(
+    "  function seatBox(idx){\n    var s = seats[idx];\n    var rel = idx===(viewer+2)%4 ? \"对家\" : idx===(viewer+1)%4 ? \"下家\" : \"上家\";\n    var teamTag = teamOf(idx)===teamOf(viewer)",
+    "  function gdFxMount(){ if(window.ParkGdFx) ParkGdFx.mountTaunt({"
+    " rootEl:panel,"
+    " getState:function(){ return { mySeat:viewer, finished:finished.slice(),"
+    " active:!over && !roundOver && (!mp || seats[current].human) }; },"
+    " onThrow:null }); }\n"
+    "  function gdFxPlay(seatIdx, combo){ if(window.ParkGdFx)"
+    " ParkGdFx.playCombo({ combo:combo, actor:seatIdx,"
+    " finished:finished.slice(),"
+    " isFinished:function(s){ return finished.indexOf(s)>=0; } }); }\n"
+    "  function seatBox(idx){\n    var s = seats[idx];\n    var rel = idx===(viewer+2)%4 ? \"对家\" : idx===(viewer+1)%4 ? \"下家\" : \"上家\";\n    var teamTag = teamOf(idx)===teamOf(viewer)")
+gd_patch(
+    "    return '<div class=\"seat-box' + (current===idx && !over ? \" now\" : \"\") + '\">'"
+    "\n      + '<div class=\"s-name\">' + avatar + esc(s.name)"
+    "\n      + ' <span class=\"s-tag\">' + rel + \"</span>\" + teamTag + \"</div>\"",
+    "    return '<div data-gd-seat=\"' + idx + '\" class=\"seat-box'"
+    " + (current===idx && !over ? \" now\" : \"\") + '\">'"
+    "\n      + '<div class=\"s-name\">' + avatar + esc(s.name)"
+    "\n      + ' <span class=\"s-tag\">' + rel + \"</span>\" + teamTag + \"</div>\"")
+gd_patch(
+    """        + ' 领出，想出什么牌型都可以</div><div class="tc-cards"><span class="pcard back sm"></span></div>';
+    }
+    return hud + board + '<div class="felt"><div class="seat-row">'
+      + seatBox((viewer+1)%4) + seatBox((viewer+2)%4) + seatBox((viewer+3)%4)
+      + '</div><div class="table-center">' + center + "</div></div>";""",
+    """        + ' 领出，想出什么牌型都可以</div><div class="tc-cards"><span class="pcard back sm"></span></div>';
+    }
+    gdFxMount();
+    return hud + board + '<div class="felt"><div class="seat-row">'
+      + seatBox((viewer+1)%4) + seatBox((viewer+2)%4) + seatBox((viewer+3)%4)
+      + '</div><div class="table-center">' + center + "</div></div>"
+      + '<div data-gd-seat="' + viewer + '" class="gd-self-seat">'
+      + esc(seats[viewer].name) + (mp ? "" : "（我）") + " · 还剩 <b>"
+      + hands[viewer].length + "</b> 张"
+      + (finished.indexOf(viewer)>=0 ? " · 已出完" : "") + "</div>";""")
+gd_patch(
+    """    revealedFor = -1;
+    if(placements()){ renderTable(); later(settleRound, 1000); return; }""",
+    """    gdFxPlay(seatIdx, combo); /* 三段式特效，已出完免疫 */
+    revealedFor = -1;
+    if(placements()){ renderTable(); later(settleRound, 1000); return; }""")
+print("guandan fx patch ok")
 print("guandan balanced patch ok")
 print("guandan quiz patch ok")
 print("guandan single patch ok")
@@ -469,6 +513,7 @@ print("guandan single patch ok")
 css = open(os.path.join(ROOT, "park-src/room.css"), encoding="utf-8").read()
 css += "\n" + open(os.path.join(ROOT, "park-src/theme-panel.css"), encoding="utf-8").read()
 css += "\n" + open(os.path.join(ROOT, "park-src/candy.css"), encoding="utf-8").read()
+css += "\n" + open(os.path.join(ROOT, "park-src/gd-fx.css"), encoding="utf-8").read()
 html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
 _b64_handler = ("<script>document.addEventListener('error',function(e){var t=e.target;"
     "if(t&&t.tagName==='IMG'&&/\\.webp$/.test(t.getAttribute('src')||'')&&!t.dataset.b64){"
@@ -486,7 +531,7 @@ key = re.search(r"SUPABASE_ANON_KEY\s*=\s*'([^']+)'", config).group(1)
 assert "YOUR-" not in url and "YOUR-" not in key, "Supabase 配置还是占位符"
 room_js = open(os.path.join(ROOT, "park-src/room.js"), encoding="utf-8").read()
 table_js = ""
-for name in ("celebrate.js", "table-guandan-uno.js", "table-mahjong-werewolf.js"):
+for name in ("celebrate.js", "gd-fx.js", "table-guandan-uno.js", "table-mahjong-werewolf.js"):
     tp = os.path.join(ROOT, "park-src", name)
     if os.path.exists(tp):
         table_js += open(tp, encoding="utf-8").read() + "\n"

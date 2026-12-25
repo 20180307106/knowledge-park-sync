@@ -400,6 +400,9 @@ root.ParkTable.guandan = function(rawCtx){
       finished.push(seat);
       lastActions[seat] = { kind: "done", place: finished.length };
     }
+    /* 牌型三段式特效（纯表现层）：各端本地按同一出牌事件触发，
+       已出完玩家免疫；重连重演时房间层抑制，不重复播放 */
+    if(ctx.cfg.onPlayFx) ctx.cfg.onPlayFx(seat, combo, finished.slice());
     if(placements()){ settleRound(); return; }
     current = nextActive(seat);
     if(lastPlay && current === lastPlay.seat){ lastPlay = null; passes = 0; }
@@ -544,6 +547,10 @@ root.ParkTable.guandan = function(rawCtx){
                count: quizCount[current], counts: quizCount.slice() };
     },
     /* 本局答题进度（界面/验证用）：每人已答道数与触发排期 */
+    /* 特效层状态（嘲讽目标过滤/已出完免疫用） */
+    fxState: function(){
+      return { finished: finished.slice(), phase: phase, over: over };
+    },
     quizState: function(){
       return { rule: quizRule, counts: quizCount.slice(),
                turns: quizTurnNo.slice(),
@@ -682,7 +689,7 @@ root.ParkTable.guandan = function(rawCtx){
         else if(act && act.kind === "done")
           playHtml = '<b>' + PLACE_NAME[act.place] + (act.place === 1 ? " 🏆" : "") + "</b>";
         var now = !over && current === idx;
-        return '<div style="flex:1;min-width:0;' + BOX
+        return '<div data-gd-seat="' + idx + '" style="flex:1;min-width:0;' + BOX
           + (now ? "outline:2px solid var(--sage,#5f7d5a);" : "") + '">'
           + '<div style="font-weight:700;white-space:nowrap;overflow:hidden;'
           + 'text-overflow:ellipsis;">' + escFn(seats[idx].name)
@@ -886,7 +893,9 @@ root.ParkTable.guandan = function(rawCtx){
       html += '<div style="' + BOX + 'margin-bottom:8px;">' + center + "</div>";
 
       /* 我的手牌（只显示自己的；他人只在座位框显示张数） */
-      html += '<div style="font-weight:700;margin-bottom:4px;">'
+      html += '<div data-gd-seat="' + mySeat + '" style="font-weight:700;'
+        + 'margin-bottom:4px;padding:6px 10px;border-radius:12px;'
+        + 'background:var(--surface,#fff);border:1px solid var(--border,#ddd);">'
         + escFn(seats[mySeat].name) + "（我）· 还剩 " + hands[mySeat].length
         + " 张 · " + seatTag((mySeat + 2) % 4, mySeat, true) + "是 "
         + escFn(seats[(mySeat + 2) % 4].name) + "</div>";
@@ -987,6 +996,19 @@ root.ParkTable.guandan = function(rawCtx){
         + "</details>";
 
       el.innerHTML = html;
+      /* 右侧嘲讽道具面板（自己头游观战也可扔；已出完免疫） */
+      if(root.ParkGdFx && mySeat >= 0 && el.querySelector){
+        root.ParkGdFx.mountTaunt({
+          rootEl: el,
+          getState: function(){
+            return { mySeat: mySeat, finished: finished.slice(),
+                     active: !over && phase === "play" };
+          },
+          onThrow: function(item, targets){
+            if(ctx.cfg.onTaunt) ctx.cfg.onTaunt(item, targets);
+          }
+        });
+      }
       if(!el.querySelectorAll) return;
       function rerender(){ if(lastEl) engine.render(lastEl, lastSend); }
       Array.prototype.forEach.call(el.querySelectorAll("[data-gd-quiz]"),

@@ -1,0 +1,220 @@
+/* 掼蛋牌型三段式特效 + 命中后遗症 + 右侧嘲讽道具（联机版，与游客版一致） */
+.gdfx-layer{position:fixed;inset:0;z-index:9990;pointer-events:none;overflow:hidden}
+.gdfx-central{position:fixed;z-index:9992;pointer-events:none;transform:translate(-50%,-50%);
+  text-align:center;will-change:transform,opacity}
+.gdfx-central .gdfx-big{display:block;line-height:1;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35));
+  animation:gdfx-pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.gdfx-central .gdfx-label{display:inline-block;margin-top:6px;padding:4px 16px;border-radius:999px;
+  background:rgba(20,16,12,.82);color:#fff;font-weight:900;letter-spacing:.04em;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+.gdfx-central.burst .gdfx-big{animation:gdfx-burst .28s ease-out both}
+.gdfx-ring{position:fixed;z-index:9991;pointer-events:none;border-radius:50%;
+  transform:translate(-50%,-50%);animation:gdfx-ring .55s ease-out both}
+.gdfx-flash{position:fixed;inset:0;z-index:9989;pointer-events:none;background:#fff;
+  animation:gdfx-flash .35s ease-out both}
+.gdfx-particle{position:fixed;z-index:9992;pointer-events:none;line-height:1;
+  transform:translate(-50%,-50%);animation:gdfx-particle .7s ease-out both}
+@keyframes gdfx-pop{0%{transform:scale(.2) rotate(-14deg);opacity:0}
+  60%{transform:scale(1.18) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes gdfx-burst{0%{transform:scale(1);opacity:1}
+  55%{transform:scale(1.55);opacity:1}100%{transform:scale(2.1);opacity:0}}
+@keyframes gdfx-ring{0%{width:30px;height:30px;opacity:.95}
+  100%{width:340px;height:340px;opacity:0}}
+@keyframes gdfx-flash{0%{opacity:.75}100%{opacity:0}}
+@keyframes gdfx-particle{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot));opacity:0}}
+.gdfx-fly{position:fixed;z-index:9993;pointer-events:none;line-height:1;
+  transform:translate(-50%,-50%);will-change:transform;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.gdfx-hitburst{position:fixed;z-index:9993;pointer-events:none;line-height:1;
+  transform:translate(-50%,-50%);animation:gdfx-hitburst .45s ease-out both}
+@keyframes gdfx-hitburst{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(1.9);opacity:0}}
+[data-gd-seat].gdfx-shake{animation:gdfx-shake .45s ease-in-out}
+@keyframes gdfx-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-1deg)}
+  40%{transform:translateX(5px) rotate(1deg)}60%{transform:translateX(-4px)}
+  80%{transform:translateX(3px)}}
+[data-gd-seat].gdfx-aim{outline:3px solid #f59e0b!important;outline-offset:2px;cursor:pointer;
+  animation:gdfx-aim .8s ease-in-out infinite}
+@keyframes gdfx-aim{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}
+  50%{box-shadow:0 0 0 9px rgba(245,158,11,0)}}
+/* 命中后遗症：固定覆盖层贴合座位卡，约 2 秒淡出；不遮名字/张数 */
+.gdfx-after{position:fixed;z-index:9991;pointer-events:none;border-radius:14px;overflow:visible;
+  animation:gdfx-after-in .18s ease-out both;transition:opacity .35s ease}
+.gdfx-after.out{opacity:0}
+@keyframes gdfx-after-in{0%{opacity:0}100%{opacity:1}}
+.gdfx-after .gdfx-after-emoji{position:absolute;top:-16px;right:2px;font-size:26px;line-height:1;
+  animation:gdfx-dizzy 1s linear infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+@keyframes gdfx-dizzy{0%{transform:rotate(0) translateY(0)}50%{transform:rotate(16deg) translateY(-3px)}
+  100%{transform:rotate(0) translateY(0)}}
+.gdfx-after .gdfx-bubble{position:absolute;top:-30px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  background:#fff;color:#333;border:2px solid rgba(0,0,0,.18);border-radius:999px;
+  padding:1px 10px;font-size:12px;font-weight:800;white-space:nowrap;
+  box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.gdfx-after .gdfx-smoke{position:absolute;bottom:70%;font-size:20px;opacity:.85;
+  animation:gdfx-smoke 1.6s ease-out infinite}
+@keyframes gdfx-smoke{0%{transform:translateY(8px) scale(.7);opacity:.9}
+  100%{transform:translateY(-30px) scale(1.35);opacity:0}}
+.gdfx-after-bomb{background:
+  radial-gradient(circle at 18% 30%,rgba(25,20,16,.62) 0 16%,transparent 30%),
+  radial-gradient(circle at 78% 22%,rgba(25,20,16,.55) 0 13%,transparent 27%),
+  radial-gradient(circle at 55% 78%,rgba(40,30,22,.5) 0 15%,transparent 30%),
+  radial-gradient(circle at 88% 82%,rgba(25,20,16,.45) 0 10%,transparent 22%),
+  linear-gradient(rgba(45,38,32,.34),rgba(45,38,32,.34));
+  box-shadow:inset 0 0 0 3px rgba(30,24,20,.45),inset 0 0 26px rgba(0,0,0,.5)}
+.gdfx-after-bomb.tier5{background:
+  radial-gradient(circle at 18% 30%,rgba(20,14,30,.68) 0 17%,transparent 31%),
+  radial-gradient(circle at 78% 22%,rgba(60,30,110,.5) 0 14%,transparent 28%),
+  radial-gradient(circle at 55% 78%,rgba(20,14,30,.6) 0 16%,transparent 31%),
+  linear-gradient(rgba(48,34,66,.4),rgba(48,34,66,.4));
+  box-shadow:inset 0 0 0 3px rgba(80,50,160,.55),inset 0 0 30px rgba(0,0,0,.55)}
+.gdfx-after-bomb.tier6,.gdfx-after-bomb.tier7,.gdfx-after-bomb.tierflush,.gdfx-after-bomb.tierkings{background:
+  radial-gradient(circle at 15% 28%,rgba(15,10,8,.78) 0 19%,transparent 34%),
+  radial-gradient(circle at 80% 20%,rgba(15,10,8,.7) 0 16%,transparent 30%),
+  radial-gradient(circle at 50% 80%,rgba(60,25,10,.66) 0 18%,transparent 34%),
+  radial-gradient(circle at 90% 85%,rgba(255,150,40,.35) 0 8%,transparent 18%),
+  linear-gradient(rgba(40,26,18,.46),rgba(40,26,18,.46));
+  box-shadow:inset 0 0 0 3px rgba(20,14,10,.6),inset 0 0 36px rgba(0,0,0,.65)}
+.gdfx-after-steel{background:
+  radial-gradient(circle at 12% 16%,rgba(90,110,135,.85) 0 5px,transparent 7px),
+  radial-gradient(circle at 88% 16%,rgba(90,110,135,.85) 0 5px,transparent 7px),
+  radial-gradient(circle at 12% 84%,rgba(90,110,135,.85) 0 5px,transparent 7px),
+  radial-gradient(circle at 88% 84%,rgba(90,110,135,.85) 0 5px,transparent 7px),
+  linear-gradient(135deg,rgba(150,175,205,.42),rgba(90,110,140,.3) 55%,rgba(170,195,225,.4));
+  box-shadow:inset 0 0 0 3px rgba(100,125,160,.65),inset 0 0 20px rgba(70,90,120,.45)}
+.gdfx-after-wood{background:
+  repeating-linear-gradient(93deg,rgba(150,100,55,.34) 0 9px,rgba(185,135,80,.26) 9px 18px),
+  linear-gradient(rgba(160,110,60,.22),rgba(160,110,60,.22));
+  box-shadow:inset 0 0 0 3px rgba(140,95,50,.55)}
+.gdfx-after-straight{background:linear-gradient(120deg,rgba(239,68,68,.3),rgba(245,158,11,.3),
+  rgba(34,197,94,.3),rgba(59,130,246,.3),rgba(168,85,247,.3));
+  box-shadow:inset 0 0 0 3px rgba(150,110,220,.5)}
+.gdfx-after-fullhouse{background:radial-gradient(circle at 50% 40%,rgba(250,204,21,.42),transparent 65%);
+  box-shadow:inset 0 0 0 3px rgba(217,164,65,.6)}
+.gdfx-after-triple{background:radial-gradient(circle at 30% 35%,rgba(56,189,248,.45),transparent 45%),
+  radial-gradient(circle at 70% 60%,rgba(168,85,247,.4),transparent 45%);
+  box-shadow:inset 0 0 0 3px rgba(120,130,240,.55)}
+.gdfx-after-pair{background:radial-gradient(circle at 50% 45%,rgba(244,114,182,.38),transparent 68%);
+  box-shadow:inset 0 0 0 3px rgba(236,120,170,.55)}
+.gdfx-after-water{background:linear-gradient(rgba(56,150,220,.34),rgba(56,150,220,.2));
+  box-shadow:inset 0 0 0 3px rgba(50,140,210,.6),inset 0 -18px 24px rgba(40,120,200,.4)}
+.gdfx-after-tomato{background:
+  radial-gradient(circle at 25% 35%,rgba(210,40,30,.62) 0 15%,transparent 29%),
+  radial-gradient(circle at 72% 62%,rgba(210,40,30,.55) 0 13%,transparent 26%),
+  radial-gradient(circle at 85% 18%,rgba(230,70,45,.5) 0 8%,transparent 17%);
+  box-shadow:inset 0 0 0 3px rgba(200,50,40,.5)}
+.gdfx-after-tea{background:radial-gradient(circle at 50% 55%,rgba(160,110,50,.45) 0 26%,transparent 55%);
+  box-shadow:inset 0 0 0 3px rgba(160,110,50,.5)}
+.gdfx-after-rose{background:radial-gradient(circle at 50% 45%,rgba(244,114,182,.4),transparent 68%);
+  box-shadow:inset 0 0 0 3px rgba(225,90,150,.55)}
+.gdfx-after-chicken{background:radial-gradient(circle at 40% 40%,rgba(250,220,130,.5),transparent 60%);
+  box-shadow:inset 0 0 0 3px rgba(220,180,70,.6)}
+.gdfx-after-hammer{background:radial-gradient(circle at 50% 18%,rgba(250,204,21,.55),transparent 42%);
+  box-shadow:inset 0 0 0 3px rgba(217,164,65,.65)}
+.gdfx-after-bandage{background:linear-gradient(rgba(245,220,190,.34),rgba(245,220,190,.34));
+  box-shadow:inset 0 0 0 3px rgba(200,160,110,.6)}
+.gdfx-after-bandage .gdfx-cross{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-size:54px;font-weight:900;color:rgba(215,170,120,.95);
+  text-shadow:0 2px 0 rgba(160,115,70,.7)}
+.gdfx-after-egg{background:radial-gradient(circle at 45% 45%,rgba(250,190,30,.68) 0 16%,transparent 34%),
+  radial-gradient(circle at 70% 70%,rgba(140,190,80,.4) 0 18%,transparent 38%);
+  box-shadow:inset 0 0 0 3px rgba(190,170,60,.55)}
+.gdfx-after-slipper{background:radial-gradient(circle at 50% 40%,rgba(168,85,247,.42),transparent 62%);
+  box-shadow:inset 0 0 0 3px rgba(150,90,220,.6)}
+.gdfx-after-snow{background:linear-gradient(rgba(190,230,250,.5),rgba(220,242,255,.36));
+  box-shadow:inset 0 0 0 3px rgba(140,200,240,.75),inset 0 0 24px rgba(170,220,250,.7)}
+/* 右侧嘲讽按钮与面板 */
+.gdfx-taunt-btn{position:fixed;right:10px;top:34%;z-index:9988;cursor:pointer;
+  border:0;border-radius:999px;padding:10px 14px;font-size:15px;font-weight:900;
+  background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;
+  box-shadow:0 8px 22px rgba(220,90,40,.45)}
+.gdfx-taunt-btn:disabled{filter:grayscale(.8);opacity:.55;cursor:not-allowed}
+.gdfx-taunt-panel{position:fixed;right:10px;top:64px;z-index:9988;width:min(324px,92vw);
+  background:var(--surface,#fff);color:var(--text,#222);border:1px solid var(--border,#ddd);
+  border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.28);padding:12px}
+.gdfx-taunt-panel.hidden,.gdfx-taunt-btn.hidden{display:none}
+.gdfx-taunt-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.gdfx-taunt-head b{flex:1;font-size:16px}
+.gdfx-taunt-close{cursor:pointer;border:1px solid var(--border,#ddd);background:none;
+  color:inherit;border-radius:999px;width:30px;height:30px;font-size:15px}
+.gdfx-taunt-modes{display:flex;gap:8px;margin-bottom:10px}
+.gdfx-taunt-modes button{flex:1;cursor:pointer;border-radius:999px;padding:8px 6px;
+  border:2px solid var(--border,#ddd);background:var(--surface,#fff);color:inherit;
+  font-size:14px;font-weight:800;white-space:nowrap}
+.gdfx-taunt-modes button.on{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.gdfx-taunt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gdfx-taunt-item{cursor:pointer;border:1px solid var(--border,#ddd);border-radius:14px;
+  background:var(--surface2,#f7f3ec);color:inherit;padding:8px 2px 6px;text-align:center}
+.gdfx-taunt-item .ic{display:block;font-size:30px;line-height:1.15}
+.gdfx-taunt-item .nm{display:block;font-size:12px;font-weight:700;white-space:nowrap}
+.gdfx-taunt-item .free{display:block;font-size:11px;color:#2e7d5b;font-weight:800}
+.gdfx-taunt-item:disabled{filter:grayscale(.85);opacity:.5;cursor:not-allowed}
+.gdfx-taunt-tip{margin-top:9px;font-size:12px;color:var(--dim,#777);line-height:1.5}
+.gdfx-aim-banner{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9989;
+  background:rgba(20,16,12,.88);color:#fff;border-radius:999px;padding:8px 14px;
+  font-size:14px;font-weight:800;display:flex;gap:10px;align-items:center;white-space:nowrap;
+  box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.gdfx-aim-banner button{cursor:pointer;border:0;border-radius:999px;padding:4px 12px;
+  background:#f59e0b;color:#fff;font-weight:900}
+@media (max-width:560px){
+  .gdfx-taunt-btn{right:6px;top:auto;bottom:118px;padding:9px 12px;font-size:14px}
+  .gdfx-taunt-panel{right:6px;top:auto;bottom:166px;width:min(308px,94vw)}
+  .gdfx-taunt-grid{grid-template-columns:repeat(5,1fr);gap:6px}
+  .gdfx-taunt-item{padding:6px 1px 4px}
+  .gdfx-taunt-item .ic{font-size:22px}
+  .gdfx-taunt-item .nm{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gdfx-central .gdfx-big,.gdfx-after .gdfx-after-emoji,.gdfx-after .gdfx-smoke,
+  [data-gd-seat].gdfx-shake,[data-gd-seat].gdfx-aim{animation:none}
+}
+/* 被嘲讽命中的真人：主牌桌区域超大道具糊屏（约1.35秒淡出，不挡操作） */
+.gdfx-bigscreen{position:fixed;left:3vw;right:3vw;top:9vh;bottom:4vh;z-index:9994;
+  pointer-events:none;border-radius:22px;overflow:hidden;
+  animation:gdfx-bigscreen 1.35s ease-out both}
+.gdfx-bigscreen .gdfx-big-icon{position:absolute;left:50%;top:46%;line-height:1;
+  font-size:min(52vh,62vw);transform:translate(-50%,-50%);
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,.4));
+  animation:gdfx-big-in .5s cubic-bezier(.2,1.5,.4,1) both}
+.gdfx-bigscreen .gdfx-big-bubble{position:absolute;left:50%;top:12%;
+  transform:translateX(-50%) rotate(-4deg);background:#fff;color:#333;
+  border:3px solid rgba(0,0,0,.16);border-radius:999px;padding:6px 22px;
+  font-size:clamp(20px,4.5vw,34px);font-weight:900;white-space:nowrap;
+  box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.gdfx-bigscreen .gdfx-drip{position:absolute;top:0;width:14px;border-radius:0 0 12px 12px;
+  animation:gdfx-drip 1.2s ease-in both}
+@keyframes gdfx-bigscreen{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0}}
+@keyframes gdfx-big-in{0%{transform:translate(-50%,-130%) scale(.4) rotate(-24deg);opacity:0}
+  55%{transform:translate(-50%,-50%) scale(1.12) rotate(5deg);opacity:1}
+  75%{transform:translate(-50%,-50%) scale(.96) rotate(-2deg)}
+  100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}}
+@keyframes gdfx-drip{0%{height:0;opacity:.95}100%{height:46%;opacity:.55}}
+.gdfx-big-tomato{background:
+  radial-gradient(circle at 50% 46%,rgba(215,45,32,.72) 0 24%,rgba(215,45,32,.4) 42%,transparent 68%),
+  radial-gradient(circle at 14% 20%,rgba(215,45,32,.6) 0 9%,transparent 20%),
+  radial-gradient(circle at 86% 26%,rgba(230,70,45,.6) 0 8%,transparent 18%),
+  radial-gradient(circle at 22% 84%,rgba(200,40,28,.55) 0 10%,transparent 22%),
+  radial-gradient(circle at 80% 82%,rgba(215,45,32,.5) 0 7%,transparent 16%)}
+.gdfx-big-water{background:linear-gradient(180deg,rgba(70,170,240,.66),rgba(40,130,220,.42) 62%,rgba(90,190,250,.55));
+  box-shadow:inset 0 -30px 44px rgba(30,110,200,.55)}
+.gdfx-big-tea{background:radial-gradient(circle at 50% 48%,rgba(175,120,55,.68) 0 26%,rgba(175,120,55,.34) 52%,transparent 74%)}
+.gdfx-big-rose{background:radial-gradient(circle at 50% 46%,rgba(244,114,182,.5) 0 30%,transparent 68%)}
+.gdfx-big-chicken{background:radial-gradient(circle at 50% 46%,rgba(250,222,140,.62) 0 30%,transparent 70%)}
+.gdfx-big-hammer{background:radial-gradient(circle at 50% 42%,rgba(250,204,21,.55) 0 24%,transparent 60%)}
+.gdfx-big-hammer .gdfx-crack{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+  font-size:min(58vh,70vw);color:rgba(60,50,45,.55);line-height:1}
+.gdfx-big-bandage{background:linear-gradient(rgba(245,222,195,.5),rgba(245,222,195,.5))}
+.gdfx-big-bandage .gdfx-cross{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-size:min(62vh,74vw);font-weight:900;
+  color:rgba(222,178,128,.95);text-shadow:0 4px 0 rgba(165,118,72,.75);line-height:1}
+.gdfx-big-egg{background:radial-gradient(circle at 50% 46%,rgba(250,192,32,.78) 0 20%,rgba(250,220,140,.45) 42%,transparent 68%),
+  radial-gradient(circle at 78% 78%,rgba(140,190,80,.45) 0 14%,transparent 30%)}
+.gdfx-big-slipper{background:radial-gradient(circle at 50% 46%,rgba(168,85,247,.5) 0 28%,transparent 66%)}
+.gdfx-big-snow{background:linear-gradient(180deg,rgba(205,238,255,.78),rgba(225,246,255,.55));
+  box-shadow:inset 0 0 60px rgba(150,210,250,.9)}
+@media (prefers-reduced-motion:reduce){
+  .gdfx-bigscreen .gdfx-big-icon{animation:none}
+  .gdfx-bigscreen .gdfx-drip{display:none}
+}
+.gd-self-seat{margin-top:8px;padding:7px 12px;border-radius:12px;font-weight:700;
+  background:var(--surface,#fff);border:1px solid var(--border,#ddd)}

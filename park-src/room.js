@@ -223,7 +223,7 @@ RoomClient.prototype.onMsg = function(m){
   } else if(m.t === "playing"){
     this.cfg = m.cfg; this.seats = m.seats || null;
     if(this.hooks.onCfg) this.hooks.onCfg(m.cfg, true, m.seats || null);
-  } else if(m.t === "act" || m.t === "applied" || m.t === "sync-req" || m.t === "sync" || m.t === "quiz-clock"){
+  } else if(m.t === "act" || m.t === "applied" || m.t === "sync-req" || m.t === "sync" || m.t === "quiz-clock" || m.t === "taunt"){
     if(this.hooks.onTableMsg) this.hooks.onTableMsg(m);
   } else if(m.t === "prog"){
     if(m.p && m.p.id) this.prog[m.p.id] = m.p;
@@ -699,6 +699,33 @@ function buildQuizQuestions(cfg){
   }
   return out.slice(0, 600);
 }
+/* 掼蛋特效回调：牌型特效各端本地触发（重演抑制）；嘲讽经频道广播
+   临时消息让其他真人看到，不进动作日志、重连不回放。旧客户端
+   不认识 taunt 消息会直接忽略，不崩局。 */
+function gdFxCfg(cfg){
+  if(cfg.g !== "guandan") return {};
+  return {
+    onPlayFx: function(seat, combo, finished){
+      if(!tableSession || tableSession.replaying || !window.ParkGdFx) return;
+      window.ParkGdFx.playCombo({ combo:combo, actor:seat,
+        finished:finished,
+        isFinished:function(s){
+          var st = tableSession && tableSession.engine.fxState
+            ? tableSession.engine.fxState() : null;
+          return !!(st && st.finished.indexOf(s) >= 0);
+        } });
+    },
+    onTaunt: function(item, targets){
+      var ts = tableSession;
+      if(!ts || !room) return;
+      var id = rid() + "-" + Date.now();
+      ts.seenTaunts = ts.seenTaunts || {};
+      ts.seenTaunts[id] = 1;
+      room.send({ t:"taunt", id:id, seat:ts.mySeat, item:item,
+                  targets:targets, at:Date.now() });
+    }
+  };
+}
 function launchTableGame(cfg, seats){
   clearTimers();
   state.mode = "room";
@@ -728,7 +755,8 @@ function launchTableGame(cfg, seats){
   var engineCfg = Object.assign({}, cfg, { hostSeat: hostSeat >= 0 ? hostSeat : 0,
     quiz: cfg.g === "guandan" && cfg.qz ? 1 : 0,
     quizRule: cfg.qr === "light3" ? "light3" : "every",
-    questions: cfg.g === "guandan" && cfg.qz ? buildQuizQuestions(cfg) : null });
+    questions: cfg.g === "guandan" && cfg.qz ? buildQuizQuestions(cfg) : null },
+    gdFxCfg(cfg));
   var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:engineCfg });
   if(tableSession){ clearTimeout(tableSession.aiTimer);
     clearTimeout(tableSession.quizTimer); clearInterval(tableSession.quizTick); }
@@ -900,11 +928,14 @@ function onTableMsg(m){
       mySeat:ts.mySeat, cfg:Object.assign({}, ts.cfg, { hostSeat: hs >= 0 ? hs : 0,
         quiz: ts.cfg.g === "guandan" && ts.cfg.qz ? 1 : 0,
         quizRule: ts.cfg.qr === "light3" ? "light3" : "every",
-        questions: ts.cfg.g === "guandan" && ts.cfg.qz ? buildQuizQuestions(ts.cfg) : null }) });
+        questions: ts.cfg.g === "guandan" && ts.cfg.qz ? buildQuizQuestions(ts.cfg) : null },
+        gdFxCfg(ts.cfg)) });
     ts.log = []; ts.seq = 0; ts.finished = false;
     clearTimeout(ts.quizTimer); clearInterval(ts.quizTick); ts.quizTick = null;
     ts.quizClock = m.quizClock || null;
+    ts.replaying = true; /* 重演日志不重播牌型特效，嘲讽不进日志 */
     m.log.forEach(function(e){ applyTableAction(e.seat, e.action); });
+    ts.replaying = false;
     maybeQuizClock();
     renderTable(); updateQuizCountdownDom();
     toast("牌局已恢复，继续玩");
@@ -918,6 +949,43 @@ function onTableMsg(m){
     return;
   }
   if(!tableSession) return;
+  if(m.t === "taunt"){
+    var ts2 = tableSession;
+    if(ts2.cfg.g !== "guandan" || !window.ParkGdFx) return;
+    if(!m.id || !window.ParkGdFx.tauntById(m.item)) return;
+    if(typeof m.at !== "number" || Math.abs(Date.now() - m.at) > 20000)
+      return; /* 过期消息忽略 */
+    ts2.seenTaunts = ts2.seenTaunts || {};
+    if(ts2.seenTaunts[m.id]) return; /* 重复消息忽略 */
+    var fromSeat = m.seat | 0;
+    if(fromSeat < 0 || fromSeat > 3 || !ts2.seats[fromSeat]) return;
+    if(ts2.seats[fromSeat].id !== m.from){
+      var sender2 = room.players.filter(function(pl){
+        return pl.id === m.from; })[0];
+      var present2 = {};
+      room.players.forEach(function(pl){ present2[pl.id] = 1; });
+      if(!(sender2 && sender2.name === ts2.seats[fromSeat].name
+          && !present2[ts2.seats[fromSeat].id])) return;
+    }
+    ts2.seenTaunts[m.id] = 1;
+    var fxSt = ts2.engine.fxState ? ts2.engine.fxState()
+      : { finished:[], phase:"play", over:false };
+    if(fxSt.over || fxSt.phase !== "play") return;
+    var tgts = (Array.isArray(m.targets) ? m.targets : [])
+      .map(function(x){ return x | 0; })
+      .filter(function(x, i, arr){
+        return x >= 0 && x <= 3 && x !== fromSeat
+          && fxSt.finished.indexOf(x) < 0 && arr.indexOf(x) === i;
+      });
+    if(!tgts.length) return;
+    window.ParkGdFx.throwTaunt({ item:m.item, fromSeat:fromSeat,
+      targets:tgts, localSeat:ts2.mySeat,
+      isFinished:function(s){
+        var cur = ts2.engine.fxState ? ts2.engine.fxState() : fxSt;
+        return cur.finished.indexOf(s) >= 0;
+      } });
+    return;
+  }
   if(m.t === "act"){
     if(!room.isHost()) return;
     var seat = m.seat;
