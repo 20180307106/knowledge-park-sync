@@ -1031,6 +1031,227 @@ body{background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 42%,var(--bg
   .seg.big button.on{background:linear-gradient(90deg,var(--core-1),var(--violet));color:#fff}
 }
 
+/* 掼蛋牌型三段式特效 + 命中后遗症 + 右侧嘲讽道具（联机版，与游客版一致） */
+.gdfx-layer{position:fixed;inset:0;z-index:9990;pointer-events:none;overflow:hidden}
+.gdfx-central{position:fixed;z-index:9992;pointer-events:none;transform:translate(-50%,-50%);
+  text-align:center;will-change:transform,opacity}
+.gdfx-central .gdfx-big{display:block;line-height:1;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35));
+  animation:gdfx-pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.gdfx-central .gdfx-label{display:inline-block;margin-top:6px;padding:4px 16px;border-radius:999px;
+  background:rgba(20,16,12,.82);color:#fff;font-weight:900;letter-spacing:.04em;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+.gdfx-central.burst .gdfx-big{animation:gdfx-burst .28s ease-out both}
+.gdfx-ring{position:fixed;z-index:9991;pointer-events:none;border-radius:50%;
+  transform:translate(-50%,-50%);animation:gdfx-ring .55s ease-out both}
+.gdfx-flash{position:fixed;inset:0;z-index:9989;pointer-events:none;background:#fff;
+  animation:gdfx-flash .35s ease-out both}
+.gdfx-particle{position:fixed;z-index:9992;pointer-events:none;line-height:1;
+  transform:translate(-50%,-50%);animation:gdfx-particle .7s ease-out both}
+@keyframes gdfx-pop{0%{transform:scale(.2) rotate(-14deg);opacity:0}
+  60%{transform:scale(1.18) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes gdfx-burst{0%{transform:scale(1);opacity:1}
+  55%{transform:scale(1.55);opacity:1}100%{transform:scale(2.1);opacity:0}}
+@keyframes gdfx-ring{0%{width:30px;height:30px;opacity:.95}
+  100%{width:340px;height:340px;opacity:0}}
+@keyframes gdfx-flash{0%{opacity:.75}100%{opacity:0}}
+@keyframes gdfx-particle{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot));opacity:0}}
+.gdfx-fly{position:fixed;z-index:9993;pointer-events:none;line-height:1;
+  transform:translate(-50%,-50%);will-change:transform;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.gdfx-hitburst{position:fixed;z-index:9993;pointer-events:none;line-height:1;
+  transform:translate(-50%,-50%);animation:gdfx-hitburst .45s ease-out both}
+@keyframes gdfx-hitburst{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(1.9);opacity:0}}
+[data-gd-seat].gdfx-shake{animation:gdfx-shake .45s ease-in-out}
+@keyframes gdfx-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-1deg)}
+  40%{transform:translateX(5px) rotate(1deg)}60%{transform:translateX(-4px)}
+  80%{transform:translateX(3px)}}
+[data-gd-seat].gdfx-aim{outline:3px solid #f59e0b!important;outline-offset:2px;cursor:pointer;
+  animation:gdfx-aim .8s ease-in-out infinite}
+@keyframes gdfx-aim{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}
+  50%{box-shadow:0 0 0 9px rgba(245,158,11,0)}}
+/* 命中后遗症：固定覆盖层贴合座位卡，约 2 秒淡出；不遮名字/张数 */
+.gdfx-after{position:fixed;z-index:9991;pointer-events:none;border-radius:14px;overflow:visible;
+  animation:gdfx-after-in .18s ease-out both;transition:opacity .35s ease}
+.gdfx-after.out{opacity:0}
+@keyframes gdfx-after-in{0%{opacity:0}100%{opacity:1}}
+.gdfx-after .gdfx-after-emoji{position:absolute;top:-16px;right:2px;font-size:26px;line-height:1;
+  animation:gdfx-dizzy 1s linear infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+@keyframes gdfx-dizzy{0%{transform:rotate(0) translateY(0)}50%{transform:rotate(16deg) translateY(-3px)}
+  100%{transform:rotate(0) translateY(0)}}
+.gdfx-after .gdfx-bubble{position:absolute;top:-30px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  background:#fff;color:#333;border:2px solid rgba(0,0,0,.18);border-radius:999px;
+  padding:1px 10px;font-size:12px;font-weight:800;white-space:nowrap;
+  box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.gdfx-after .gdfx-smoke{position:absolute;bottom:70%;font-size:20px;opacity:.85;
+  animation:gdfx-smoke 1.6s ease-out infinite}
+@keyframes gdfx-smoke{0%{transform:translateY(8px) scale(.7);opacity:.9}
+  100%{transform:translateY(-30px) scale(1.35);opacity:0}}
+.gdfx-after-bomb{background:
+  radial-gradient(circle at 18% 30%,rgba(25,20,16,.62) 0 16%,transparent 30%),
+  radial-gradient(circle at 78% 22%,rgba(25,20,16,.55) 0 13%,transparent 27%),
+  radial-gradient(circle at 55% 78%,rgba(40,30,22,.5) 0 15%,transparent 30%),
+  radial-gradient(circle at 88% 82%,rgba(25,20,16,.45) 0 10%,transparent 22%),
+  linear-gradient(rgba(45,38,32,.34),rgba(45,38,32,.34));
+  box-shadow:inset 0 0 0 3px rgba(30,24,20,.45),inset 0 0 26px rgba(0,0,0,.5)}
+.gdfx-after-bomb.tier5{background:
+  radial-gradient(circle at 18% 30%,rgba(20,14,30,.68) 0 17%,transparent 31%),
+  radial-gradient(circle at 78% 22%,rgba(60,30,110,.5) 0 14%,transparent 28%),
+  radial-gradient(circle at 55% 78%,rgba(20,14,30,.6) 0 16%,transparent 31%),
+  linear-gradient(rgba(48,34,66,.4),rgba(48,34,66,.4));
+  box-shadow:inset 0 0 0 3px rgba(80,50,160,.55),inset 0 0 30px rgba(0,0,0,.55)}
+.gdfx-after-bomb.tier6,.gdfx-after-bomb.tier7,.gdfx-after-bomb.tierflush,.gdfx-after-bomb.tierkings{background:
+  radial-gradient(circle at 15% 28%,rgba(15,10,8,.78) 0 19%,transparent 34%),
+  radial-gradient(circle at 80% 20%,rgba(15,10,8,.7) 0 16%,transparent 30%),
+  radial-gradient(circle at 50% 80%,rgba(60,25,10,.66) 0 18%,transparent 34%),
+  radial-gradient(circle at 90% 85%,rgba(255,150,40,.35) 0 8%,transparent 18%),
+  linear-gradient(rgba(40,26,18,.46),rgba(40,26,18,.46));
+  box-shadow:inset 0 0 0 3px rgba(20,14,10,.6),inset 0 0 36px rgba(0,0,0,.65)}
+.gdfx-after-steel{background:
+  radial-gradient(circle at 12% 16%,rgba(90,110,135,.85) 0 5px,transparent 7px),
+  radial-gradient(circle at 88% 16%,rgba(90,110,135,.85) 0 5px,transparent 7px),
+  radial-gradient(circle at 12% 84%,rgba(90,110,135,.85) 0 5px,transparent 7px),
+  radial-gradient(circle at 88% 84%,rgba(90,110,135,.85) 0 5px,transparent 7px),
+  linear-gradient(135deg,rgba(150,175,205,.42),rgba(90,110,140,.3) 55%,rgba(170,195,225,.4));
+  box-shadow:inset 0 0 0 3px rgba(100,125,160,.65),inset 0 0 20px rgba(70,90,120,.45)}
+.gdfx-after-wood{background:
+  repeating-linear-gradient(93deg,rgba(150,100,55,.34) 0 9px,rgba(185,135,80,.26) 9px 18px),
+  linear-gradient(rgba(160,110,60,.22),rgba(160,110,60,.22));
+  box-shadow:inset 0 0 0 3px rgba(140,95,50,.55)}
+.gdfx-after-straight{background:linear-gradient(120deg,rgba(239,68,68,.3),rgba(245,158,11,.3),
+  rgba(34,197,94,.3),rgba(59,130,246,.3),rgba(168,85,247,.3));
+  box-shadow:inset 0 0 0 3px rgba(150,110,220,.5)}
+.gdfx-after-fullhouse{background:radial-gradient(circle at 50% 40%,rgba(250,204,21,.42),transparent 65%);
+  box-shadow:inset 0 0 0 3px rgba(217,164,65,.6)}
+.gdfx-after-triple{background:radial-gradient(circle at 30% 35%,rgba(56,189,248,.45),transparent 45%),
+  radial-gradient(circle at 70% 60%,rgba(168,85,247,.4),transparent 45%);
+  box-shadow:inset 0 0 0 3px rgba(120,130,240,.55)}
+.gdfx-after-pair{background:radial-gradient(circle at 50% 45%,rgba(244,114,182,.38),transparent 68%);
+  box-shadow:inset 0 0 0 3px rgba(236,120,170,.55)}
+.gdfx-after-water{background:linear-gradient(rgba(56,150,220,.34),rgba(56,150,220,.2));
+  box-shadow:inset 0 0 0 3px rgba(50,140,210,.6),inset 0 -18px 24px rgba(40,120,200,.4)}
+.gdfx-after-tomato{background:
+  radial-gradient(circle at 25% 35%,rgba(210,40,30,.62) 0 15%,transparent 29%),
+  radial-gradient(circle at 72% 62%,rgba(210,40,30,.55) 0 13%,transparent 26%),
+  radial-gradient(circle at 85% 18%,rgba(230,70,45,.5) 0 8%,transparent 17%);
+  box-shadow:inset 0 0 0 3px rgba(200,50,40,.5)}
+.gdfx-after-tea{background:radial-gradient(circle at 50% 55%,rgba(160,110,50,.45) 0 26%,transparent 55%);
+  box-shadow:inset 0 0 0 3px rgba(160,110,50,.5)}
+.gdfx-after-rose{background:radial-gradient(circle at 50% 45%,rgba(244,114,182,.4),transparent 68%);
+  box-shadow:inset 0 0 0 3px rgba(225,90,150,.55)}
+.gdfx-after-chicken{background:radial-gradient(circle at 40% 40%,rgba(250,220,130,.5),transparent 60%);
+  box-shadow:inset 0 0 0 3px rgba(220,180,70,.6)}
+.gdfx-after-hammer{background:radial-gradient(circle at 50% 18%,rgba(250,204,21,.55),transparent 42%);
+  box-shadow:inset 0 0 0 3px rgba(217,164,65,.65)}
+.gdfx-after-bandage{background:linear-gradient(rgba(245,220,190,.34),rgba(245,220,190,.34));
+  box-shadow:inset 0 0 0 3px rgba(200,160,110,.6)}
+.gdfx-after-bandage .gdfx-cross{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-size:54px;font-weight:900;color:rgba(215,170,120,.95);
+  text-shadow:0 2px 0 rgba(160,115,70,.7)}
+.gdfx-after-egg{background:radial-gradient(circle at 45% 45%,rgba(250,190,30,.68) 0 16%,transparent 34%),
+  radial-gradient(circle at 70% 70%,rgba(140,190,80,.4) 0 18%,transparent 38%);
+  box-shadow:inset 0 0 0 3px rgba(190,170,60,.55)}
+.gdfx-after-slipper{background:radial-gradient(circle at 50% 40%,rgba(168,85,247,.42),transparent 62%);
+  box-shadow:inset 0 0 0 3px rgba(150,90,220,.6)}
+.gdfx-after-snow{background:linear-gradient(rgba(190,230,250,.5),rgba(220,242,255,.36));
+  box-shadow:inset 0 0 0 3px rgba(140,200,240,.75),inset 0 0 24px rgba(170,220,250,.7)}
+/* 右侧嘲讽按钮与面板 */
+.gdfx-taunt-btn{position:fixed;right:10px;top:34%;z-index:9988;cursor:pointer;
+  border:0;border-radius:999px;padding:10px 14px;font-size:15px;font-weight:900;
+  background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;
+  box-shadow:0 8px 22px rgba(220,90,40,.45)}
+.gdfx-taunt-btn:disabled{filter:grayscale(.8);opacity:.55;cursor:not-allowed}
+.gdfx-taunt-panel{position:fixed;right:10px;top:64px;z-index:9988;width:min(324px,92vw);
+  background:var(--surface,#fff);color:var(--text,#222);border:1px solid var(--border,#ddd);
+  border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.28);padding:12px}
+.gdfx-taunt-panel.hidden,.gdfx-taunt-btn.hidden{display:none}
+.gdfx-taunt-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.gdfx-taunt-head b{flex:1;font-size:16px}
+.gdfx-taunt-close{cursor:pointer;border:1px solid var(--border,#ddd);background:none;
+  color:inherit;border-radius:999px;width:30px;height:30px;font-size:15px}
+.gdfx-taunt-modes{display:flex;gap:8px;margin-bottom:10px}
+.gdfx-taunt-modes button{flex:1;cursor:pointer;border-radius:999px;padding:8px 6px;
+  border:2px solid var(--border,#ddd);background:var(--surface,#fff);color:inherit;
+  font-size:14px;font-weight:800;white-space:nowrap}
+.gdfx-taunt-modes button.on{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.gdfx-taunt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gdfx-taunt-item{cursor:pointer;border:1px solid var(--border,#ddd);border-radius:14px;
+  background:var(--surface2,#f7f3ec);color:inherit;padding:8px 2px 6px;text-align:center}
+.gdfx-taunt-item .ic{display:block;font-size:30px;line-height:1.15}
+.gdfx-taunt-item .nm{display:block;font-size:12px;font-weight:700;white-space:nowrap}
+.gdfx-taunt-item .free{display:block;font-size:11px;color:#2e7d5b;font-weight:800}
+.gdfx-taunt-item:disabled{filter:grayscale(.85);opacity:.5;cursor:not-allowed}
+.gdfx-taunt-tip{margin-top:9px;font-size:12px;color:var(--dim,#777);line-height:1.5}
+.gdfx-aim-banner{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9989;
+  background:rgba(20,16,12,.88);color:#fff;border-radius:999px;padding:8px 14px;
+  font-size:14px;font-weight:800;display:flex;gap:10px;align-items:center;white-space:nowrap;
+  box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.gdfx-aim-banner button{cursor:pointer;border:0;border-radius:999px;padding:4px 12px;
+  background:#f59e0b;color:#fff;font-weight:900}
+@media (max-width:560px){
+  .gdfx-taunt-btn{right:6px;top:auto;bottom:118px;padding:9px 12px;font-size:14px}
+  .gdfx-taunt-panel{right:6px;top:auto;bottom:166px;width:min(308px,94vw)}
+  .gdfx-taunt-grid{grid-template-columns:repeat(5,1fr);gap:6px}
+  .gdfx-taunt-item{padding:6px 1px 4px}
+  .gdfx-taunt-item .ic{font-size:22px}
+  .gdfx-taunt-item .nm{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gdfx-central .gdfx-big,.gdfx-after .gdfx-after-emoji,.gdfx-after .gdfx-smoke,
+  [data-gd-seat].gdfx-shake,[data-gd-seat].gdfx-aim{animation:none}
+}
+/* 被嘲讽命中的真人：主牌桌区域超大道具糊屏（约1.35秒淡出，不挡操作） */
+.gdfx-bigscreen{position:fixed;left:3vw;right:3vw;top:9vh;bottom:4vh;z-index:9994;
+  pointer-events:none;border-radius:22px;overflow:hidden;
+  animation:gdfx-bigscreen 1.35s ease-out both}
+.gdfx-bigscreen .gdfx-big-icon{position:absolute;left:50%;top:46%;line-height:1;
+  font-size:min(52vh,62vw);transform:translate(-50%,-50%);
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,.4));
+  animation:gdfx-big-in .5s cubic-bezier(.2,1.5,.4,1) both}
+.gdfx-bigscreen .gdfx-big-bubble{position:absolute;left:50%;top:12%;
+  transform:translateX(-50%) rotate(-4deg);background:#fff;color:#333;
+  border:3px solid rgba(0,0,0,.16);border-radius:999px;padding:6px 22px;
+  font-size:clamp(20px,4.5vw,34px);font-weight:900;white-space:nowrap;
+  box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.gdfx-bigscreen .gdfx-drip{position:absolute;top:0;width:14px;border-radius:0 0 12px 12px;
+  animation:gdfx-drip 1.2s ease-in both}
+@keyframes gdfx-bigscreen{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0}}
+@keyframes gdfx-big-in{0%{transform:translate(-50%,-130%) scale(.4) rotate(-24deg);opacity:0}
+  55%{transform:translate(-50%,-50%) scale(1.12) rotate(5deg);opacity:1}
+  75%{transform:translate(-50%,-50%) scale(.96) rotate(-2deg)}
+  100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}}
+@keyframes gdfx-drip{0%{height:0;opacity:.95}100%{height:46%;opacity:.55}}
+.gdfx-big-tomato{background:
+  radial-gradient(circle at 50% 46%,rgba(215,45,32,.72) 0 24%,rgba(215,45,32,.4) 42%,transparent 68%),
+  radial-gradient(circle at 14% 20%,rgba(215,45,32,.6) 0 9%,transparent 20%),
+  radial-gradient(circle at 86% 26%,rgba(230,70,45,.6) 0 8%,transparent 18%),
+  radial-gradient(circle at 22% 84%,rgba(200,40,28,.55) 0 10%,transparent 22%),
+  radial-gradient(circle at 80% 82%,rgba(215,45,32,.5) 0 7%,transparent 16%)}
+.gdfx-big-water{background:linear-gradient(180deg,rgba(70,170,240,.66),rgba(40,130,220,.42) 62%,rgba(90,190,250,.55));
+  box-shadow:inset 0 -30px 44px rgba(30,110,200,.55)}
+.gdfx-big-tea{background:radial-gradient(circle at 50% 48%,rgba(175,120,55,.68) 0 26%,rgba(175,120,55,.34) 52%,transparent 74%)}
+.gdfx-big-rose{background:radial-gradient(circle at 50% 46%,rgba(244,114,182,.5) 0 30%,transparent 68%)}
+.gdfx-big-chicken{background:radial-gradient(circle at 50% 46%,rgba(250,222,140,.62) 0 30%,transparent 70%)}
+.gdfx-big-hammer{background:radial-gradient(circle at 50% 42%,rgba(250,204,21,.55) 0 24%,transparent 60%)}
+.gdfx-big-hammer .gdfx-crack{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+  font-size:min(58vh,70vw);color:rgba(60,50,45,.55);line-height:1}
+.gdfx-big-bandage{background:linear-gradient(rgba(245,222,195,.5),rgba(245,222,195,.5))}
+.gdfx-big-bandage .gdfx-cross{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-size:min(62vh,74vw);font-weight:900;
+  color:rgba(222,178,128,.95);text-shadow:0 4px 0 rgba(165,118,72,.75);line-height:1}
+.gdfx-big-egg{background:radial-gradient(circle at 50% 46%,rgba(250,192,32,.78) 0 20%,rgba(250,220,140,.45) 42%,transparent 68%),
+  radial-gradient(circle at 78% 78%,rgba(140,190,80,.45) 0 14%,transparent 30%)}
+.gdfx-big-slipper{background:radial-gradient(circle at 50% 46%,rgba(168,85,247,.5) 0 28%,transparent 66%)}
+.gdfx-big-snow{background:linear-gradient(180deg,rgba(205,238,255,.78),rgba(225,246,255,.55));
+  box-shadow:inset 0 0 60px rgba(150,210,250,.9)}
+@media (prefers-reduced-motion:reduce){
+  .gdfx-bigscreen .gdfx-big-icon{animation:none}
+  .gdfx-bigscreen .gdfx-drip{display:none}
+}
+.gd-self-seat{margin-top:8px;padding:7px 12px;border-radius:12px;font-weight:700;
+  background:var(--surface,#fff);border:1px solid var(--border,#ddd)}
+
 </style>
 <script>document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/\.webp$/.test(t.getAttribute('src')||'')&&!t.dataset.b64){t.dataset.b64=1;var src=t.getAttribute('src');fetch(src+'.b64').then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim()),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);t.src=URL.createObjectURL(new Blob([arr],{type:'image/webp'}));}).catch(function(){});}},true);</script>
 </head>
@@ -3738,6 +3959,8 @@ function startGuandan(mp, quiz){
     return '<span class="' + cls + '" role="img" aria-label="' + esc(cardName(c)) + '">'
       + cardInner(c) + "</span>";
   }
+  function gdFxMount(){ if(window.ParkGdFx) ParkGdFx.mountTaunt({ rootEl:panel, getState:function(){ return { mySeat:viewer, finished:finished.slice(), active:!over && !roundOver && (!mp || seats[current].human) }; }, onThrow:null }); }
+  function gdFxPlay(seatIdx, combo){ if(window.ParkGdFx) ParkGdFx.playCombo({ combo:combo, actor:seatIdx, finished:finished.slice(), isFinished:function(s){ return finished.indexOf(s)>=0; } }); }
   function seatBox(idx){
     var s = seats[idx];
     var rel = idx===(viewer+2)%4 ? "对家" : idx===(viewer+1)%4 ? "下家" : "上家";
@@ -3750,7 +3973,7 @@ function startGuandan(mp, quiz){
       + (act.place===1 ? " 🏆" : "") + "</span>";
     var avatar = avatarHTML(s.name, s.color)
       .replace('style="', 'style="width:28px;height:28px;font-size:13px;');
-    return '<div class="seat-box' + (current===idx && !over ? " now" : "") + '">'
+    return '<div data-gd-seat="' + idx + '" class="seat-box' + (current===idx && !over ? " now" : "") + '">'
       + '<div class="s-name">' + avatar + esc(s.name)
       + ' <span class="s-tag">' + rel + "</span>" + teamTag + "</div>"
       + '<div class="s-info">还剩 <b>' + hands[idx].length + "</b> 张"
@@ -3787,9 +4010,14 @@ function startGuandan(mp, quiz){
       center = '<div class="tc-label">' + esc(seats[current].name)
         + ' 领出，想出什么牌型都可以</div><div class="tc-cards"><span class="pcard back sm"></span></div>';
     }
+    gdFxMount();
     return hud + board + '<div class="felt"><div class="seat-row">'
       + seatBox((viewer+1)%4) + seatBox((viewer+2)%4) + seatBox((viewer+3)%4)
-      + '</div><div class="table-center">' + center + "</div></div>";
+      + '</div><div class="table-center">' + center + "</div></div>"
+      + '<div data-gd-seat="' + viewer + '" class="gd-self-seat">'
+      + esc(seats[viewer].name) + (mp ? "" : "（我）") + " · 还剩 <b>"
+      + hands[viewer].length + "</b> 张"
+      + (finished.indexOf(viewer)>=0 ? " · 已出完" : "") + "</div>";
   }
   function renderTable(){ panel.innerHTML = tableHTML() + logHTML(log) + rulesHTML(); }
   function renderTurn(){
@@ -3917,6 +4145,7 @@ function startGuandan(mp, quiz){
       pushLog(log, "<b>" + esc(seats[seatIdx].name) + "</b> 出完了，"
         + PLACE_NAME[finished.length] + "！");
     }
+    gdFxPlay(seatIdx, combo); /* 三段式特效，已出完免疫 */
     revealedFor = -1;
     if(placements()){ renderTable(); later(settleRound, 1000); return; }
     current = nextActive(seatIdx);
@@ -7466,6 +7695,644 @@ root.ParkCelebrate.setMuted = setMuted;
 root.ParkCelebrate.stop = cleanup;
 })(typeof window !== "undefined" ? window : globalThis);
 
+/* 掼蛋特效层（联机版，与游客版一致）：牌型三段式特效、命中后遗症约 2 秒、
+   已出完玩家免疫、右侧嘲讽道具。纯表现层：不改规则/轮次，覆盖层
+   pointer-events:none 不挡出牌答题；座位靠 [data-gd-seat] 定位，
+   后遗症用固定覆盖层贴合座位，牌桌重绘不丢失。
+   接口：
+     ParkGdFx.playCombo({combo, actor, finished, isFinished})
+     ParkGdFx.throwTaunt({item, fromSeat, targets, isFinished})
+     ParkGdFx.mountTaunt({rootEl, getState, onThrow})
+       getState() -> {mySeat, finished:[], active:bool}
+       onThrow(itemId, targets)  本地已渲染，联机版在此广播给其他真人 */
+(function(root){
+"use strict";
+var AFTER_MS = 2000;
+var events = [];
+function logEv(type, data){
+  events.push(Object.assign({ type:type, at:Date.now() }, data || {}));
+  if(events.length > 120) events.splice(0, events.length - 120);
+}
+function reduced(){
+  try { return root.matchMedia
+    && root.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  catch(e){ return false; }
+}
+function muted(){
+  if(root.ParkCelebrate && root.ParkCelebrate.muted)
+    return root.ParkCelebrate.muted();
+  try { return localStorage.getItem("park-celebrate-muted") === "1"; }
+  catch(e){ return false; }
+}
+
+/* ---------- 牌型 -> 特效 ---------- */
+var COMBO_FX = {
+  steel:     { big:"🧱", small:"🧱", label:"钢板！", after:"steel",
+               emoji:"💥", bubble:"哐当！", ring:"rgba(130,160,200,.85)",
+               particles:["✨","🔩","💥"] },
+  wood:      { big:"🪵", small:"🪵", label:"三连对！", after:"wood",
+               emoji:"🍂", bubble:"啪啪啪！", ring:"rgba(190,140,80,.85)",
+               particles:["🍂","🍃","🪵"] },
+  straight:  { big:"🌈", small:"🃏", label:"顺子！", after:"straight",
+               emoji:"⭐", bubble:"哇——", ring:"rgba(170,120,240,.85)",
+               particles:["⭐","🌈","✨"] },
+  fullhouse: { big:"⭐", small:"🌟", label:"三带二！", after:"fullhouse",
+               emoji:"⭐", bubble:"3+2！", ring:"rgba(250,200,60,.9)",
+               particles:["⭐","🌟","✨"] },
+  triple:    { big:"💎", small:"💎", label:"三同张！", after:"triple",
+               emoji:"💎", bubble:"闪闪发光", ring:"rgba(110,170,250,.85)",
+               particles:["💎","✨","🔷"] },
+  pair:      { big:"💗", small:"💗", label:"对子！", after:"pair",
+               emoji:"💗", bubble:"成双成对", ring:"rgba(244,150,190,.85)",
+               particles:["💗","💕","✨"] }
+};
+function comboKind(combo){
+  if(!combo || combo.type === "single") return null;
+  if(combo.type === "bomb" || combo.bomb) return "bomb";
+  if(combo.type === "tripleseq") return "steel";
+  if(combo.type === "pairseq") return "wood";
+  if(combo.type === "straight") return "straight";
+  if(combo.type === "fullhouse") return "fullhouse";
+  if(combo.type === "triple") return "triple";
+  if(combo.type === "pair") return "pair";
+  return null;
+}
+function bombTier(combo){
+  if(combo.bomb === 99) return "kings";
+  if(combo.bomb === 5.5) return "flush";
+  var n = combo.size || combo.bomb || 4;
+  return n >= 7 ? "7" : String(Math.max(4, n));
+}
+var BOMB_FX = {
+  "4":     { big:"💣", size:96,  ring:"rgba(245,140,50,.9)",
+             particles:["🔥","💥","✨"] },
+  "5":     { big:"💣", size:116, ring:"rgba(168,85,247,.9)",
+             particles:["⚡","💜","💥"] },
+  "6":     { big:"💣", size:136, ring:"rgba(220,60,40,.92)",
+             particles:["🔥","💥","🌟"] },
+  "7":     { big:"💣", size:158, ring:"rgba(250,190,40,.95)",
+             particles:["🌈","🔥","💥","⭐"] },
+  "flush": { big:"🌈", size:140, ring:"rgba(120,200,250,.92)",
+             particles:["🌈","⭐","💥"] },
+  "kings": { big:"👑", size:150, ring:"rgba(250,200,40,.95)",
+             particles:["👑","💥","⭐","🔥"] }
+};
+function comboFx(combo){
+  var kind = comboKind(combo);
+  if(!kind) return null;
+  if(kind === "bomb"){
+    var tier = bombTier(combo), b = BOMB_FX[tier];
+    var label = tier === "kings" ? "四王炸！"
+      : tier === "flush" ? "同花顺！"
+      : (combo.size || combo.bomb) + " 张炸弹！";
+    return { kind:"bomb", tier:tier, big:b.big, small:"💣", label:label,
+             after:"bomb", emoji:"😵‍💫", bubble:"咳咳…被炸糊了",
+             ring:b.ring, particles:b.particles, size:b.size };
+  }
+  var f = COMBO_FX[kind];
+  return { kind:kind, tier:"", big:f.big, small:f.small, label:f.label,
+           after:f.after, emoji:f.emoji, bubble:f.bubble, ring:f.ring,
+           particles:f.particles, size:kind === "pair" ? 84 : 104 };
+}
+/* 小特效目标：除出牌者外仍在打的玩家（已出完免疫） */
+function targetsFor(actor, finished){
+  var fin = finished || [];
+  return [0, 1, 2, 3].filter(function(s){
+    return s !== actor && fin.indexOf(s) < 0;
+  });
+}
+
+/* ---------- 嘲讽道具 ---------- */
+var TAUNTS = [
+  { id:"water",    name:"水桶",   icon:"🪣", after:"water",    emoji:"💦",
+    bubble:"湿透啦！", big:"大水浪泼满屏！", particles:["💦","💧","🫧"] },
+  { id:"tomato",   name:"番茄",   icon:"🍅", after:"tomato",   emoji:"🍅",
+    bubble:"啪叽！", big:"番茄糊脸！", particles:["🍅","💥","🔴"] },
+  { id:"tea",      name:"茶杯",   icon:"🍵", after:"tea",      emoji:"♨️",
+    bubble:"烫烫烫", big:"茶水泼洒！", particles:["♨️","🍵","💧"] },
+  { id:"rose",     name:"玫瑰",   icon:"🌹", after:"rose",     emoji:"💗",
+    bubble:"送你的~", big:"玫瑰花瓣雨！", particles:["🌹","💗","🌸"] },
+  { id:"chicken",  name:"公鸡",   icon:"🐔", after:"chicken",  emoji:"🪶",
+    bubble:"咯咯咯！", big:"大公鸡扑屏！", particles:["🪶","🐔","✨"] },
+  { id:"hammer",   name:"锤子",   icon:"🔨", after:"hammer",   emoji:"😵",
+    bubble:"头上起包", big:"大锤砸屏！", particles:["⭐","💫","🔨"] },
+  { id:"bandage",  name:"创可贴", icon:"🩹", after:"bandage",  emoji:"🩹",
+    bubble:"贴上啦", big:"超大创可贴！", particles:["🩹","✨","💗"] },
+  { id:"egg",      name:"臭鸡蛋", icon:"🥚", after:"egg",      emoji:"🤢",
+    bubble:"好臭！", big:"臭鸡蛋糊脸！", particles:["🥚","💚","💨"] },
+  { id:"slipper",  name:"拖鞋",   icon:"🩴", after:"slipper",  emoji:"😵‍💫",
+    bubble:"哎哟！", big:"大拖鞋拍屏！", particles:["🩴","⭐","💫"] },
+  { id:"snow",     name:"雪球",   icon:"❄️", after:"snow",     emoji:"🥶",
+    bubble:"好冷！", big:"雪球冻屏！", particles:["❄️","⛄","✨"] }
+];
+function tauntById(id){
+  for(var i = 0; i < TAUNTS.length; i++)
+    if(TAUNTS[i].id === id) return TAUNTS[i];
+  return null;
+}
+
+/* ---------- 音效（合成，跟随现有静音开关） ---------- */
+var audioCtx = null;
+function ac(){
+  if(!audioCtx){
+    var AC = root.AudioContext || root.webkitAudioContext;
+    if(!AC) return null;
+    audioCtx = new AC();
+  }
+  if(audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq, dur, type, vol, slideTo){
+  if(muted()) return;
+  var c = ac(); if(!c) return;
+  var t = c.currentTime + 0.02;
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type || "triangle";
+  o.frequency.setValueAtTime(freq, t);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function noise(dur, vol, freq){
+  if(muted()) return;
+  var c = ac(); if(!c) return;
+  var len = Math.max(1, Math.floor(c.sampleRate * dur));
+  var buf = c.createBuffer(1, len, c.sampleRate);
+  var d = buf.getChannelData(0);
+  for(var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  var src = c.createBufferSource(); src.buffer = buf;
+  var f = c.createBiquadFilter(); f.type = "bandpass";
+  f.frequency.value = freq || 1200; f.Q.value = 0.8;
+  var g = c.createGain(); g.gain.value = vol || 0.1;
+  src.connect(f); f.connect(g); g.connect(c.destination);
+  src.start();
+}
+function fxSound(kind){
+  if(kind === "bomb"){ noise(0.5, 0.16, 500); tone(90, 0.45, "sine", 0.18, 45); }
+  else if(kind === "steel"){ tone(620, 0.25, "square", 0.05, 310); noise(0.18, 0.07, 3200); }
+  else if(kind === "wood"){ tone(220, 0.16, "sine", 0.14, 150); noise(0.1, 0.06, 900); }
+  else if(kind === "pair"){ tone(880, 0.18, "sine", 0.09, 1174); }
+  else if(kind === "water" || kind === "tea"){ noise(0.4, 0.1, 1800); }
+  else if(kind === "tomato" || kind === "egg"){ noise(0.22, 0.12, 700); tone(180, 0.2, "sine", 0.1, 90); }
+  else if(kind === "chicken"){ tone(1200, 0.12, "square", 0.05, 800);
+    setTimeout(function(){ tone(1400, 0.12, "square", 0.05, 900); }, 130); }
+  else if(kind === "hammer" || kind === "slipper"){ tone(300, 0.2, "sine", 0.14, 140); }
+  else { tone(784, 0.2, "triangle", 0.09, 1046); }
+}
+
+/* ---------- 座位定位与后遗症 ---------- */
+function seatEl(seat){
+  if(typeof document === "undefined") return null;
+  var els = document.querySelectorAll('[data-gd-seat="' + seat + '"]');
+  for(var i = 0; i < els.length; i++){
+    var r = els[i].getBoundingClientRect();
+    if(r.width > 0 && r.height > 0) return els[i];
+  }
+  return els[0] || null;
+}
+function seatCenter(seat){
+  var el = seatEl(seat);
+  if(!el) return null;
+  var r = el.getBoundingClientRect();
+  return { x:r.left + r.width / 2, y:r.top + r.height / 2, rect:r, el:el };
+}
+var aftermaths = {}; /* seat -> {el, timer, tick} */
+function clearAftermath(seat){
+  var a = aftermaths[seat];
+  if(!a) return;
+  clearTimeout(a.timer); clearInterval(a.tick);
+  if(a.el.parentNode) a.el.parentNode.removeChild(a.el);
+  delete aftermaths[seat];
+}
+function applyAftermath(seat, fx){
+  if(typeof document === "undefined") return;
+  clearAftermath(seat); /* 连续命中刷新计时，不叠层 */
+  var c = seatCenter(seat);
+  if(!c) return;
+  var el = document.createElement("div");
+  el.className = "gdfx-after gdfx-after-" + fx.after
+    + (fx.tier ? " tier" + fx.tier : "");
+  el.setAttribute("data-gdfx-after", String(seat));
+  el.setAttribute("data-gdfx-kind", fx.after);
+  var inner = "";
+  if(fx.after === "bomb")
+    inner += '<span class="gdfx-smoke" style="left:16%">💨</span>'
+      + '<span class="gdfx-smoke" style="right:14%;animation-delay:.5s">💨</span>';
+  if(fx.after === "bandage") inner += '<span class="gdfx-cross">✕</span>';
+  inner += '<span class="gdfx-after-emoji">' + fx.emoji + "</span>";
+  if(fx.bubble) inner += '<span class="gdfx-bubble">' + fx.bubble + "</span>";
+  el.innerHTML = inner;
+  document.body.appendChild(el);
+  function place(){
+    var cc = seatCenter(seat);
+    if(!cc){ el.style.display = "none"; return; }
+    el.style.display = "";
+    el.style.left = cc.rect.left + "px";
+    el.style.top = cc.rect.top + "px";
+    el.style.width = cc.rect.width + "px";
+    el.style.height = cc.rect.height + "px";
+  }
+  place();
+  if(c.el && !reduced()){
+    c.el.classList.remove("gdfx-shake");
+    void c.el.offsetWidth;
+    c.el.classList.add("gdfx-shake");
+    setTimeout(function(){ c.el.classList.remove("gdfx-shake"); }, 500);
+  }
+  var tick = setInterval(place, 120);
+  var timer = setTimeout(function(){
+    el.classList.add("out");
+    setTimeout(function(){ clearAftermath(seat); }, 360);
+  }, AFTER_MS);
+  aftermaths[seat] = { el:el, timer:timer, tick:tick };
+  logEv("aftermath", { seat:seat, kind:fx.after, ms:AFTER_MS });
+}
+
+/* ---------- 飞行小特效 ---------- */
+function flyTo(icon, from, seat, fx, isFinished, delay){
+  setTimeout(function(){
+    var c = seatCenter(seat);
+    if(!c || typeof document === "undefined") return;
+    var el = document.createElement("div");
+    el.className = "gdfx-fly";
+    el.setAttribute("data-gdfx-fly", String(seat));
+    el.textContent = icon;
+    el.style.fontSize = "44px";
+    el.style.left = from.x + "px";
+    el.style.top = from.y + "px";
+    document.body.appendChild(el);
+    var dx = c.x - from.x, dy = c.y - from.y;
+    var dur = reduced() ? 260 : 560;
+    var done = function(){
+      if(el.parentNode) el.parentNode.removeChild(el);
+      var cc = seatCenter(seat);
+      if(cc){
+        var hit = document.createElement("div");
+        hit.className = "gdfx-hitburst";
+        hit.textContent = "💥";
+        hit.style.fontSize = "52px";
+        hit.style.left = cc.x + "px";
+        hit.style.top = cc.y + "px";
+        document.body.appendChild(hit);
+        setTimeout(function(){
+          if(hit.parentNode) hit.parentNode.removeChild(hit);
+        }, 480);
+      }
+      logEv("hit", { seat:seat, kind:fx.after });
+      /* 飞行途中刚出完：不加后遗症 */
+      if(isFinished && isFinished(seat)) return;
+      applyAftermath(seat, fx);
+    };
+    if(el.animate){
+      var anim = el.animate([
+        { transform:"translate(-50%,-50%) rotate(0deg) scale(.7)" },
+        { transform:"translate(calc(-50% + " + (dx * 0.5) + "px),calc(-50% + "
+            + (dy * 0.5 - 90) + "px)) rotate(200deg) scale(1.1)", offset:0.55 },
+        { transform:"translate(calc(-50% + " + dx + "px),calc(-50% + "
+            + dy + "px)) rotate(360deg) scale(1)" }
+      ], { duration:dur, easing:"cubic-bezier(.3,.6,.4,1)", fill:"forwards" });
+      var fired = false;
+      anim.onfinish = function(){ if(!fired){ fired = true; done(); } };
+      setTimeout(function(){ if(!fired){ fired = true; done(); } }, dur + 120);
+    } else {
+      el.style.transition = "transform " + dur + "ms ease";
+      requestAnimationFrame(function(){
+        el.style.transform = "translate(calc(-50% + " + dx + "px),calc(-50% + "
+          + dy + "px)) rotate(360deg)";
+      });
+      setTimeout(done, dur + 30);
+    }
+  }, delay || 0);
+}
+function burstParticles(x, y, icons, count){
+  if(typeof document === "undefined") return;
+  for(var i = 0; i < count; i++){
+    var p = document.createElement("div");
+    p.className = "gdfx-particle";
+    p.textContent = icons[i % icons.length];
+    p.style.fontSize = (20 + (i % 3) * 8) + "px";
+    p.style.left = x + "px";
+    p.style.top = y + "px";
+    var a = (i / count) * Math.PI * 2 + Math.random() * 0.5;
+    var dist = 90 + Math.random() * 110;
+    p.style.setProperty("--dx", Math.cos(a) * dist + "px");
+    p.style.setProperty("--dy", Math.sin(a) * dist - 30 + "px");
+    p.style.setProperty("--rot", (Math.random() * 260 - 130) + "deg");
+    document.body.appendChild(p);
+    (function(el){ setTimeout(function(){
+      if(el.parentNode) el.parentNode.removeChild(el);
+    }, 760); })(p);
+  }
+}
+
+/* ---------- 牌型三段式：中央大特效 -> 中央爆开 -> 分小特效命中 ---------- */
+var centralTimer = 0;
+function playCombo(opts){
+  opts = opts || {};
+  var fx = comboFx(opts.combo);
+  if(!fx || typeof document === "undefined") return null;
+  var targets = targetsFor(opts.actor, opts.finished);
+  var cx = root.innerWidth / 2;
+  var cy = Math.max(150, root.innerHeight * 0.36);
+  var wrap = document.createElement("div");
+  wrap.className = "gdfx-central";
+  wrap.setAttribute("data-gdfx-central", fx.kind);
+  wrap.style.left = cx + "px";
+  wrap.style.top = cy + "px";
+  wrap.innerHTML = '<span class="gdfx-big" style="font-size:' + fx.size
+    + 'px">' + fx.big + '</span><span class="gdfx-label" style="font-size:'
+    + (fx.kind === "bomb" ? 22 : 19) + 'px">' + fx.label + "</span>";
+  document.body.appendChild(wrap);
+  logEv("central", { kind:fx.kind, tier:fx.tier, targets:targets.slice() });
+  fxSound(fx.kind);
+  var charge = reduced() ? 260 : 480;
+  clearTimeout(centralTimer);
+  centralTimer = setTimeout(function(){
+    /* 第二段：大特效先在中央爆开 */
+    wrap.classList.add("burst");
+    var ring = document.createElement("div");
+    ring.className = "gdfx-ring";
+    ring.style.left = cx + "px";
+    ring.style.top = cy + "px";
+    ring.style.border = "6px solid " + fx.ring;
+    document.body.appendChild(ring);
+    setTimeout(function(){
+      if(ring.parentNode) ring.parentNode.removeChild(ring);
+    }, 600);
+    burstParticles(cx, cy, fx.particles,
+      fx.kind === "bomb" ? 16 : 10);
+    if(fx.kind === "bomb" && (fx.tier === "6" || fx.tier === "7"
+        || fx.tier === "kings") && !reduced()){
+      var flash = document.createElement("div");
+      flash.className = "gdfx-flash";
+      document.body.appendChild(flash);
+      setTimeout(function(){
+        if(flash.parentNode) flash.parentNode.removeChild(flash);
+      }, 380);
+      if(document.body.animate)
+        document.body.animate([
+          { transform:"translate(0,0)" }, { transform:"translate(-5px,3px)" },
+          { transform:"translate(5px,-3px)" }, { transform:"translate(0,0)" }
+        ], { duration:320 });
+    }
+    logEv("burst", { kind:fx.kind });
+    setTimeout(function(){
+      if(wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    }, 320);
+    /* 第三段：爆开约 200ms 后才分出小特效，飞向仍在打的玩家 */
+    targets.forEach(function(seat, i){
+      flyTo(fx.small, { x:cx, y:cy }, seat, fx, opts.isFinished, 200 + i * 70);
+    });
+    logEv("split", { kind:fx.kind, count:targets.length });
+  }, charge);
+  return fx;
+}
+
+/* 被命中的真人屏幕：主牌桌区域超大道具糊屏约 1.35 秒 */
+var bigScreenEl = null, bigScreenTimer = 0;
+function bigScreen(item){
+  if(typeof document === "undefined") return;
+  if(bigScreenEl && bigScreenEl.parentNode)
+    bigScreenEl.parentNode.removeChild(bigScreenEl);
+  clearTimeout(bigScreenTimer);
+  var el = document.createElement("div");
+  el.className = "gdfx-bigscreen gdfx-big-" + item.after;
+  el.setAttribute("data-gdfx-bigscreen", item.id);
+  var dripColor = { tomato:"rgba(210,45,32,.8)", water:"rgba(60,160,240,.8)",
+    tea:"rgba(170,115,50,.8)", egg:"rgba(245,190,35,.85)" }[item.after];
+  var inner = "";
+  if(item.after === "hammer") inner += '<span class="gdfx-crack">✳</span>';
+  if(item.after === "bandage") inner += '<span class="gdfx-cross">✕</span>';
+  if(dripColor){
+    [12, 30, 52, 71, 88].forEach(function(left, i){
+      inner += '<span class="gdfx-drip" style="left:' + left
+        + '%;background:' + dripColor + ';animation-delay:' + (i * 0.09)
+        + 's"></span>';
+    });
+  }
+  inner += '<span class="gdfx-big-icon">' + item.icon + "</span>"
+    + '<span class="gdfx-big-bubble">' + (item.big || item.bubble) + "</span>";
+  el.innerHTML = inner;
+  document.body.appendChild(el);
+  bigScreenEl = el;
+  burstParticles(root.innerWidth / 2, root.innerHeight * 0.44,
+    item.particles, 18);
+  logEv("bigscreen", { item:item.id });
+  bigScreenTimer = setTimeout(function(){
+    if(el.parentNode) el.parentNode.removeChild(el);
+    if(bigScreenEl === el) bigScreenEl = null;
+  }, 1400);
+}
+
+/* ---------- 嘲讽投掷 ---------- */
+function throwTaunt(opts){
+  opts = opts || {};
+  var item = tauntById(opts.item);
+  if(!item || typeof document === "undefined") return null;
+  var targets = (opts.targets || []).slice();
+  var from = seatCenter(opts.fromSeat);
+  var start = from ? { x:from.x, y:from.y }
+    : { x:root.innerWidth - 60, y:root.innerHeight * 0.4 };
+  var fx = { after:item.after, emoji:item.emoji, bubble:item.bubble, tier:"" };
+  fxSound(item.id);
+  /* 本机真人被命中：自己屏幕主牌桌区超大糊屏；投掷者不在目标里不触发，
+     已出完玩家已被目标过滤、不会触发 */
+  if(opts.localSeat != null && targets.indexOf(opts.localSeat) >= 0
+      && !(opts.isFinished && opts.isFinished(opts.localSeat))){
+    setTimeout(function(){ bigScreen(item); }, reduced() ? 120 : 520);
+  }
+  targets.forEach(function(seat, i){
+    flyTo(item.icon, start, seat, fx, opts.isFinished, i * 90);
+  });
+  logEv("taunt", { item:item.id, from:opts.fromSeat, targets:targets.slice() });
+  return item;
+}
+
+/* ---------- 右侧嘲讽面板 ---------- */
+var panelState = null; /* {rootEl, getState, onThrow, btn, panel, mode, aiming, cooldownUntil} */
+function panelTargets(){
+  if(!panelState) return [];
+  var st = panelState.getState() || {};
+  if(!st.active || st.mySeat == null || st.mySeat < 0) return [];
+  return targetsFor(st.mySeat, st.finished);
+}
+function refreshPanel(){
+  if(!panelState) return;
+  var st = panelState.getState() || {};
+  var targets = panelTargets();
+  var visible = !!(panelState.rootEl && panelState.rootEl.isConnected
+    && panelState.rootEl.querySelector
+    && panelState.rootEl.querySelector("[data-gd-seat]")
+    && panelState.rootEl.offsetParent !== null);
+  panelState.btn.classList.toggle("hidden", !visible);
+  if(!visible){ panelState.panel.classList.add("hidden"); cancelAim(); }
+  panelState.btn.disabled = !targets.length;
+  panelState.btn.textContent = targets.length ? "😜 嘲讽" : "😜 没人可扔";
+  Array.prototype.forEach.call(
+    panelState.panel.querySelectorAll(".gdfx-taunt-item"), function(b){
+      b.disabled = !targets.length;
+    });
+  var tip = panelState.panel.querySelector(".gdfx-taunt-tip");
+  if(tip) tip.textContent = !targets.length
+    ? "没人可扔啦：其他玩家都出完啦。"
+    : panelState.mode === "one"
+      ? "指定一人：点道具后，再点一位还在打的玩家，只扔他一个。已出完的玩家扔不到。"
+      : "扔全部：点道具就同时朝所有还在打的玩家各扔一个。已出完的玩家自动跳过。";
+  Array.prototype.forEach.call(
+    panelState.panel.querySelectorAll("[data-gdfx-mode]"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-gdfx-mode") === panelState.mode);
+    });
+}
+function cancelAim(){
+  if(!panelState || !panelState.aiming) return;
+  panelState.aiming = null;
+  if(panelState.banner && panelState.banner.parentNode)
+    panelState.banner.parentNode.removeChild(panelState.banner);
+  panelState.banner = null;
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-gd-seat].gdfx-aim"), function(el){
+      el.classList.remove("gdfx-aim");
+      el.removeEventListener("click", aimClick, true);
+    });
+}
+function aimClick(e){
+  if(!panelState || !panelState.aiming) return;
+  var el = e.target.closest ? e.target.closest("[data-gd-seat]") : null;
+  if(!el) return;
+  var seat = +el.getAttribute("data-gd-seat");
+  if(panelTargets().indexOf(seat) < 0) return;
+  e.preventDefault(); e.stopPropagation();
+  var item = panelState.aiming;
+  cancelAim();
+  doThrow(item, [seat]);
+}
+function doThrow(itemId, targets){
+  var now = Date.now();
+  if(panelState && now < panelState.cooldownUntil) return;
+  if(panelState) panelState.cooldownUntil = now + 700;
+  var st = panelState.getState() || {};
+  throwTaunt({ item:itemId, fromSeat:st.mySeat, targets:targets,
+    localSeat:st.mySeat,
+    isFinished:function(s){
+      var cur = panelState.getState() || {};
+      return (cur.finished || []).indexOf(s) >= 0;
+    } });
+  if(panelState.onThrow) panelState.onThrow(itemId, targets.slice());
+  refreshPanel();
+}
+function startAim(itemId){
+  cancelAim();
+  panelState.aiming = itemId;
+  panelState.panel.classList.add("hidden");
+  var item = tauntById(itemId);
+  var banner = document.createElement("div");
+  banner.className = "gdfx-aim-banner";
+  banner.innerHTML = "<span>" + item.icon + " 点一位玩家扔" + item.name
+    + "</span>";
+  var cancel = document.createElement("button");
+  cancel.type = "button";
+  cancel.textContent = "取消";
+  cancel.onclick = cancelAim;
+  banner.appendChild(cancel);
+  document.body.appendChild(banner);
+  panelState.banner = banner;
+  panelTargets().forEach(function(seat){
+    var el = seatEl(seat);
+    if(el){
+      el.classList.add("gdfx-aim");
+      el.addEventListener("click", aimClick, true);
+    }
+  });
+  logEv("aim", { item:itemId, targets:panelTargets() });
+}
+function mountTaunt(opts){
+  if(typeof document === "undefined" || !opts || !opts.rootEl) return;
+  if(!panelState){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gdfx-taunt-btn hidden";
+    btn.setAttribute("aria-label", "打开嘲讽道具面板");
+    btn.textContent = "😜 嘲讽";
+    var panel = document.createElement("div");
+    panel.className = "gdfx-taunt-panel hidden";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "嘲讽道具");
+    panel.innerHTML = '<div class="gdfx-taunt-head"><b>😜 嘲讽道具</b>'
+      + '<button type="button" class="gdfx-taunt-close" aria-label="关闭">✕</button></div>'
+      + '<div class="gdfx-taunt-modes">'
+      + '<button type="button" data-gdfx-mode="one">🎯 指定一人</button>'
+      + '<button type="button" data-gdfx-mode="all">💥 扔全部</button></div>'
+      + '<div class="gdfx-taunt-grid">'
+      + TAUNTS.map(function(t){
+          return '<button type="button" class="gdfx-taunt-item" data-gdfx-item="'
+            + t.id + '" aria-label="扔' + t.name + '"><span class="ic">'
+            + t.icon + '</span><span class="nm">' + t.name
+            + '</span><span class="free">免费</span></button>';
+        }).join("")
+      + '</div><div class="gdfx-taunt-tip"></div>';
+    document.body.appendChild(btn);
+    document.body.appendChild(panel);
+    panelState = { rootEl:opts.rootEl, getState:opts.getState,
+      onThrow:opts.onThrow, btn:btn, panel:panel, mode:"one",
+      aiming:null, banner:null, cooldownUntil:0 };
+    btn.addEventListener("click", function(){
+      panel.classList.toggle("hidden");
+      refreshPanel();
+    });
+    panel.querySelector(".gdfx-taunt-close").addEventListener("click",
+      function(){ panel.classList.add("hidden"); });
+    Array.prototype.forEach.call(panel.querySelectorAll("[data-gdfx-mode]"),
+      function(b){
+        b.addEventListener("click", function(){
+          panelState.mode = b.getAttribute("data-gdfx-mode");
+          cancelAim();
+          refreshPanel();
+        });
+      });
+    Array.prototype.forEach.call(panel.querySelectorAll("[data-gdfx-item]"),
+      function(b){
+        b.addEventListener("click", function(){
+          var itemId = b.getAttribute("data-gdfx-item");
+          var targets = panelTargets();
+          if(!targets.length) return;
+          if(panelState.mode === "all"){
+            panel.classList.add("hidden");
+            doThrow(itemId, targets);
+          } else {
+            startAim(itemId);
+          }
+        });
+      });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape"){ cancelAim(); panel.classList.add("hidden"); }
+    });
+    setInterval(refreshPanel, 600);
+  }
+  panelState.rootEl = opts.rootEl;
+  panelState.getState = opts.getState;
+  panelState.onThrow = opts.onThrow;
+  refreshPanel();
+}
+
+root.ParkGdFx = {
+  playCombo: playCombo,
+  throwTaunt: throwTaunt,
+  mountTaunt: mountTaunt,
+  bigScreen: bigScreen,
+  comboKind: comboKind,
+  comboFx: comboFx,
+  targetsFor: targetsFor,
+  tauntById: tauntById,
+  TAUNTS: TAUNTS,
+  AFTER_MS: AFTER_MS,
+  _events: events,
+  _refreshPanel: refreshPanel
+};
+})(typeof window !== "undefined" ? window : globalThis);
+
 /* ================= 联机同桌牌局引擎：掼蛋 + UNO =================
    真人同桌同一局，空位电脑补。架构：房主权威 + 种子 + 动作日志重演。
    每端用同一种子建引擎，发牌/洗牌/洗弃牌堆只走种子 RNG（mulberry32），
@@ -7868,6 +8735,9 @@ root.ParkTable.guandan = function(rawCtx){
       finished.push(seat);
       lastActions[seat] = { kind: "done", place: finished.length };
     }
+    /* 牌型三段式特效（纯表现层）：各端本地按同一出牌事件触发，
+       已出完玩家免疫；重连重演时房间层抑制，不重复播放 */
+    if(ctx.cfg.onPlayFx) ctx.cfg.onPlayFx(seat, combo, finished.slice());
     if(placements()){ settleRound(); return; }
     current = nextActive(seat);
     if(lastPlay && current === lastPlay.seat){ lastPlay = null; passes = 0; }
@@ -8012,6 +8882,10 @@ root.ParkTable.guandan = function(rawCtx){
                count: quizCount[current], counts: quizCount.slice() };
     },
     /* 本局答题进度（界面/验证用）：每人已答道数与触发排期 */
+    /* 特效层状态（嘲讽目标过滤/已出完免疫用） */
+    fxState: function(){
+      return { finished: finished.slice(), phase: phase, over: over };
+    },
     quizState: function(){
       return { rule: quizRule, counts: quizCount.slice(),
                turns: quizTurnNo.slice(),
@@ -8150,7 +9024,7 @@ root.ParkTable.guandan = function(rawCtx){
         else if(act && act.kind === "done")
           playHtml = '<b>' + PLACE_NAME[act.place] + (act.place === 1 ? " 🏆" : "") + "</b>";
         var now = !over && current === idx;
-        return '<div style="flex:1;min-width:0;' + BOX
+        return '<div data-gd-seat="' + idx + '" style="flex:1;min-width:0;' + BOX
           + (now ? "outline:2px solid var(--sage,#5f7d5a);" : "") + '">'
           + '<div style="font-weight:700;white-space:nowrap;overflow:hidden;'
           + 'text-overflow:ellipsis;">' + escFn(seats[idx].name)
@@ -8354,7 +9228,9 @@ root.ParkTable.guandan = function(rawCtx){
       html += '<div style="' + BOX + 'margin-bottom:8px;">' + center + "</div>";
 
       /* 我的手牌（只显示自己的；他人只在座位框显示张数） */
-      html += '<div style="font-weight:700;margin-bottom:4px;">'
+      html += '<div data-gd-seat="' + mySeat + '" style="font-weight:700;'
+        + 'margin-bottom:4px;padding:6px 10px;border-radius:12px;'
+        + 'background:var(--surface,#fff);border:1px solid var(--border,#ddd);">'
         + escFn(seats[mySeat].name) + "（我）· 还剩 " + hands[mySeat].length
         + " 张 · " + seatTag((mySeat + 2) % 4, mySeat, true) + "是 "
         + escFn(seats[(mySeat + 2) % 4].name) + "</div>";
@@ -8455,6 +9331,19 @@ root.ParkTable.guandan = function(rawCtx){
         + "</details>";
 
       el.innerHTML = html;
+      /* 右侧嘲讽道具面板（自己头游观战也可扔；已出完免疫） */
+      if(root.ParkGdFx && mySeat >= 0 && el.querySelector){
+        root.ParkGdFx.mountTaunt({
+          rootEl: el,
+          getState: function(){
+            return { mySeat: mySeat, finished: finished.slice(),
+                     active: !over && phase === "play" };
+          },
+          onThrow: function(item, targets){
+            if(ctx.cfg.onTaunt) ctx.cfg.onTaunt(item, targets);
+          }
+        });
+      }
       if(!el.querySelectorAll) return;
       function rerender(){ if(lastEl) engine.render(lastEl, lastSend); }
       Array.prototype.forEach.call(el.querySelectorAll("[data-gd-quiz]"),
@@ -10359,7 +11248,7 @@ RoomClient.prototype.onMsg = function(m){
   } else if(m.t === "playing"){
     this.cfg = m.cfg; this.seats = m.seats || null;
     if(this.hooks.onCfg) this.hooks.onCfg(m.cfg, true, m.seats || null);
-  } else if(m.t === "act" || m.t === "applied" || m.t === "sync-req" || m.t === "sync" || m.t === "quiz-clock"){
+  } else if(m.t === "act" || m.t === "applied" || m.t === "sync-req" || m.t === "sync" || m.t === "quiz-clock" || m.t === "taunt"){
     if(this.hooks.onTableMsg) this.hooks.onTableMsg(m);
   } else if(m.t === "prog"){
     if(m.p && m.p.id) this.prog[m.p.id] = m.p;
@@ -10835,6 +11724,33 @@ function buildQuizQuestions(cfg){
   }
   return out.slice(0, 600);
 }
+/* 掼蛋特效回调：牌型特效各端本地触发（重演抑制）；嘲讽经频道广播
+   临时消息让其他真人看到，不进动作日志、重连不回放。旧客户端
+   不认识 taunt 消息会直接忽略，不崩局。 */
+function gdFxCfg(cfg){
+  if(cfg.g !== "guandan") return {};
+  return {
+    onPlayFx: function(seat, combo, finished){
+      if(!tableSession || tableSession.replaying || !window.ParkGdFx) return;
+      window.ParkGdFx.playCombo({ combo:combo, actor:seat,
+        finished:finished,
+        isFinished:function(s){
+          var st = tableSession && tableSession.engine.fxState
+            ? tableSession.engine.fxState() : null;
+          return !!(st && st.finished.indexOf(s) >= 0);
+        } });
+    },
+    onTaunt: function(item, targets){
+      var ts = tableSession;
+      if(!ts || !room) return;
+      var id = rid() + "-" + Date.now();
+      ts.seenTaunts = ts.seenTaunts || {};
+      ts.seenTaunts[id] = 1;
+      room.send({ t:"taunt", id:id, seat:ts.mySeat, item:item,
+                  targets:targets, at:Date.now() });
+    }
+  };
+}
 function launchTableGame(cfg, seats){
   clearTimers();
   state.mode = "room";
@@ -10864,7 +11780,8 @@ function launchTableGame(cfg, seats){
   var engineCfg = Object.assign({}, cfg, { hostSeat: hostSeat >= 0 ? hostSeat : 0,
     quiz: cfg.g === "guandan" && cfg.qz ? 1 : 0,
     quizRule: cfg.qr === "light3" ? "light3" : "every",
-    questions: cfg.g === "guandan" && cfg.qz ? buildQuizQuestions(cfg) : null });
+    questions: cfg.g === "guandan" && cfg.qz ? buildQuizQuestions(cfg) : null },
+    gdFxCfg(cfg));
   var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:engineCfg });
   if(tableSession){ clearTimeout(tableSession.aiTimer);
     clearTimeout(tableSession.quizTimer); clearInterval(tableSession.quizTick); }
@@ -11036,11 +11953,14 @@ function onTableMsg(m){
       mySeat:ts.mySeat, cfg:Object.assign({}, ts.cfg, { hostSeat: hs >= 0 ? hs : 0,
         quiz: ts.cfg.g === "guandan" && ts.cfg.qz ? 1 : 0,
         quizRule: ts.cfg.qr === "light3" ? "light3" : "every",
-        questions: ts.cfg.g === "guandan" && ts.cfg.qz ? buildQuizQuestions(ts.cfg) : null }) });
+        questions: ts.cfg.g === "guandan" && ts.cfg.qz ? buildQuizQuestions(ts.cfg) : null },
+        gdFxCfg(ts.cfg)) });
     ts.log = []; ts.seq = 0; ts.finished = false;
     clearTimeout(ts.quizTimer); clearInterval(ts.quizTick); ts.quizTick = null;
     ts.quizClock = m.quizClock || null;
+    ts.replaying = true; /* 重演日志不重播牌型特效，嘲讽不进日志 */
     m.log.forEach(function(e){ applyTableAction(e.seat, e.action); });
+    ts.replaying = false;
     maybeQuizClock();
     renderTable(); updateQuizCountdownDom();
     toast("牌局已恢复，继续玩");
@@ -11054,6 +11974,43 @@ function onTableMsg(m){
     return;
   }
   if(!tableSession) return;
+  if(m.t === "taunt"){
+    var ts2 = tableSession;
+    if(ts2.cfg.g !== "guandan" || !window.ParkGdFx) return;
+    if(!m.id || !window.ParkGdFx.tauntById(m.item)) return;
+    if(typeof m.at !== "number" || Math.abs(Date.now() - m.at) > 20000)
+      return; /* 过期消息忽略 */
+    ts2.seenTaunts = ts2.seenTaunts || {};
+    if(ts2.seenTaunts[m.id]) return; /* 重复消息忽略 */
+    var fromSeat = m.seat | 0;
+    if(fromSeat < 0 || fromSeat > 3 || !ts2.seats[fromSeat]) return;
+    if(ts2.seats[fromSeat].id !== m.from){
+      var sender2 = room.players.filter(function(pl){
+        return pl.id === m.from; })[0];
+      var present2 = {};
+      room.players.forEach(function(pl){ present2[pl.id] = 1; });
+      if(!(sender2 && sender2.name === ts2.seats[fromSeat].name
+          && !present2[ts2.seats[fromSeat].id])) return;
+    }
+    ts2.seenTaunts[m.id] = 1;
+    var fxSt = ts2.engine.fxState ? ts2.engine.fxState()
+      : { finished:[], phase:"play", over:false };
+    if(fxSt.over || fxSt.phase !== "play") return;
+    var tgts = (Array.isArray(m.targets) ? m.targets : [])
+      .map(function(x){ return x | 0; })
+      .filter(function(x, i, arr){
+        return x >= 0 && x <= 3 && x !== fromSeat
+          && fxSt.finished.indexOf(x) < 0 && arr.indexOf(x) === i;
+      });
+    if(!tgts.length) return;
+    window.ParkGdFx.throwTaunt({ item:m.item, fromSeat:fromSeat,
+      targets:tgts, localSeat:ts2.mySeat,
+      isFinished:function(s){
+        var cur = ts2.engine.fxState ? ts2.engine.fxState() : fxSt;
+        return cur.finished.indexOf(s) >= 0;
+      } });
+    return;
+  }
   if(m.t === "act"){
     if(!room.isHost()) return;
     var seat = m.seat;
