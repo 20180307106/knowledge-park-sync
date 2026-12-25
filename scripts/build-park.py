@@ -65,7 +65,17 @@ for _item in _hr:
 assert all(p["key"] != "hr" for p in _packs), "人力资源包已存在"
 _packs.append({"key": "hr", "name": "人力资源", "tagline": "招聘绩效薪酬 · 情景判断",
                "kind": "topic", "items": _hr})
-print("pack hr", len(_hr), "total packs", len(_packs),
+print("pack hr", len(_hr))
+# 1.8) 新增「综合知识」知识包（100 道四选一，park-src/comprehensive-pack.json）
+_comp = json.load(open(os.path.join(ROOT, "park-src/comprehensive-pack.json"), encoding="utf-8"))
+assert len(_comp) == 100, f"综合知识题量应为100，实际{len(_comp)}"
+assert len({i["question"] for i in _comp}) == len(_comp), "综合知识题干重复"
+for _item in _comp:
+    assert len(_item["distractors"]) == 3 and _item["answer"] not in _item["distractors"]
+assert all(p["key"] != "comp" for p in _packs), "综合知识包已存在"
+_packs.append({"key": "comp", "name": "综合知识", "tagline": "历史地理科学 · 综合素养",
+               "kind": "topic", "items": _comp})
+print("pack comp", len(_comp), "total packs", len(_packs),
       "total items", sum(len(p["items"]) for p in _packs))
 html = html[:_m.start(1)] + json.dumps(_packs, ensure_ascii=False) + html[_m.end(1):]
 
@@ -86,10 +96,10 @@ html = html.replace(
     "联机房间则各自打开邀请链接进同一个大厅，准备好一起开始；邀请码版保留作异步备用。")
 html = html.replace(
     "九个知识包每包 50 条，出题真随机、问法会变",
-    "十一个知识包共 1040 道题（英语包 160 道以商务英语为主，销售 SOP 包与人力资源包各 100 道，其余八包各 85 道），出题真随机、问法会变")
+    "十二个知识包共 1140 道题（英语包 160 道以商务英语为主，销售 SOP、人力资源与综合知识包各 100 道，其余八包各 85 道），出题真随机、问法会变")
 html = html.replace(
     "每包 50 条，十一款游戏共用同一个题池",
-    "英语包 160 道以商务英语为主、销售 SOP 包与人力资源包各 100 道、其余知识包各 85 道，十一款游戏共用同一个题池")
+    "英语包 160 道以商务英语为主、销售 SOP、人力资源与综合知识包各 100 道、其余知识包各 85 道，十一款游戏共用同一个题池")
 
 # 2.1) 主题颜色：展开区收成一个按钮，点击弹出颜色设置面板（park-src/theme-panel.*）
 _theme_old = """    <div class="themebar">
@@ -199,7 +209,7 @@ _hero_re = re.compile(r'    <div class="hero">.*?\n    </div>\n', re.S)
 _hero_new = '''    <div class="hero candy-hero">
       <img class="candy-hero-img" src="park-assets/ref-hero.webp" alt="边玩边学知识乐园大冒险" />
       <div class="candy-hero-foot">
-        <span class="candy-sub">⭐ 十一款游戏 · 十一个知识包 · 1040 道题</span>
+        <span class="candy-sub">⭐ 十一款游戏 · 十二个知识包 · 1140 道题</span>
         <span class="bubble" id="heroBubble">欢迎来到知识乐园！选个知识包，再挑一款游戏开玩吧。</span>
       </div>
     </div>

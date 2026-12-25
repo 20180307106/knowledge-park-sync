@@ -1,0 +1,1502 @@
+[
+  {
+    "key": "comp-0",
+    "term": "秦统一六国",
+    "meaning": "公元前221年秦完成统一",
+    "question": "秦始皇完成统一六国是在哪一年？",
+    "answer": "公元前221年",
+    "distractors": [
+      "公元前230年",
+      "公元前206年",
+      "公元221年"
+    ],
+    "explanation": "公元前221年秦灭齐完成统一，建立中国历史上第一个大一统王朝。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-1",
+    "term": "张骞出使西域",
+    "meaning": "汉武帝派张骞通西域",
+    "question": "张骞出使西域是在哪位皇帝在位时期？",
+    "answer": "汉武帝",
+    "distractors": [
+      "汉高祖",
+      "汉文帝",
+      "汉光武帝"
+    ],
+    "explanation": "汉武帝派张骞出使西域，开辟了丝绸之路的通道。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-2",
+    "term": "玄奘西行",
+    "meaning": "唐代高僧玄奘赴天竺取经",
+    "question": "《大唐西域记》记录的是谁的西行见闻？",
+    "answer": "玄奘",
+    "distractors": [
+      "鉴真",
+      "法显",
+      "义净"
+    ],
+    "explanation": "玄奘西行天竺取经，回国后口述成《大唐西域记》。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-3",
+    "term": "活字印刷",
+    "meaning": "毕昇发明泥活字印刷",
+    "question": "活字印刷术的发明者是？",
+    "answer": "毕昇",
+    "distractors": [
+      "蔡伦",
+      "沈括",
+      "王祯"
+    ],
+    "explanation": "北宋毕昇发明泥活字，沈括在《梦溪笔谈》中记载了此事。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-4",
+    "term": "郑和下西洋",
+    "meaning": "明代郑和七下西洋",
+    "question": "郑和下西洋最远到达了哪里？",
+    "answer": "非洲东海岸",
+    "distractors": [
+      "美洲西海岸",
+      "欧洲地中海",
+      "澳大利亚"
+    ],
+    "explanation": "郑和船队最远到达非洲东海岸和红海沿岸。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-5",
+    "term": "鸦片战争",
+    "meaning": "1840年第一次鸦片战争爆发",
+    "question": "第一次鸦片战争爆发于哪一年？",
+    "answer": "1840年",
+    "distractors": [
+      "1839年",
+      "1856年",
+      "1860年"
+    ],
+    "explanation": "1840年英军发动第一次鸦片战争，1842年签订《南京条约》。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-6",
+    "term": "辛亥革命",
+    "meaning": "1911年武昌起义推翻清朝",
+    "question": "辛亥革命爆发的标志事件是？",
+    "answer": "武昌起义",
+    "distractors": [
+      "黄花岗起义",
+      "保路运动",
+      "广州起义"
+    ],
+    "explanation": "1911年10月10日武昌起义打响辛亥革命第一枪。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-7",
+    "term": "五四运动",
+    "meaning": "1919年学生爱国运动",
+    "question": "五四运动爆发的直接导火索是？",
+    "answer": "巴黎和会外交失败",
+    "distractors": [
+      "袁世凯称帝",
+      "军阀混战",
+      "日本提出二十一条"
+    ],
+    "explanation": "巴黎和会决定将德国在山东权益转交日本，引发学生抗议。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-8",
+    "term": "长征",
+    "meaning": "1934—1936年红军战略转移",
+    "question": "红军长征的出发地是？",
+    "answer": "江西瑞金",
+    "distractors": [
+      "陕西延安",
+      "贵州遵义",
+      "四川泸定"
+    ],
+    "explanation": "1934年中央红军从江西瑞金出发，1936年在陕北会师。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-9",
+    "term": "新中国成立",
+    "meaning": "1949年10月1日开国大典",
+    "question": "中华人民共和国成立于哪一天？",
+    "answer": "1949年10月1日",
+    "distractors": [
+      "1949年9月21日",
+      "1945年10月1日",
+      "1950年10月1日"
+    ],
+    "explanation": "1949年10月1日开国大典在北京天安门广场举行。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-10",
+    "term": "文艺复兴",
+    "meaning": "14世纪始于意大利的思想文化运动",
+    "question": "文艺复兴运动最早兴起于哪个国家？",
+    "answer": "意大利",
+    "distractors": [
+      "法国",
+      "英国",
+      "西班牙"
+    ],
+    "explanation": "14世纪文艺复兴在意大利城邦兴起，后扩散到欧洲。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-11",
+    "term": "工业革命",
+    "meaning": "18世纪始于英国的机器生产变革",
+    "question": "工业革命最早开始于哪个国家？",
+    "answer": "英国",
+    "distractors": [
+      "法国",
+      "德国",
+      "美国"
+    ],
+    "explanation": "18世纪60年代英国率先以机器生产代替手工劳动。",
+    "category": "综合知识·历史",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-12",
+    "term": "长江",
+    "meaning": "中国最长河流",
+    "question": "中国最长的河流是？",
+    "answer": "长江",
+    "distractors": [
+      "黄河",
+      "珠江",
+      "黑龙江"
+    ],
+    "explanation": "长江全长约6300公里，是中国第一长河。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-13",
+    "term": "黄河入海口",
+    "meaning": "黄河注入渤海",
+    "question": "黄河最终注入哪个海？",
+    "answer": "渤海",
+    "distractors": [
+      "黄海",
+      "东海",
+      "南海"
+    ],
+    "explanation": "黄河经山东东营注入渤海。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-14",
+    "term": "珠穆朗玛峰",
+    "meaning": "世界最高峰，位于喜马拉雅山脉",
+    "question": "世界最高峰珠穆朗玛峰位于哪条山脉？",
+    "answer": "喜马拉雅山脉",
+    "distractors": [
+      "昆仑山脉",
+      "天山山脉",
+      "阿尔卑斯山脉"
+    ],
+    "explanation": "珠峰位于中国与尼泊尔边境的喜马拉雅山脉中段。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-15",
+    "term": "撒哈拉沙漠",
+    "meaning": "世界最大热带沙漠，位于非洲北部",
+    "question": "撒哈拉沙漠位于哪个大洲？",
+    "answer": "非洲",
+    "distractors": [
+      "亚洲",
+      "大洋洲",
+      "南美洲"
+    ],
+    "explanation": "撒哈拉位于非洲北部，是世界最大的热带沙漠。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-16",
+    "term": "亚马孙河",
+    "meaning": "南美洲大河，流量世界第一",
+    "question": "亚马孙河流经哪个大洲？",
+    "answer": "南美洲",
+    "distractors": [
+      "北美洲",
+      "非洲",
+      "欧洲"
+    ],
+    "explanation": "亚马孙河在南美洲，流量居世界各河之首。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-17",
+    "term": "太平洋",
+    "meaning": "世界最大海洋",
+    "question": "世界面积最大的海洋是？",
+    "answer": "太平洋",
+    "distractors": [
+      "大西洋",
+      "印度洋",
+      "北冰洋"
+    ],
+    "explanation": "太平洋约占地球表面积的三分之一。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-18",
+    "term": "澳大利亚首都",
+    "meaning": "堪培拉是澳大利亚首都",
+    "question": "澳大利亚的首都是？",
+    "answer": "堪培拉",
+    "distractors": [
+      "悉尼",
+      "墨尔本",
+      "珀斯"
+    ],
+    "explanation": "堪培拉是澳大利亚首都，悉尼是最大城市。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-19",
+    "term": "尼罗河",
+    "meaning": "非洲长河，注入地中海",
+    "question": "尼罗河最终注入？",
+    "answer": "地中海",
+    "distractors": [
+      "红海",
+      "大西洋",
+      "印度洋"
+    ],
+    "explanation": "尼罗河自南向北流经非洲东北部，注入地中海。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-20",
+    "term": "青藏高原",
+    "meaning": "世界最高高原",
+    "question": "被称为“世界屋脊”的是？",
+    "answer": "青藏高原",
+    "distractors": [
+      "黄土高原",
+      "云贵高原",
+      "内蒙古高原"
+    ],
+    "explanation": "青藏高原平均海拔4000米以上，是世界最高的高原。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-21",
+    "term": "地中海",
+    "meaning": "介于欧洲、非洲、亚洲之间",
+    "question": "地中海位于哪几个大洲之间？",
+    "answer": "欧洲、非洲和亚洲",
+    "distractors": [
+      "欧洲和北美洲",
+      "非洲和南美洲",
+      "亚洲和大洋洲"
+    ],
+    "explanation": "地中海被欧洲、非洲和亚洲环抱。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-22",
+    "term": "赤道",
+    "meaning": "地球最长的纬线",
+    "question": "赤道的纬度是？",
+    "answer": "0°",
+    "distractors": [
+      "23.5°",
+      "66.5°",
+      "90°"
+    ],
+    "explanation": "赤道是0°纬线，将地球分为南北两半球。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-23",
+    "term": "日本海沟与岛国",
+    "meaning": "日本由多个岛屿组成",
+    "question": "日本最大的岛屿是？",
+    "answer": "本州岛",
+    "distractors": [
+      "北海道",
+      "九州岛",
+      "四国岛"
+    ],
+    "explanation": "本州岛是日本面积最大的岛，东京位于其上。",
+    "category": "综合知识·地理",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-24",
+    "term": "光速",
+    "meaning": "真空中约每秒30万公里",
+    "question": "真空中的光速约为？",
+    "answer": "每秒30万公里",
+    "distractors": [
+      "每秒3万公里",
+      "每秒300万公里",
+      "每秒340米"
+    ],
+    "explanation": "光速约299792公里/秒，通常取每秒30万公里。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-25",
+    "term": "地球公转",
+    "meaning": "地球绕太阳一周约365.25天",
+    "question": "地球绕太阳公转一周大约需要？",
+    "answer": "365.25天",
+    "distractors": [
+      "360天",
+      "354天",
+      "366.25天"
+    ],
+    "explanation": "公转周期约365.25天，所以每四年设一个闰年。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-26",
+    "term": "碱基配对",
+    "meaning": "DNA中A与T配对、G与C配对",
+    "question": "DNA双螺旋中与腺嘌呤（A）配对的是？",
+    "answer": "胸腺嘧啶（T）",
+    "distractors": [
+      "鸟嘌呤（G）",
+      "胞嘧啶（C）",
+      "尿嘧啶（U）"
+    ],
+    "explanation": "DNA中A-T、G-C配对，U只出现在RNA中。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-27",
+    "term": "元素周期表",
+    "meaning": "氢是1号元素",
+    "question": "元素周期表中排在第一位的元素是？",
+    "answer": "氢",
+    "distractors": [
+      "氦",
+      "氧",
+      "碳"
+    ],
+    "explanation": "氢原子序数为1，是最轻的元素。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-28",
+    "term": "原子结构",
+    "meaning": "原子核由质子和中子组成",
+    "question": "原子核主要由哪两种粒子组成？",
+    "answer": "质子和中子",
+    "distractors": [
+      "质子和电子",
+      "中子和电子",
+      "电子和光子"
+    ],
+    "explanation": "质子和中子构成原子核，电子在核外运动。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-29",
+    "term": "达尔文进化论",
+    "meaning": "自然选择学说",
+    "question": "提出以自然选择为核心的进化论的科学家是？",
+    "answer": "达尔文",
+    "distractors": [
+      "孟德尔",
+      "巴斯德",
+      "林奈"
+    ],
+    "explanation": "达尔文在《物种起源》中提出自然选择学说。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-30",
+    "term": "线粒体",
+    "meaning": "细胞的能量工厂",
+    "question": "被称为细胞“能量工厂”的结构是？",
+    "answer": "线粒体",
+    "distractors": [
+      "细胞核",
+      "核糖体",
+      "高尔基体"
+    ],
+    "explanation": "线粒体通过呼吸作用为细胞提供能量。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-31",
+    "term": "大气成分",
+    "meaning": "氮气占空气约78%",
+    "question": "空气中含量最多的气体是？",
+    "answer": "氮气",
+    "distractors": [
+      "氧气",
+      "二氧化碳",
+      "氩气"
+    ],
+    "explanation": "氮气约占空气体积的78%，氧气约占21%。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-32",
+    "term": "冰浮于水",
+    "meaning": "冰的密度比液态水小",
+    "question": "冰能浮在水面上是因为？",
+    "answer": "冰的密度比液态水小",
+    "distractors": [
+      "冰比水轻得多",
+      "水面有张力托住",
+      "冰里含有空气"
+    ],
+    "explanation": "水结冰时体积膨胀、密度变小，所以冰浮于水。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-33",
+    "term": "太阳能量来源",
+    "meaning": "太阳内部核聚变",
+    "question": "太阳的能量主要来自？",
+    "answer": "氢核聚变",
+    "distractors": [
+      "氢核裂变",
+      "化学燃烧",
+      "引力收缩"
+    ],
+    "explanation": "太阳核心氢聚变成氦，释放巨大能量。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-34",
+    "term": "相对论",
+    "meaning": "爱因斯坦提出相对论",
+    "question": "提出相对论的科学家是？",
+    "answer": "爱因斯坦",
+    "distractors": [
+      "牛顿",
+      "玻尔",
+      "伽利略"
+    ],
+    "explanation": "爱因斯坦1905年提出狭义相对论，1915年提出广义相对论。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-35",
+    "term": "酸雨成因",
+    "meaning": "二氧化硫和氮氧化物",
+    "question": "酸雨主要由哪类气体排放造成？",
+    "answer": "二氧化硫和氮氧化物",
+    "distractors": [
+      "二氧化碳和甲烷",
+      "氧气和氮气",
+      "一氧化碳和氢气"
+    ],
+    "explanation": "化石燃料燃烧产生的二氧化硫、氮氧化物溶于雨水形成酸雨。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-36",
+    "term": "生产者",
+    "meaning": "绿色植物是生态系统生产者",
+    "question": "生态系统中被称为“生产者”的是？",
+    "answer": "绿色植物",
+    "distractors": [
+      "食草动物",
+      "细菌真菌",
+      "食肉动物"
+    ],
+    "explanation": "绿色植物通过光合作用制造有机物，是生产者。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-37",
+    "term": "沸点与气压",
+    "meaning": "气压越低沸点越低",
+    "question": "在高原上烧水，水不到100℃就沸腾，是因为？",
+    "answer": "气压低，沸点降低",
+    "distractors": [
+      "气压高，沸点降低",
+      "水质不同",
+      "火力更旺"
+    ],
+    "explanation": "气压越低液体沸点越低，高原气压低故水提前沸腾。",
+    "category": "综合知识·科学自然",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-38",
+    "term": "红楼梦",
+    "meaning": "曹雪芹著，中国古典小说巅峰",
+    "question": "《红楼梦》的作者是？",
+    "answer": "曹雪芹",
+    "distractors": [
+      "罗贯中",
+      "施耐庵",
+      "吴承恩"
+    ],
+    "explanation": "曹雪芹著《红楼梦》，高鹗续成后四十回。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-39",
+    "term": "西游记",
+    "meaning": "吴承恩著神魔小说",
+    "question": "《西游记》的作者是？",
+    "answer": "吴承恩",
+    "distractors": [
+      "蒲松龄",
+      "冯梦龙",
+      "凌濛初"
+    ],
+    "explanation": "明代吴承恩以玄奘取经故事为蓝本写成《西游记》。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-40",
+    "term": "诗仙李白",
+    "meaning": "李白号诗仙",
+    "question": "被称为“诗仙”的唐代诗人是？",
+    "answer": "李白",
+    "distractors": [
+      "杜甫",
+      "白居易",
+      "王维"
+    ],
+    "explanation": "李白诗风豪放飘逸，被誉为诗仙。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-41",
+    "term": "诗圣杜甫",
+    "meaning": "杜甫号诗圣",
+    "question": "被称为“诗圣”的诗人是？",
+    "answer": "杜甫",
+    "distractors": [
+      "李白",
+      "孟浩然",
+      "李商隐"
+    ],
+    "explanation": "杜甫诗歌沉郁顿挫、忧国忧民，被尊为诗圣。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-42",
+    "term": "苏轼",
+    "meaning": "北宋文学家，号东坡居士",
+    "question": "“大江东去，浪淘尽”出自谁的词作？",
+    "answer": "苏轼",
+    "distractors": [
+      "辛弃疾",
+      "柳永",
+      "李清照"
+    ],
+    "explanation": "这是苏轼《念奴娇·赤壁怀古》的开篇。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-43",
+    "term": "鲁迅",
+    "meaning": "现代文学奠基人",
+    "question": "中国现代文学史上第一篇白话小说《狂人日记》的作者是？",
+    "answer": "鲁迅",
+    "distractors": [
+      "胡适",
+      "郭沫若",
+      "茅盾"
+    ],
+    "explanation": "1918年鲁迅发表《狂人日记》，开启现代白话小说。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-44",
+    "term": "莎士比亚",
+    "meaning": "英国剧作家",
+    "question": "《哈姆雷特》的作者是？",
+    "answer": "莎士比亚",
+    "distractors": [
+      "狄更斯",
+      "奥斯汀",
+      "拜伦"
+    ],
+    "explanation": "莎士比亚是英国文艺复兴时期最伟大的剧作家。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-45",
+    "term": "蒙娜丽莎",
+    "meaning": "达·芬奇代表作",
+    "question": "《蒙娜丽莎》是谁的作品？",
+    "answer": "达·芬奇",
+    "distractors": [
+      "米开朗基罗",
+      "拉斐尔",
+      "伦勃朗"
+    ],
+    "explanation": "达·芬奇的《蒙娜丽莎》现藏于巴黎卢浮宫。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-46",
+    "term": "星夜",
+    "meaning": "梵高代表作",
+    "question": "《星夜》（星空）是哪位画家的作品？",
+    "answer": "梵高",
+    "distractors": [
+      "莫奈",
+      "毕加索",
+      "塞尚"
+    ],
+    "explanation": "荷兰画家梵高1889年创作了《星夜》。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-47",
+    "term": "印象派",
+    "meaning": "莫奈《印象·日出》得名",
+    "question": "印象派得名于哪幅画？",
+    "answer": "莫奈《印象·日出》",
+    "distractors": [
+      "梵高《向日葵》",
+      "雷诺阿《煎饼磨坊》",
+      "德加《舞蹈课》"
+    ],
+    "explanation": "1874年莫奈《印象·日出》展出，评论家以“印象派”讽刺之，后成流派名。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-48",
+    "term": "桃花源记",
+    "meaning": "陶渊明描绘理想社会",
+    "question": "《桃花源记》的作者是？",
+    "answer": "陶渊明",
+    "distractors": [
+      "王羲之",
+      "谢灵运",
+      "刘禹锡"
+    ],
+    "explanation": "东晋陶渊明借桃花源寄托对理想社会的向往。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-49",
+    "term": "诗经",
+    "meaning": "中国最早诗歌总集",
+    "question": "中国最早的诗歌总集是？",
+    "answer": "《诗经》",
+    "distractors": [
+      "《楚辞》",
+      "《乐府诗集》",
+      "《全唐诗》"
+    ],
+    "explanation": "《诗经》收录西周至春秋诗歌305篇。",
+    "category": "综合知识·文学艺术",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-50",
+    "term": "二进制",
+    "meaning": "计算机用0和1表示信息",
+    "question": "计算机内部表示信息主要采用？",
+    "answer": "二进制",
+    "distractors": [
+      "十进制",
+      "八进制",
+      "十六进制"
+    ],
+    "explanation": "计算机电路只有开/关两种状态，适合二进制。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-51",
+    "term": "CPU",
+    "meaning": "中央处理器是计算机核心",
+    "question": "CPU的中文名称是？",
+    "answer": "中央处理器",
+    "distractors": [
+      "内存条",
+      "显卡",
+      "主板"
+    ],
+    "explanation": "CPU负责运算和控制，是计算机的核心部件。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-52",
+    "term": "内存特性",
+    "meaning": "RAM断电后数据消失",
+    "question": "电脑内存（RAM）的一个特点是？",
+    "answer": "断电后数据消失",
+    "distractors": [
+      "容量比硬盘大",
+      "能永久保存文件",
+      "速度比CPU快"
+    ],
+    "explanation": "内存是临时存储，断电即清空，文件要存到硬盘。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-53",
+    "term": "固态硬盘",
+    "meaning": "SSD无机械盘片",
+    "question": "固态硬盘（SSD）与机械硬盘的主要区别是？",
+    "answer": "没有机械盘片和磁头",
+    "distractors": [
+      "容量一定更大",
+      "不需要供电",
+      "只能读不能写"
+    ],
+    "explanation": "SSD用闪存芯片存储，抗震且读写更快。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-54",
+    "term": "北斗导航",
+    "meaning": "中国自主卫星导航系统",
+    "question": "中国自主建设的卫星导航系统叫？",
+    "answer": "北斗",
+    "distractors": [
+      "格洛纳斯",
+      "伽利略",
+      "GPS"
+    ],
+    "explanation": "北斗是继GPS、格洛纳斯、伽利略之后第四个全球导航系统。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-55",
+    "term": "中国空间站",
+    "meaning": "天宫空间站",
+    "question": "中国空间站的名字是？",
+    "answer": "天宫",
+    "distractors": [
+      "天和",
+      "神舟",
+      "嫦娥"
+    ],
+    "explanation": "天宫空间站由天和核心舱等组成，天和是核心舱名。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-56",
+    "term": "嫦娥探月",
+    "meaning": "嫦娥工程是中国探月工程",
+    "question": "中国的探月工程以什么命名？",
+    "answer": "嫦娥",
+    "distractors": [
+      "夸父",
+      "祝融",
+      "羲和"
+    ],
+    "explanation": "嫦娥工程已实现绕、落、回三步走。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-57",
+    "term": "二维码",
+    "meaning": "用黑白方块编码信息",
+    "question": "二维码储存信息的方式是？",
+    "answer": "黑白模块的排列组合",
+    "distractors": [
+      "磁性条纹",
+      "凹凸刻痕",
+      "颜色深浅渐变"
+    ],
+    "explanation": "二维码靠黑白方块的分布编码，扫码后解码。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-58",
+    "term": "光纤通信",
+    "meaning": "利用光的全反射传信号",
+    "question": "光纤传输信号利用了光的什么原理？",
+    "answer": "全反射",
+    "distractors": [
+      "折射放大",
+      "色散",
+      "干涉"
+    ],
+    "explanation": "光在光纤内壁不断全反射向前传播。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-59",
+    "term": "物联网",
+    "meaning": "万物互联的网络",
+    "question": "“物联网”指的是？",
+    "answer": "把物品连入网络实现信息交换",
+    "distractors": [
+      "网上购物平台",
+      "局域网",
+      "移动支付网络"
+    ],
+    "explanation": "物联网让家电、车辆等物品联网感知与控制。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-60",
+    "term": "云计算",
+    "meaning": "通过网络按需使用计算资源",
+    "question": "云计算的核心特点是？",
+    "answer": "通过网络按需使用远程计算资源",
+    "distractors": [
+      "把电脑放在云端机房就叫云",
+      "只能存照片",
+      "不需要网络"
+    ],
+    "explanation": "云计算按需租用服务器、存储等资源，用多少付多少。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-61",
+    "term": "晶体管",
+    "meaning": "芯片的基本开关单元",
+    "question": "现代芯片中最基本的开关单元是？",
+    "answer": "晶体管",
+    "distractors": [
+      "电子管",
+      "继电器",
+      "电容器"
+    ],
+    "explanation": "一块芯片可集成数百亿个晶体管。",
+    "category": "综合知识·科技",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-62",
+    "term": "含氟牙膏",
+    "meaning": "氟化物帮助预防龋齿",
+    "question": "含氟牙膏的主要作用是？",
+    "answer": "帮助预防龋齿",
+    "distractors": [
+      "美白牙齿",
+      "消除口臭",
+      "修复牙釉质缺损"
+    ],
+    "explanation": "氟能增强牙釉质抗酸能力，降低蛀牙风险。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-63",
+    "term": "洗手时长",
+    "meaning": "用肥皂搓洗至少20秒",
+    "question": "用肥皂洗手时，建议搓洗至少多长时间？",
+    "answer": "20秒",
+    "distractors": [
+      "5秒",
+      "10秒",
+      "60秒"
+    ],
+    "explanation": "搓洗20秒左右能更有效去除手上病原体。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-64",
+    "term": "抗生素与感冒",
+    "meaning": "普通感冒多由病毒引起",
+    "question": "普通感冒时滥用抗生素为什么不对？",
+    "answer": "感冒多由病毒引起，抗生素对病毒无效",
+    "distractors": [
+      "抗生素会让感冒加重",
+      "抗生素只能外用",
+      "感冒不需要休息"
+    ],
+    "explanation": "抗生素只对细菌有效，滥用还会导致耐药。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-65",
+    "term": "心肺复苏",
+    "meaning": "胸外按压是CPR核心",
+    "question": "发现有人心脏骤停，拨打120后应立即？",
+    "answer": "做胸外按压",
+    "distractors": [
+      "喂水",
+      "掐人中",
+      "等待观察"
+    ],
+    "explanation": "持续胸外按压能维持血液循环，为抢救争取时间。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-66",
+    "term": "防晒",
+    "meaning": "紫外线是皮肤老化主因",
+    "question": "防晒主要防的是阳光中的？",
+    "answer": "紫外线",
+    "distractors": [
+      "红外线",
+      "可见光",
+      "电磁波"
+    ],
+    "explanation": "紫外线会导致晒伤、老化并增加皮肤癌风险。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-67",
+    "term": "维生素D",
+    "meaning": "晒太阳帮助合成维生素D",
+    "question": "人体合成维生素D的主要途径之一是？",
+    "answer": "皮肤接受阳光照射",
+    "distractors": [
+      "多喝牛奶",
+      "吃维生素C",
+      "多睡觉"
+    ],
+    "explanation": "适度日晒可促进皮肤合成维生素D，帮助钙吸收。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-68",
+    "term": "久坐危害",
+    "meaning": "久坐增加代谢疾病风险",
+    "question": "长期久坐最直接增加哪类风险？",
+    "answer": "心血管和代谢疾病",
+    "distractors": [
+      "近视",
+      "脱发",
+      "听力下降"
+    ],
+    "explanation": "久坐与肥胖、糖尿病、心血管疾病风险上升相关。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-69",
+    "term": "护眼法则",
+    "meaning": "20-20-20法则缓解眼疲劳",
+    "question": "“20-20-20”护眼法则指的是？",
+    "answer": "每20分钟看20英尺外20秒",
+    "distractors": [
+      "每天眨眼20次",
+      "看屏幕20分钟闭眼20分钟",
+      "距离屏幕20厘米"
+    ],
+    "explanation": "定时远眺能放松眼部肌肉，缓解视疲劳。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-70",
+    "term": "食盐摄入",
+    "meaning": "成人每日盐不超5克",
+    "question": "《中国居民膳食指南》建议成人每天食盐不超过？",
+    "answer": "5克",
+    "distractors": [
+      "3克",
+      "8克",
+      "10克"
+    ],
+    "explanation": "控盐有助于预防高血压，建议每日不超过5克。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-71",
+    "term": "睡眠周期",
+    "meaning": "成人一般需7—9小时睡眠",
+    "question": "一般成年人每晚推荐的睡眠时长约为？",
+    "answer": "7—9小时",
+    "distractors": [
+      "5—6小时",
+      "9—11小时",
+      "4—5小时"
+    ],
+    "explanation": "多数成人需要7—9小时睡眠维持健康。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-72",
+    "term": "BMI",
+    "meaning": "体重除以身高平方",
+    "question": "BMI（身体质量指数）的计算方法是？",
+    "answer": "体重(kg)÷身高(m)的平方",
+    "distractors": [
+      "体重÷身高",
+      "身高÷体重",
+      "腰围÷臀围"
+    ],
+    "explanation": "BMI=体重/身高²，是粗略评估胖瘦的指标。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-73",
+    "term": "食物保存",
+    "meaning": "剩菜及时冷藏并彻底加热",
+    "question": "剩菜剩饭正确的处理方式是？",
+    "answer": "及时冷藏，吃前彻底加热",
+    "distractors": [
+      "室温放一夜再吃",
+      "反复加热多次",
+      "只加热表面"
+    ],
+    "explanation": "冷藏抑制细菌繁殖，彻底加热杀灭多数病原体。",
+    "category": "综合知识·生活健康",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-74",
+    "term": "奥运会周期",
+    "meaning": "夏季奥运会每四年一届",
+    "question": "夏季奥运会通常每几年举办一届？",
+    "answer": "4年",
+    "distractors": [
+      "2年",
+      "3年",
+      "5年"
+    ],
+    "explanation": "夏季与冬季奥运会交错，每两年有一届奥运会。",
+    "category": "综合知识·体育影视音乐",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-75",
+    "term": "马拉松距离",
+    "meaning": "全程马拉松42.195公里",
+    "question": "全程马拉松的标准距离约为？",
+    "answer": "42.195公里",
+    "distractors": [
+      "26公里",
+      "50公里",
+      "38公里"
+    ],
+    "explanation": "马拉松全程42.195公里，半程约21.1公里。",
+    "category": "综合知识·体育影视音乐",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-76",
+    "term": "世界杯",
+    "meaning": "足球世界杯每四年一届",
+    "question": "足球世界杯每几年举办一次？",
+    "answer": "4年",
+    "distractors": [
+      "2年",
+      "3年",
+      "5年"
+    ],
+    "explanation": "男足世界杯每四年一届，由国际足联主办。",
+    "category": "综合知识·体育影视音乐",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-77",
+    "term": "钢琴琴键",
+    "meaning": "标准钢琴88个键",
+    "question": "标准钢琴有多少个琴键？",
+    "answer": "88个",
+    "distractors": [
+      "76个",
+      "96个",
+      "108个"
+    ],
+    "explanation": "标准钢琴52个白键加36个黑键，共88键。",
+    "category": "综合知识·体育影视音乐",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-78",
+    "term": "小提琴琴弦",
+    "meaning": "小提琴有四根弦",
+    "question": "小提琴通常有几根弦？",
+    "answer": "4根",
+    "distractors": [
+      "3根",
+      "5根",
+      "6根"
+    ],
+    "explanation": "小提琴四弦由低到高为G、D、A、E。",
+    "category": "综合知识·体育影视音乐",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-79",
+    "term": "京剧脸谱",
+    "meaning": "脸谱颜色象征人物性格",
+    "question": "京剧脸谱中红色一般象征？",
+    "answer": "忠勇正直",
+    "distractors": [
+      "奸诈阴险",
+      "鲁莽暴躁",
+      "刚正不阿的黑脸"
+    ],
+    "explanation": "红脸表忠勇，如关羽；白脸多表奸诈。",
+    "category": "综合知识·体育影视音乐",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-80",
+    "term": "蒙太奇",
+    "meaning": "电影剪辑组接手法",
+    "question": "电影中的“蒙太奇”指的是？",
+    "answer": "镜头剪辑组接的手法",
+    "distractors": [
+      "一种摄影机",
+      "配乐方式",
+      "演员表演流派"
+    ],
+    "explanation": "蒙太奇通过镜头组接产生叙事和表意效果。",
+    "category": "综合知识·体育影视音乐",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-81",
+    "term": "交响乐团指挥",
+    "meaning": "指挥统一乐团节奏与表现",
+    "question": "交响乐团中指挥的主要作用是？",
+    "answer": "统一节奏并诠释作品",
+    "distractors": [
+      "演奏主旋律",
+      "负责调音",
+      "管理票务"
+    ],
+    "explanation": "指挥以手势协调各声部，塑造音乐表现。",
+    "category": "综合知识·体育影视音乐",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-82",
+    "term": "篮球三分线",
+    "meaning": "三分线外投篮得3分",
+    "question": "篮球比赛中，在三分线外投篮命中得几分？",
+    "answer": "3分",
+    "distractors": [
+      "2分",
+      "4分",
+      "1分"
+    ],
+    "explanation": "三分线内投篮2分，罚球1分，线外3分。",
+    "category": "综合知识·体育影视音乐",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-83",
+    "term": "奥斯卡奖",
+    "meaning": "美国电影艺术与科学学院奖",
+    "question": "奥斯卡奖是哪个国家的电影奖项？",
+    "answer": "美国",
+    "distractors": [
+      "法国",
+      "英国",
+      "意大利"
+    ],
+    "explanation": "奥斯卡由美国电影艺术与科学学院颁发。",
+    "category": "综合知识·体育影视音乐",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-84",
+    "term": "GDP",
+    "meaning": "国内生产总值",
+    "question": "GDP指的是？",
+    "answer": "国内生产总值",
+    "distractors": [
+      "国民总收入",
+      "政府财政收入",
+      "进出口总额"
+    ],
+    "explanation": "GDP衡量一国在一定时期内生产的最终产品和服务价值。",
+    "category": "综合知识·经济社会",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-85",
+    "term": "通货膨胀",
+    "meaning": "物价普遍持续上涨",
+    "question": "通货膨胀指的是？",
+    "answer": "物价水平普遍持续上涨",
+    "distractors": [
+      "货币升值",
+      "物价下跌",
+      "工资上涨"
+    ],
+    "explanation": "通胀时同样多的钱能买到的东西变少。",
+    "category": "综合知识·经济社会",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-86",
+    "term": "供求关系",
+    "meaning": "供不应求价格趋涨",
+    "question": "一般情况下，商品供不应求时价格会？",
+    "answer": "上涨",
+    "distractors": [
+      "下跌",
+      "不变",
+      "先跌后涨"
+    ],
+    "explanation": "需求大于供给时买家竞争，价格趋于上涨。",
+    "category": "综合知识·经济社会",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-87",
+    "term": "机会成本",
+    "meaning": "选择一种方案放弃的次优收益",
+    "question": "“机会成本”指的是？",
+    "answer": "为选择一件事而放弃的次优选择收益",
+    "distractors": [
+      "做事花的钱",
+      "沉没成本",
+      "固定成本"
+    ],
+    "explanation": "机会成本提醒我们：选择总有代价。",
+    "category": "综合知识·经济社会",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-88",
+    "term": "复利",
+    "meaning": "利息再生利息",
+    "question": "复利与单利的区别是？",
+    "answer": "利息也参与生息",
+    "distractors": [
+      "利率更高",
+      "期限更长",
+      "本金翻倍"
+    ],
+    "explanation": "复利是利滚利，时间越长差距越大。",
+    "category": "综合知识·经济社会",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-89",
+    "term": "保险原理",
+    "meaning": "风险分摊",
+    "question": "保险的基本原理是？",
+    "answer": "众人分摊风险",
+    "distractors": [
+      "保证赚钱",
+      "银行存款",
+      "政府补贴"
+    ],
+    "explanation": "投保人缴纳保费形成基金，补偿少数人的损失。",
+    "category": "综合知识·经济社会",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-90",
+    "term": "股票",
+    "meaning": "股东所有权凭证",
+    "question": "买入一家公司的股票意味着？",
+    "answer": "成为该公司的股东之一",
+    "distractors": [
+      "借钱给公司",
+      "成为公司员工",
+      "获得固定利息"
+    ],
+    "explanation": "股票代表所有权，债券才是借贷关系。",
+    "category": "综合知识·经济社会",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-91",
+    "term": "增值税",
+    "meaning": "对增值额征税",
+    "question": "增值税是对什么征税？",
+    "answer": "商品和服务流转中的增值额",
+    "distractors": [
+      "企业利润",
+      "个人工资",
+      "房产价值"
+    ],
+    "explanation": "增值税在每个流转环节只对新增价值征税。",
+    "category": "综合知识·经济社会",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-92",
+    "term": "数列规律",
+    "meaning": "2,4,8,16每次翻倍",
+    "question": "数列2、4、8、16、___，下一个数是？",
+    "answer": "32",
+    "distractors": [
+      "20",
+      "24",
+      "64"
+    ],
+    "explanation": "每项是前项的2倍，16×2=32。",
+    "category": "综合知识·逻辑趣味",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-93",
+    "term": "硬币概率",
+    "meaning": "抛硬币正反各半",
+    "question": "抛一枚均匀硬币，出现正面的概率是？",
+    "answer": "50%",
+    "distractors": [
+      "25%",
+      "75%",
+      "100%"
+    ],
+    "explanation": "正反两种等可能结果，概率各为二分之一。",
+    "category": "综合知识·逻辑趣味",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-94",
+    "term": "鸡兔同笼",
+    "meaning": "头35脚94求鸡兔",
+    "question": "鸡兔同笼，头共35个、脚共94只，兔有几只？",
+    "answer": "12只",
+    "distractors": [
+      "23只",
+      "15只",
+      "10只"
+    ],
+    "explanation": "设兔x只：4x+2(35-x)=94，解得x=12。",
+    "category": "综合知识·逻辑趣味",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-95",
+    "term": "闰年规则",
+    "meaning": "四年一闰，百年不闰，四百年再闰",
+    "question": "下列年份中是闰年的是？",
+    "answer": "2024年",
+    "distractors": [
+      "1900年",
+      "2023年",
+      "2100年"
+    ],
+    "explanation": "2024能被4整除且非整百年，是闰年；1900、2100不是。",
+    "category": "综合知识·逻辑趣味",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-96",
+    "term": "时钟角度",
+    "meaning": "3点整时针分针成90度",
+    "question": "时钟3点整时，时针与分针的夹角是？",
+    "answer": "90°",
+    "distractors": [
+      "60°",
+      "120°",
+      "180°"
+    ],
+    "explanation": "3点整分针指12、时针指3，夹角90°。",
+    "category": "综合知识·逻辑趣味",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-97",
+    "term": "抽屉原理",
+    "meaning": "4个苹果放3个抽屉必有一抽屉≥2个",
+    "question": "把4个苹果放进3个抽屉，一定成立的是？",
+    "answer": "至少一个抽屉有2个或以上苹果",
+    "distractors": [
+      "每个抽屉都有苹果",
+      "有一个抽屉是空的",
+      "每个抽屉苹果一样多"
+    ],
+    "explanation": "这就是抽屉原理：物品数多于抽屉数，必有抽屉装多个。",
+    "category": "综合知识·逻辑趣味",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-98",
+    "term": "逻辑推理",
+    "meaning": "所有A是B，C是A则C是B",
+    "question": "已知“所有猫都是哺乳动物”，“小花是猫”，可推出？",
+    "answer": "小花是哺乳动物",
+    "distractors": [
+      "所有哺乳动物都是猫",
+      "小花不是哺乳动物",
+      "无法判断"
+    ],
+    "explanation": "由全称命题和个例可直接推出结论。",
+    "category": "综合知识·逻辑趣味",
+    "sourceKind": "topic"
+  },
+  {
+    "key": "comp-99",
+    "term": "日期推算",
+    "meaning": "今天周三，100天后周几",
+    "question": "今天是星期三，100天后是星期几？",
+    "answer": "星期五",
+    "distractors": [
+      "星期四",
+      "星期六",
+      "星期三"
+    ],
+    "explanation": "100÷7余2，周三加2天是周五。",
+    "category": "综合知识·逻辑趣味",
+    "sourceKind": "topic"
+  }
+]
