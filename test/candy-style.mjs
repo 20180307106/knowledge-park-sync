@@ -29,7 +29,7 @@ async function newPage(w, h) {
 const page = await newPage(390, 844);
 check('参考图hero', await page.evaluate(() => !!document.querySelector('.candy-hero-img')));
 check('用户胶囊+顶栏图标', await page.evaluate(() => !!document.querySelector('.candy-avatar') && document.querySelectorAll('.candy-top-icons button').length === 3));
-check('十一款卡片', await page.evaluate(() => document.querySelectorAll('#gameGrid .card').length) === 11);
+check('十二款卡片', await page.evaluate(() => document.querySelectorAll('#gameGrid .card').length) === 12);
 check('前六卡为原写实场景图无参考图裁切残留', await page.evaluate(() => {
   const imgs = [...document.querySelectorAll('#gameGrid .card .card-scene img')];
   return window.GAMES.slice(0, 6).every((g, i) =>
@@ -44,12 +44,12 @@ check('养成小屋改名', await page.evaluate(() =>
   [...document.querySelectorAll('#gameGrid .card h3')].some(h => h.textContent === '养成小屋')));
 check('分类条六项', await page.evaluate(() => document.querySelectorAll('.candy-cat').length) === 6);
 await page.click('.candy-cat[data-cat="puzzle"]'); await sleep(400);
-check('益智筛选剩3款', await page.evaluate(() =>
-  [...document.querySelectorAll('#gameGrid .card')].filter(c => c.style.display !== 'none').length) === 3);
+check('益智筛选剩4款（含猜猜我是谁）', await page.evaluate(() =>
+  [...document.querySelectorAll('#gameGrid .card')].filter(c => c.style.display !== 'none').length) === 4);
 await page.click('.candy-cat[data-cat="all"]'); await sleep(300);
-check('全部恢复11款', await page.evaluate(() =>
-  [...document.querySelectorAll('#gameGrid .card')].filter(c => c.style.display !== 'none').length) === 11);
-check('右侧栏三卡', await page.evaluate(() => document.querySelectorAll('.candy-card').length) === 3);
+check('全部恢复12款', await page.evaluate(() =>
+  [...document.querySelectorAll('#gameGrid .card')].filter(c => c.style.display !== 'none').length) === 12);
+check('右侧栏三卡', await page.evaluate(() => document.querySelectorAll('.candy-rail .candy-card').length) === 3);
 check('底栏四钮', await page.evaluate(() => document.querySelectorAll('.candy-nav button').length) === 4);
 await page.click('.candy-nav button[data-nav="theme"]'); await sleep(400);
 check('底栏主题打开面板', await page.evaluate(() =>

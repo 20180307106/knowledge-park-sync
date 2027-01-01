@@ -2,12 +2,12 @@
    纯展示，不动玩法与协议。分类与参考图一致：冒险/益智/学习/创意/运动/更多。 */
 (function(){
   "use strict";
-  var ORDER = ["balloon","match","spot","memory","race","escape","guandan","mahjong","pet","uno","werewolf"];
+  var ORDER = ["balloon","match","spot","memory","race","escape","guandan","mahjong","pet","uno","werewolf","whoami"];
   var CATS = {
     adventure: ["escape","race","werewolf"],
-    puzzle:    ["match","spot","memory"],
+    puzzle:    ["match","spot","memory","whoami"],
     learning:  ["balloon","guandan","mahjong"],
-    creative:  ["pet","uno","match"],
+    creative:  ["pet","uno","match","whoami"],
     sports:    ["race","balloon","guandan"],
     all:       ORDER.slice()
   };

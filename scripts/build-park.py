@@ -99,7 +99,7 @@ html = html.replace(
     "十二个知识包共 1140 道题（英语包 160 道以商务英语为主，销售 SOP、人力资源与综合知识包各 100 道，其余八包各 85 道），出题真随机、问法会变")
 html = html.replace(
     "每包 50 条，十一款游戏共用同一个题池",
-    "英语包 160 道以商务英语为主、销售 SOP、人力资源与综合知识包各 100 道、其余知识包各 85 道，十一款游戏共用同一个题池")
+    "英语包 160 道以商务英语为主、销售 SOP、人力资源与综合知识包各 100 道、其余知识包各 85 道，十一款游戏共用同一个题池；第十二款「猜猜我是谁」是独立派对游戏，不使用知识包")
 
 # 2.1) 主题颜色：展开区收成一个按钮，点击弹出颜色设置面板（park-src/theme-panel.*）
 _theme_old = """    <div class="themebar">
@@ -209,7 +209,7 @@ _hero_re = re.compile(r'    <div class="hero">.*?\n    </div>\n', re.S)
 _hero_new = '''    <div class="hero candy-hero">
       <img class="candy-hero-img" src="park-assets/ref-hero.webp" alt="边玩边学知识乐园大冒险" />
       <div class="candy-hero-foot">
-        <span class="candy-sub">⭐ 十一款游戏 · 十二个知识包 · 1140 道题</span>
+        <span class="candy-sub">⭐ 十二款游戏 · 十二个知识包 · 1140 道题</span>
         <span class="bubble" id="heroBubble">欢迎来到知识乐园！选个知识包，再挑一款游戏开玩吧。</span>
       </div>
     </div>
@@ -519,11 +519,81 @@ print("guandan balanced patch ok")
 print("guandan quiz patch ok")
 print("guandan single patch ok")
 
+
+# 2.6) 第十二款独立游戏「猜猜我是谁」（不使用知识包，引擎 park-src/whoami.js）
+def who_patch(old, new):
+    global html
+    assert html.count(old) == 1, f"猜猜我是谁补丁锚点不唯一({html.count(old)}): {old[:60]}"
+    html = html.replace(old, new)
+
+who_patch(
+    '    desc:"你和电脑玩家一起玩，6 人简版或 9 人标准版。狼人夜里刀人，预言家验人，女巫救人毒人，白天发言投票，找出藏在村民里的狼。" }\n];',
+    '    desc:"你和电脑玩家一起玩，6 人简版或 9 人标准版。狼人夜里刀人，预言家验人，女巫救人毒人，白天发言投票，找出藏在村民里的狼。" },\n'
+    '  { id:"whoami", name:"猜猜我是谁", who:"派对牌桌 · 独立游戏", icon:"🎭", emoji:"🎭🐰🦁🐼",\n'
+    '    alt:"猜猜我是谁派对牌桌",\n'
+    '    desc:"独立派对游戏，不使用知识包：每人头顶一张自己看不见的动物牌，轮流提是非问题、划掉候选，猜猜自己是谁。" }\n];')
+# 卡片场景：emoji 款不用图片
+who_patch(
+    """    card.innerHTML = '<div class="card-scene"><img src="'+g.img+'" alt="'+esc(g.alt)+'" loading="lazy" />'""",
+    """    card.innerHTML = '<div class="card-scene">'
+      + (g.emoji ? '<div class="who-card-scene" aria-hidden="true">' + g.emoji + '</div>'
+                 : '<img src="'+g.img+'" alt="'+esc(g.alt)+'" loading="lazy" />')""")
+who_patch(
+    """  el.innerHTML = '<img src="' + g.img + '" alt="' + esc(g.alt) + '" />'""",
+    """  el.innerHTML = (g.emoji
+      ? '<div class="who-card-scene big" aria-hidden="true">' + g.emoji + '</div>'
+      : '<img src="' + g.img + '" alt="' + esc(g.alt) + '" />')""")
+who_patch('"单人游玩：十一款游戏随便挑，分数记在右上角。"',
+          '"单人游玩：十二款游戏随便挑，分数记在右上角。"')
+who_patch(
+    '  $("#gamePackTag").textContent = state.pack.name + " \u00b7 " + state.pack.items.length + " \u6761"',
+    '  $("#gamePackTag").textContent = g.id === "whoami"\n'
+    '    ? "\u72ec\u7acb\u6d3e\u5bf9\u6e38\u620f \u00b7 \u4e0d\u4f7f\u7528\u77e5\u8bc6\u5305"\n'
+    '    : state.pack.name + " \u00b7 " + state.pack.items.length + " \u6761"')
+who_patch("uno:gameUnoMP, werewolf:gameWerewolfMP })[g.id]();",
+          "uno:gameUnoMP, werewolf:gameWerewolfMP, whoami:gameWhoAmIMP })[g.id]();")
+who_patch("uno:gameUno, werewolf:gameWerewolf })[g.id]();",
+          "uno:gameUno, werewolf:gameWerewolf, whoami:gameWhoAmI })[g.id]();")
+who_patch(
+    '  werewolf:"真人加电脑玩家一起玩：每位真人轮流接手看身份、夜里行动和投票，电脑玩家会发言推理。屠边规则，终局身份全公开。"',
+    '  werewolf:"真人加电脑玩家一起玩：每位真人轮流接手看身份、夜里行动和投票，电脑玩家会发言推理。屠边规则，终局身份全公开。",\n'
+    '  whoami:"2–4 人轮流交接设备：每人头顶一张自己看不见的动物牌，轮到谁谁提问或猜，交接时有遮挡屏防偷看。"')
+who_patch(
+    """function inviteDesc(cfg){
+  var g = gameById(cfg.g), p = packByKey(cfg.p);""",
+    """function inviteDesc(cfg){
+  var g = gameById(cfg.g), p = packByKey(cfg.p);
+  if(cfg.g === "whoami") return "猜猜我是谁 · 独立派对游戏（不使用知识包）";""")
+# 邀请码异步不支持：选了 whoami 时禁用生成并说明，知识包选择隐藏
+who_patch(
+    """  label("选知识包");
+  c.appendChild(chipRow(PACKS.map(function(p){ return {label:p.name, sub:p.tagline}; }),
+    Math.max(0, PACKS.findIndex(function(p){ return p.key === invDraft.pack; })),
+    function(i){ invDraft.pack = PACKS[i].key; invDraft.code = ""; invDraft.cfg = null; renderInviteSetup(); }));""",
+    """  if(invDraft.game === "whoami"){
+    label("知识包");
+    var wp = document.createElement("p"); wp.className = "hint";
+    wp.textContent = "🎭 猜猜我是谁是独立派对游戏，不使用知识包；它需要大家同桌实时轮流，邀请码异步不支持——请用单人、同屏，或「联机房间 · 真同步」开房一起玩。";
+    c.appendChild(wp);
+  } else {
+  label("选知识包");
+  c.appendChild(chipRow(PACKS.map(function(p){ return {label:p.name, sub:p.tagline}; }),
+    Math.max(0, PACKS.findIndex(function(p){ return p.key === invDraft.pack; })),
+    function(i){ invDraft.pack = PACKS[i].key; invDraft.code = ""; invDraft.cfg = null; renderInviteSetup(); }));
+  }""")
+who_patch(
+    """  genRow.innerHTML = '<button class="btn rose" id="invGen">生成邀请码</button>';""",
+    """  genRow.innerHTML = invDraft.game === "whoami"
+    ? '<button class="btn rose" id="invGen" disabled>邀请码异步不支持这款</button>'
+    : '<button class="btn rose" id="invGen">生成邀请码</button>';""")
+print("whoami patch ok")
+
 # 3) 注入 CSS / 配置 / 房间层
 css = open(os.path.join(ROOT, "park-src/room.css"), encoding="utf-8").read()
 css += "\n" + open(os.path.join(ROOT, "park-src/theme-panel.css"), encoding="utf-8").read()
 css += "\n" + open(os.path.join(ROOT, "park-src/candy.css"), encoding="utf-8").read()
 css += "\n" + open(os.path.join(ROOT, "park-src/gd-fx.css"), encoding="utf-8").read()
+css += "\n" + open(os.path.join(ROOT, "park-src/whoami.css"), encoding="utf-8").read()
 html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
 _b64_handler = ("<script>document.addEventListener('error',function(e){var t=e.target;"
     "if(t&&t.tagName==='IMG'&&/\\.webp$/.test(t.getAttribute('src')||'')&&!t.dataset.b64){"
@@ -541,7 +611,7 @@ key = re.search(r"SUPABASE_ANON_KEY\s*=\s*'([^']+)'", config).group(1)
 assert "YOUR-" not in url and "YOUR-" not in key, "Supabase 配置还是占位符"
 room_js = open(os.path.join(ROOT, "park-src/room.js"), encoding="utf-8").read()
 table_js = ""
-for name in ("celebrate.js", "gd-fx.js", "table-guandan-uno.js", "table-mahjong-werewolf.js"):
+for name in ("celebrate.js", "gd-fx.js", "table-guandan-uno.js", "table-mahjong-werewolf.js", "whoami.js"):
     tp = os.path.join(ROOT, "park-src", name)
     if os.path.exists(tp):
         table_js += open(tp, encoding="utf-8").read() + "\n"

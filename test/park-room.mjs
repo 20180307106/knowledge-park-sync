@@ -37,7 +37,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const host = await newPage();
 await host.goto('http://park.local/?fake=1');
 await sleep(2000);
-check('首页十一款卡片', await host.evaluate(() => document.querySelectorAll('#gameGrid .card').length) === 11);
+check('首页十二款卡片', await host.evaluate(() => document.querySelectorAll('#gameGrid .card').length) === 12);
 check('联机房间模式按钮', await host.evaluate(() => !!document.querySelector('[data-playmode="room"]')));
 const loadedImgs = await host.evaluate(() => [...document.images].filter(i => i.complete && i.naturalWidth > 0).length);
 check('图片走 b64 兜底加载', loadedImgs >= 5, 'loaded=' + loadedImgs);
