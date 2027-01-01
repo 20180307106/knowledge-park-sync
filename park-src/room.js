@@ -241,7 +241,7 @@ RoomClient.prototype.leave = function(){
 /* ---------- UI 状态 ---------- */
 var room = null;           /* 当前 RoomClient */
 var roomDraft = { game:"escape", pack:null, theme:0, level:1, memLevel:2, wwSize:1, gdQuiz:0,
-  whoN:4, whoFill:1, whoSec:60 };
+  whoN:4, whoFill:1, whoSec:60, whoCats:["animal"] };
 var joinCodeDraft = "";
 var progInterval = null;
 var countdownTimer = null;
@@ -251,8 +251,49 @@ function draftCfg(seed){
     t:roomDraft.theme, l:roomDraft.level, m:roomDraft.memLevel,
     ww:roomDraft.wwSize, qz:roomDraft.gdQuiz|0,
     whoN:roomDraft.whoN|0, whoFill:roomDraft.whoFill|0, whoSec:roomDraft.whoSec|0,
+    whoCats:(roomDraft.whoCats || []).slice(),
     h:cleanName(state.myName),
     s: seed != null ? seed : Math.floor(realRandom() * 4294967295) };
+}
+var WHO_CATS = (window.ParkWhoAmI && ParkWhoAmI.CATEGORIES) || [
+  {id:"film",name:"影视剧",icon:"🎬"},{id:"animal",name:"动物",icon:"🐰"},
+  {id:"plant",name:"植物",icon:"🌿"},{id:"food",name:"食物",icon:"🍜"},
+  {id:"anime",name:"动漫卡通",icon:"🎨"},{id:"job",name:"职业",icon:"💼"}];
+function whoCatNames(cats){
+  return WHO_CATS.filter(function(c){
+    return Array.isArray(cats) && cats.indexOf(c.id) >= 0;
+  }).map(function(c){ return c.name; }).join("、");
+}
+function whoCatRow(onChange){
+  var row = document.createElement("div"); row.className = "who-cat-row";
+  WHO_CATS.forEach(function(c){
+    var on = (roomDraft.whoCats || []).indexOf(c.id) >= 0;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "who-cat" + (on ? " on" : "");
+    b.dataset.whoCat = c.id; b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.textContent = c.icon + " " + c.name + (on ? " ✓" : "");
+    b.onclick = function(){
+      var i = roomDraft.whoCats.indexOf(c.id);
+      if(i >= 0) roomDraft.whoCats.splice(i, 1);
+      else roomDraft.whoCats.push(c.id);
+      onChange();
+    };
+    row.appendChild(b);
+  });
+  var all = document.createElement("button");
+  all.type = "button"; all.className = "who-cat"; all.dataset.whoCatAll = "1";
+  all.textContent = "全选";
+  all.onclick = function(){
+    roomDraft.whoCats = WHO_CATS.map(function(c){ return c.id; });
+    onChange();
+  };
+  row.appendChild(all);
+  var hint = document.createElement("span"); hint.className = "hint";
+  hint.textContent = (roomDraft.whoCats || []).length
+    ? "已选 " + roomDraft.whoCats.length + " 类：" + whoCatNames(roomDraft.whoCats)
+    : "至少选一类词组才能开始";
+  row.appendChild(hint);
+  return row;
 }
 function inviteLink(code){
   return location.origin + location.pathname + "?room=" + code;
@@ -260,7 +301,7 @@ function inviteLink(code){
 function honestNote(gameId){
   if(gameId === "guandan" && roomDraft.gdQuiz)
     return "知识答题掼蛋：真人同桌同一局，每单局每人最多答 3 道题，游戏中随机时机出题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位，答满 3 道后正常出牌不再答题；空位电脑补齐，电脑同样最多 3 道、约七成答对。";
-  if(gameId === "whoami") return "独立派对游戏，不使用知识包：每人头顶一张自己看不见的动物牌，轮流提是非问题或直接猜，实时同步同一局。";
+  if(gameId === "whoami") return "独立派对游戏，不使用知识包：房主选词组类型（影视剧/动物/植物/食物/动漫卡通/职业，可多选全选）和几个人一起玩，确认开始（不用点准备）；每人头顶一张自己看不见的词牌，自由提是非问题、大家投票回答，或直接猜；一局结束房主点下一局带全员继续。";
   if(TABLE_GAMES[gameId]) return "真人同桌同一局：同一副牌轮流出牌，彼此实时看到对方动作；空位由电脑补齐，手牌/身份只自己能看。";
   if(gameId === "pet") return "大家同种子各自照顾小伙伴七天，右上角进度窗实时同步成长进度比一比。";
   return "大家同一套题目、同一布局各玩各的，右上角进度窗实时同步进度和排名。";
@@ -328,7 +369,9 @@ function renderRoomSetup(){
     var np = document.createElement("p"); np.className = "hint";
     np.textContent = "🎭 猜猜我是谁是独立派对游戏，不使用任何知识包。";
     c.appendChild(np);
-    label("总人数（含电脑）");
+    label("词组类型（可单选、多选、全选）");
+    c.appendChild(whoCatRow(renderRoomSetup));
+    label("几个人一起玩（总席位，房主选）");
     c.appendChild(chipRow([2,3,4,5,6].map(function(n){ return {label:n + " 人"}; }),
       roomDraft.whoN - 2, function(i){ roomDraft.whoN = i + 2; renderRoomSetup(); }));
     label("空位补电脑");
@@ -395,12 +438,39 @@ function renderLobby(){
   var cfg = room.cfg;
   var players = room.players;
   var allReady = players.length > 0 && players.every(function(p){ return p.ready; });
+  var isWho = !!(cfg && cfg.g === "whoami");
+  var whoN = isWho ? Math.min(6, Math.max(2, cfg.whoN|0 || 4)) : 0;
+  var whoOver = isWho && players.length > whoN;
+  var whoUnder = isWho && !cfg.whoFill && players.length < whoN;
+  var whoCats = isWho ? (cfg.whoCats || []) : [];
+  var whoNoCat = isWho && !whoCats.length;
+  var whoCanStart = isWho && !whoOver && !whoUnder && !whoNoCat;
   var rows = players.map(function(p){
     var me = room.me && p.id === room.me.id;
     return '<div class="rank-row"><span class="r-name">' + esc(p.name) + (me ? "（我）" : "")
       + (p.id === room.hostId() ? ' <span class="room-badge">房主</span>' : "") + '</span>'
-      + '<span class="r-stat">' + (p.ready ? "已准备" : "未准备") + '</span></div>';
+      + '<span class="r-stat">' + (isWho
+          ? (p.id === room.hostId() ? "房主确认开始" : "等待房主开始")
+          : (p.ready ? "已准备" : "未准备")) + '</span></div>';
   }).join("");
+  var whoSlots = "";
+  if(isWho){
+    var slotRows = [];
+    for(var si = 0; si < whoN; si++){
+      var sp = players[si];
+      slotRows.push('<div class="rank-row"><span class="r-name">席位 ' + (si+1) + "："
+        + (sp ? esc(sp.name) + (sp.id === room.hostId() ? ' <span class="room-badge">房主</span>' : "")
+              : cfg.whoFill ? "电脑补位 🤖" : "空位 · 等待加入")
+        + '</span><span class="r-stat">'
+        + (sp ? "真人" : cfg.whoFill ? "电脑" : "空位") + '</span></div>');
+    }
+    whoSlots = '<p class="inv-label">词组类型：'
+      + (whoCats.length ? esc(whoCatNames(whoCats)) : "还没选（房主至少选一类）")
+      + '</p>'
+      + '<p class="inv-label">本局 ' + whoN + ' 个人一起玩'
+      + (cfg.whoFill ? "（空位电脑补）" : "（只真人）") + '</p>'
+      + '<div class="rank-list">' + slotRows.join("") + '</div>';
+  }
   box.innerHTML = '<div class="setup inv-setup room-lobby">'
     + '<div class="room-head"><h3>房间 ' + esc(room.code) + '</h3>'
     + '<span class="hint">' + players.length + '/' + MAX_PLAYERS + ' 人 · 已连接</span></div>'
@@ -412,17 +482,32 @@ function renderLobby(){
           + '请他在局间刷新一次页面（房间码不变、同昵称重进），下一局自动切换轻松版。</p>'
         : "")
     + '<div class="rank-list">' + (rows || '<p class="hint">正在连接…</p>') + '</div>'
+    + whoSlots
     + '<div id="roomHostCfg"></div>'
     + '<div class="row-btns">'
     + '<button class="btn" id="roomCopyLink">复制邀请链接</button>'
     + (isHost
-        ? '<button class="btn rose" id="roomStartBtn"' + (allReady ? "" : " disabled") + '>开始游戏</button>'
-        : '<button class="btn rose" id="roomReadyBtn">' + (room.me.ready ? "取消准备" : "我准备好了") + '</button>')
+        ? '<button class="btn rose" id="roomStartBtn"'
+          + ((isWho ? whoCanStart : allReady) ? "" : " disabled") + '>开始游戏</button>'
+        : isWho
+          ? '<button class="btn rose" disabled>等待房主开始</button>'
+          : '<button class="btn rose" id="roomReadyBtn">' + (room.me.ready ? "取消准备" : "我准备好了") + '</button>')
     + '<button class="btn ghost" id="roomLeaveBtn">离开房间</button>'
     + '</div>'
-    + '<p class="hint">' + (isHost
-        ? (allReady ? "全员准备好了，点开始游戏！" : "等所有人都准备好就能开始（一个人也能先开局试玩）。")
-        : "房主开始后大家同时进入同一局。") + '</p>'
+    + '<p class="hint">' + (isWho
+        ? (isHost
+            ? (whoNoCat ? "至少选一类词组才能开始（可单选、多选或全选）。"
+                : whoOver ? "现在 " + players.length + " 位真人，超过你选的 " + whoN
+                  + " 人，请把人数调大再开始。"
+                : whoUnder ? "还差 " + (whoN - players.length)
+                  + " 人（只真人模式），等朋友加入，或打开「补电脑」。"
+                : "人数齐了，点开始游戏！不用等大家点准备。")
+            : "等待房主开始游戏，不用点准备；房主选了 " + whoN + " 个人一起玩，词组："
+              + (whoCats.length ? whoCatNames(whoCats) : "还没选")
+              + (cfg.whoFill ? "；空位电脑补。" : "；只真人。"))
+        : isHost
+          ? (allReady ? "全员准备好了，点开始游戏！" : "等所有人都准备好就能开始（一个人也能先开局试玩）。")
+          : "房主开始后大家同时进入同一局。") + '</p>'
     + '<div id="roomCountdown" class="room-countdown"></div>'
     + '</div>';
   $("#roomCopyLink").onclick = function(){
@@ -435,9 +520,20 @@ function renderLobby(){
     var sb = $("#roomStartBtn");
     if(sb) sb.onclick = function(){
       var cfg = draftCfg();
-      if(cfg.g === "whoami" && !cfg.whoFill && room.players.length < 2){
-        toast("「猜猜我是谁」只真人模式至少要 2 位真人，或打开补电脑");
-        return;
+      if(cfg.g === "whoami"){
+        if(!cfg.whoCats || !cfg.whoCats.length){
+          toast("至少选一类词组才能开始");
+          return;
+        }
+        var wn = Math.min(6, Math.max(2, cfg.whoN|0 || 4));
+        if(room.players.length > wn){
+          toast("真人 " + room.players.length + " 位超过所选 " + wn + " 人，请调大人数");
+          return;
+        }
+        if(!cfg.whoFill && room.players.length < wn){
+          toast("还差 " + (wn - room.players.length) + " 人，或打开补电脑");
+          return;
+        }
       }
       if(TABLE_GAMES[cfg.g] && room.players.length > seatCountFor(cfg)){
         toast("「" + gameById(cfg.g).name + "」最多 " + seatCountFor(cfg) + " 位真人同桌，现在 " + room.players.length + " 人，请换游戏或有人先离开");
@@ -465,7 +561,9 @@ function renderHostCfg(c){
     var np2 = document.createElement("p"); np2.className = "hint";
     np2.textContent = "🎭 独立派对游戏，不使用任何知识包。";
     c.appendChild(np2);
-    label("总人数（含电脑）");
+    label("词组类型（房主选，可单选、多选、全选）");
+    c.appendChild(whoCatRow(sync));
+    label("几个人一起玩（总席位，房主选，开局前可改）");
     c.appendChild(chipRow([2,3,4,5,6].map(function(n){ return {label:n + " 人"}; }),
       roomDraft.whoN - 2, function(i){ roomDraft.whoN = i + 2; sync(); }));
     label("空位补电脑");
@@ -529,6 +627,7 @@ function makeHooks(){
         roomDraft.gdQuiz = cfg.qz|0;
         roomDraft.whoN = cfg.whoN|0 || 4; roomDraft.whoFill = cfg.whoFill|0;
         roomDraft.whoSec = cfg.whoSec|0;
+        if(Array.isArray(cfg.whoCats)) roomDraft.whoCats = cfg.whoCats.slice();
       }
       if(playing) toast("这一局已经开始了，等房主下一局或回大厅");
       if(state.mode === "room" && room && room.phase === "lobby" &&
@@ -651,6 +750,9 @@ function syncFriendsFromProg(){
 }
 
 /* ---------- 结果页：房间排名 + 再来一局/回大厅 ---------- */
+var whoTotals = {};      /* 猜猜我是谁跨局累计分：seatKey(id/昵称) -> 分 */
+var whoCountedSeeds = {}; /* 已计入累计的局种子，防重连重演重复加分 */
+function whoSeatKey(seat){ return seat.id || ("name:" + seat.name); }
 var origInviteOnResult = inviteOnResult;
 inviteOnResult = function(panel, score){
   if(!room || room.phase !== "playing"){ origInviteOnResult(panel, score); return; }
@@ -663,13 +765,18 @@ inviteOnResult = function(panel, score){
   var box = document.createElement("div");
   box.className = "inv-result";
   var isHost = room.isHost();
+  var isWhoResult = !!(tableSession && tableSession.cfg.g === "whoami");
   box.innerHTML = '<h4>联机房间成绩</h4>'
-    + '<p>你的成绩已实时同步到全员的进度窗。' + (isHost
-        ? "你是房主，可以再来一局（新题目）或带大家回大厅换游戏。"
-        : "等房主再来一局，或先回大厅。") + '</p>'
+    + '<p>你的成绩已实时同步到全员的进度窗。' + (isWhoResult
+        ? (isHost ? "你是房主，点「下一局」直接带全员开新一局（同人数/补位/限时，累计分保留），或回大厅换游戏。"
+                  : "等待房主开始下一局（累计分保留），或先回大厅。")
+        : isHost
+          ? "你是房主，可以再来一局（新题目）或带大家回大厅换游戏。"
+          : "等房主再来一局，或先回大厅。") + '</p>'
     + '<div class="rank-list" id="roomRankList"></div>'
     + '<div class="row-btns">'
-    + (isHost ? '<button class="btn rose" id="roomAgainBtn">再来一局（全员）</button>'
+    + (isHost ? '<button class="btn rose" id="roomAgainBtn">'
+        + (isWhoResult ? "下一局（全员）" : "再来一局（全员）") + '</button>'
               + '<button class="btn" id="roomLobbyBtn">回大厅换游戏（全员）</button>'
               : '<button class="btn" id="roomLobbyBtn">回大厅</button>')
     + '</div>';
@@ -678,6 +785,21 @@ inviteOnResult = function(panel, score){
   var again = $("#roomAgainBtn");
   if(again) again.onclick = function(){
     var cfg = draftCfg();
+    if(isWhoResult && tableSession){
+      cfg.g = "whoami";
+      cfg.whoN = tableSession.cfg.whoN|0 || 4;
+      cfg.whoFill = tableSession.cfg.whoFill|0;
+      cfg.whoSec = tableSession.cfg.whoSec|0;
+      cfg.whoCats = (tableSession.cfg.whoCats || ["animal"]).slice();
+      if(room.players.length > Math.min(6, Math.max(2, cfg.whoN))){
+        toast("真人人数超过本局所选人数，请先回大厅调大人数");
+        return;
+      }
+      if(!cfg.whoFill && room.players.length < Math.min(6, Math.max(2, cfg.whoN))){
+        toast("真人人数不够本局所选人数，请先回大厅调整人数或打开补电脑");
+        return;
+      }
+    }
     room.start(cfg, TABLE_GAMES[cfg.g] ? buildSeats(cfg, room.players) : null);
   };
   var lobby = $("#roomLobbyBtn");
@@ -776,7 +898,7 @@ function gdFxCfg(cfg){
     }
   };
 }
-function tableEngineCfg(cfg, hostSeat){
+function tableEngineCfg(cfg, hostSeat, seats){
   var base = Object.assign({}, cfg, { hostSeat: hostSeat >= 0 ? hostSeat : 0,
     quiz: cfg.g === "guandan" && cfg.qz ? 1 : 0,
     quizRule: cfg.qr === "light3" ? "light3" : "every",
@@ -787,6 +909,8 @@ function tableEngineCfg(cfg, hostSeat){
       if(room && room.isHost() && tableSession && !tableSession.finished)
         hostApply(seat, { t:"timeout", seat:seat });
     };
+    base.totals = (seats || []).map(function(seat){
+      return whoTotals[whoSeatKey(seat)] | 0; });
     base.onReact = function(emoji){
       if(!tableSession || !room) return;
       room.send({ t:"react", seat:tableSession.mySeat, emoji:emoji, at:Date.now() });
@@ -822,7 +946,7 @@ function launchTableGame(cfg, seats){
     });
   }
   var hostSeat = seats.findIndex(function(s){ return s.id && s.id === room.hostId(); });
-  var engineCfg = tableEngineCfg(cfg, hostSeat);
+  var engineCfg = tableEngineCfg(cfg, hostSeat, seats);
   var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:engineCfg });
   if(tableSession){ clearTimeout(tableSession.aiTimer);
     clearTimeout(tableSession.quizTimer); clearInterval(tableSession.quizTick); }
@@ -853,7 +977,10 @@ function renderTable(){
 function applyTableAction(seat, action){
   var ts = tableSession;
   if(!ts || ts.finished) return false;
-  if(ts.engine.actor() !== seat) return false;
+  if(action && action.seat != null && action.seat !== seat) return false;
+  if(ts.engine.actor() !== seat
+      && !(ts.cfg.g === "whoami" && action && action.t === "answer"))
+    return false;
   if(!ts.engine.apply(action)) return false;
   ts.log.push({ seat:seat, action:action });
   ts.seq++;
@@ -963,6 +1090,7 @@ function maybeAI(){
     : (ts.cfg.g === "whoami" ? 1200 : 800);
   ts.aiTimer = setTimeout(function(){
     if(tableSession !== ts || ts.finished) return;
+    if(ts.engine.actor() !== actor || ts.seats[actor].human) return;
     var action = ts.engine.aiAction();
     if(action) hostApply(actor, action);
   }, delay);
@@ -970,6 +1098,13 @@ function maybeAI(){
 function finishTable(done){
   var ts = tableSession;
   ts.finished = true;
+  if(ts.cfg.g === "whoami" && !whoCountedSeeds[ts.cfg.s]){
+    whoCountedSeeds[ts.cfg.s] = 1;
+    ts.seats.forEach(function(seat, i){
+      var k = whoSeatKey(seat);
+      whoTotals[k] = (whoTotals[k] | 0) + (done.scores[i] || 0);
+    });
+  }
   clearTimeout(ts.aiTimer);
   clearTimeout(ts.quizTimer); clearInterval(ts.quizTick);
   var myScore = ts.mySeat >= 0 ? (done.scores[ts.mySeat] || 0) : 0;
@@ -992,7 +1127,7 @@ function onTableMsg(m){
     /* 从头重演日志恢复牌局 */
     var hs = ts.seats.findIndex(function(s){ return s.id && s.id === room.hostId(); });
     ts.engine = window.ParkTable[ts.cfg.g]({ seed:ts.cfg.s, seats:ts.seats,
-      mySeat:ts.mySeat, cfg:tableEngineCfg(ts.cfg, hs) });
+      mySeat:ts.mySeat, cfg:tableEngineCfg(ts.cfg, hs, ts.seats) });
     ts.log = []; ts.seq = 0; ts.finished = false;
     clearTimeout(ts.quizTimer); clearInterval(ts.quizTick); ts.quizTick = null;
     ts.quizClock = m.quizClock || null;

@@ -46,11 +46,17 @@
 .who-actions{background:var(--surface,#fff);border:1px solid var(--border,#e5d9c5);
   border-radius:16px;padding:12px 14px}
 .who-act-head{font-weight:800;margin-bottom:8px}
-.who-qs{display:flex;flex-wrap:wrap;gap:6px;max-height:168px;overflow-y:auto;padding:2px}
-.who-q{cursor:pointer;border:1px solid #d9c39a;background:#fff8ec;color:#5b3a29;
-  border-radius:999px;padding:7px 12px;font-size:14px}
-.who-q:hover:not(:disabled){background:#ffe9c4}
-.who-q:disabled{opacity:.45;cursor:default}
+.who-ask-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.who-ask-input{flex:1 1 240px;min-width:0;border:2px solid #d9c39a;background:#fffdf7;
+  border-radius:999px;padding:10px 16px;font-size:15px;color:#4a3520}
+.who-ask-input:focus{outline:2px solid #ffb703;border-color:#ffb703}
+.who-votes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.who-vote{border:1px solid #e8d5ae;background:#fff8ec;color:#7a6a55;border-radius:999px;
+  padding:4px 12px;font-size:13px}
+.who-vote.cast{color:#4a3520;font-weight:700;border-color:#d9a05b}
+.who-answer-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.who-answer{font-size:15px;padding:9px 18px}
+.who-qa-row .unk{color:#8a6d1f}
 .who-guess-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 .who-reacts{display:flex;gap:6px;align-items:center;margin-top:12px;color:var(--dim,#666);font-size:13px}
 .who-react{cursor:pointer;font-size:22px;background:#fff8ec;border:1px solid #e8d5ae;
@@ -72,10 +78,17 @@
   .who-seat{width:calc(33.333% - 8px);min-width:96px;padding:8px 4px}
   .who-forehead{font-size:34px}
   .who-turn{font-size:15px}
-  .who-qs{max-height:150px}
+  .who-ask-input{flex-basis:100%}
+  .who-answer{flex:1;padding:9px 6px}
   .who-board.big{grid-template-columns:repeat(4,1fr)}
 }
 .who-card-scene{display:flex;align-items:center;justify-content:center;height:100%;
   min-height:120px;font-size:44px;letter-spacing:6px;
   background:linear-gradient(135deg,#ffe9c4,#ffd6a5 55%,#ffb4a2)}
 .who-card-scene.big{min-height:150px;font-size:56px;border-radius:16px}
+.who-tile-cat{font-size:10px;color:#a07c4f;background:#fdf0d5;border-radius:999px;padding:0 6px;line-height:1.5}
+.who-cat-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.who-cat{cursor:pointer;border:2px solid #d9c39a;background:#fff8ec;color:#5b3a29;
+  border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700}
+.who-cat.on{background:#ffb703;border-color:#e08a00;color:#4a2c00}
+.who-setup{max-width:640px;margin:24px auto}
