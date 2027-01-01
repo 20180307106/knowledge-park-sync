@@ -1252,6 +1252,88 @@ body{background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 42%,var(--bg
 .gd-self-seat{margin-top:8px;padding:7px 12px;border-radius:12px;font-weight:700;
   background:var(--surface,#fff);border:1px solid var(--border,#ddd)}
 
+/* 猜猜我是谁：派对牌桌 */
+.who-wrap{position:relative;max-width:980px;margin:0 auto}
+.who-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,#5b3a29,#7a4a2b);color:#fff7ea;border-radius:16px;
+  padding:10px 14px;margin-bottom:10px}
+.who-turn{font-weight:800;font-size:17px}
+.who-clock{background:#2e1c10;border-radius:999px;padding:3px 12px;font-weight:800}
+.who-clock.low{background:#c0392b}
+.who-sub{opacity:.85;font-size:13px}
+.who-react-fx{position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:30;
+  background:rgba(46,28,16,.88);color:#fff;border-radius:999px;padding:6px 16px;
+  font-size:20px;pointer-events:none;animation:who-pop .25s ease}
+@keyframes who-pop{from{transform:translateX(-50%) scale(.6)}to{transform:translateX(-50%) scale(1)}}
+.who-seats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  background:radial-gradient(ellipse at center,#8a5a33,#6b4226 70%,#54331d);
+  border-radius:20px;padding:16px 10px;margin-bottom:10px}
+.who-seat{background:#fff8ec;border:3px solid transparent;border-radius:16px;
+  padding:10px 8px;width:128px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.who-seat.now{border-color:#ffb703;box-shadow:0 0 0 3px rgba(255,183,3,.45)}
+.who-seat.done{opacity:.75}
+.who-forehead{font-size:44px;line-height:1.15;background:#fff;border:2px dashed #d9a05b;
+  border-radius:12px;padding:4px 0;margin-bottom:4px}
+.who-forehead.unknown{color:#b23a2e;font-weight:900}
+.who-seat-animal{font-weight:800;font-size:16px}
+.who-seat-name{font-size:14px;margin-top:2px;word-break:break-all}
+.who-seat-meta{font-size:12px;color:#7a6a55}
+.who-board-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.who-board-head span{color:var(--dim,#666);font-size:13px}
+.who-tools{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.who-board{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;
+  background:#fff3df;border:1px solid #ecd9b8;border-radius:16px;padding:10px}
+.who-tile{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;
+  background:#fff;border:2px solid #e8d5ae;border-radius:12px;padding:7px 2px;
+  font-size:13px;color:#4a3520;min-width:0}
+.who-tile-emoji{font-size:26px;line-height:1.1}
+.who-tile.off{opacity:.38;filter:grayscale(.8);text-decoration:line-through}
+.who-tile.pick{border-color:#e76f51;box-shadow:0 0 0 3px rgba(231,111,81,.4)}
+.who-board.big .who-tile{font-size:16px;padding:12px 4px}
+.who-board.big .who-tile-emoji{font-size:40px}
+.who-log,.who-notes{background:var(--surface,#fff);border:1px solid var(--border,#e5d9c5);
+  border-radius:14px;padding:10px 14px;margin:10px 0;font-size:14px}
+.who-log-row{padding:2px 0}
+.who-qa-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;
+  border-bottom:1px dashed #eee0c8}
+.who-qa-row .yes{color:#2e7d5b}.who-qa-row .no{color:#b23a2e}
+.who-actions{background:var(--surface,#fff);border:1px solid var(--border,#e5d9c5);
+  border-radius:16px;padding:12px 14px}
+.who-act-head{font-weight:800;margin-bottom:8px}
+.who-qs{display:flex;flex-wrap:wrap;gap:6px;max-height:168px;overflow-y:auto;padding:2px}
+.who-q{cursor:pointer;border:1px solid #d9c39a;background:#fff8ec;color:#5b3a29;
+  border-radius:999px;padding:7px 12px;font-size:14px}
+.who-q:hover:not(:disabled){background:#ffe9c4}
+.who-q:disabled{opacity:.45;cursor:default}
+.who-guess-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.who-reacts{display:flex;gap:6px;align-items:center;margin-top:12px;color:var(--dim,#666);font-size:13px}
+.who-react{cursor:pointer;font-size:22px;background:#fff8ec;border:1px solid #e8d5ae;
+  border-radius:999px;width:42px;height:42px}
+.who-zoom-mask{position:fixed;inset:0;background:rgba(30,18,8,.72);z-index:80;
+  display:flex;align-items:center;justify-content:center;padding:14px}
+.who-zoom{background:#fff8ec;border-radius:20px;padding:16px;max-width:860px;width:100%;
+  max-height:92vh;overflow-y:auto}
+.who-handover{position:fixed;inset:0;background:rgba(30,18,8,.82);z-index:90;
+  display:flex;align-items:center;justify-content:center;padding:16px}
+.who-handover-card{background:#fff8ec;border-radius:22px;padding:26px;text-align:center;
+  max-width:420px;width:100%}
+.who-handover-emoji{font-size:56px}
+.btn.sm{padding:5px 12px;font-size:13px}
+@media (max-width:640px){
+  .who-board{grid-template-columns:repeat(6,1fr);gap:5px;padding:8px}
+  .who-tile{font-size:12px;padding:6px 1px}
+  .who-tile-emoji{font-size:22px}
+  .who-seat{width:calc(33.333% - 8px);min-width:96px;padding:8px 4px}
+  .who-forehead{font-size:34px}
+  .who-turn{font-size:15px}
+  .who-qs{max-height:150px}
+  .who-board.big{grid-template-columns:repeat(4,1fr)}
+}
+.who-card-scene{display:flex;align-items:center;justify-content:center;height:100%;
+  min-height:120px;font-size:44px;letter-spacing:6px;
+  background:linear-gradient(135deg,#ffe9c4,#ffd6a5 55%,#ffb4a2)}
+.who-card-scene.big{min-height:150px;font-size:56px;border-radius:16px}
+
 </style>
 <script>document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/\.webp$/.test(t.getAttribute('src')||'')&&!t.dataset.b64){t.dataset.b64=1;var src=t.getAttribute('src');fetch(src+'.b64').then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim()),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);t.src=URL.createObjectURL(new Blob([arr],{type:'image/webp'}));}).catch(function(){});}},true);</script>
 </head>
@@ -1277,7 +1359,7 @@ body{background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 42%,var(--bg
     <div class="hero candy-hero">
       <img class="candy-hero-img" src="park-assets/ref-hero.webp" alt="边玩边学知识乐园大冒险" />
       <div class="candy-hero-foot">
-        <span class="candy-sub">⭐ 十一款游戏 · 十二个知识包 · 1140 道题</span>
+        <span class="candy-sub">⭐ 十二款游戏 · 十二个知识包 · 1140 道题</span>
         <span class="bubble" id="heroBubble">欢迎来到知识乐园！选个知识包，再挑一款游戏开玩吧。</span>
       </div>
     </div>
@@ -1305,7 +1387,7 @@ body{background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 42%,var(--bg
 
     <div class="packbar">
       <h2>先选知识包</h2>
-      <p class="sub">英语包 160 道以商务英语为主、销售 SOP、人力资源与综合知识包各 100 道、其余知识包各 85 道，十一款游戏共用同一个题池，随时可以换；掼蛋、麻将、养成、UNO 里的知识彩蛋也从这里出题。同一包里刚出过的题会先躲开，整包轮完才回来。</p>
+      <p class="sub">英语包 160 道以商务英语为主、销售 SOP、人力资源与综合知识包各 100 道、其余知识包各 85 道，十一款游戏共用同一个题池；第十二款「猜猜我是谁」是独立派对游戏，不使用知识包，随时可以换；掼蛋、麻将、养成、UNO 里的知识彩蛋也从这里出题。同一包里刚出过的题会先躲开，整包轮完才回来。</p>
       <div class="chips" id="packChips"></div>
     </div>
 
@@ -1616,13 +1698,18 @@ var GAMES = [
   { id:"werewolf", name:"月夜狼人杀", who:"月夜村庄 · 猫头鹰博士主持", icon:"☾",
     img:"park-assets/img16.webp",
     alt:"月夜狼人杀：满月下的村庄广场，披斗篷的灰狼站在阴影边，兔子、红熊猫、浣熊和戴眼镜的猫头鹰围着篝火，远处是摩天轮",
-    desc:"你和电脑玩家一起玩，6 人简版或 9 人标准版。狼人夜里刀人，预言家验人，女巫救人毒人，白天发言投票，找出藏在村民里的狼。" }
+    desc:"你和电脑玩家一起玩，6 人简版或 9 人标准版。狼人夜里刀人，预言家验人，女巫救人毒人，白天发言投票，找出藏在村民里的狼。" },
+  { id:"whoami", name:"猜猜我是谁", who:"派对牌桌 · 独立游戏", icon:"🎭", emoji:"🎭🐰🦁🐼",
+    alt:"猜猜我是谁派对牌桌",
+    desc:"独立派对游戏，不使用知识包：每人头顶一张自己看不见的动物牌，轮流提是非问题、划掉候选，猜猜自己是谁。" }
 ];
 function setGameScene(g){
   var el = $("#gameScene");
   if(!g){ el.classList.add("hidden"); el.innerHTML = ""; return; }
   el.classList.remove("hidden");
-  el.innerHTML = '<img src="' + g.img + '" alt="' + esc(g.alt) + '" />'
+  el.innerHTML = (g.emoji
+      ? '<div class="who-card-scene big" aria-hidden="true">' + g.emoji + '</div>'
+      : '<img src="' + g.img + '" alt="' + esc(g.alt) + '" />')
     + '<span class="who">' + esc(g.who) + ' · ' + esc(g.name) + '</span>';
 }
 function renderHome(){
@@ -1634,7 +1721,7 @@ function renderHome(){
     ? "同屏对战：2–4 个人用同一台设备轮流操作，旁边有实时记分板，最后上颁奖台。"
     : state.mode === "invite"
     ? "邀请码联机：房主设置好游戏生成邀请码，朋友在各自设备打开链接粘贴加入，玩同一套题目、同一个密码，右上角进度窗互看进度，玩完用成绩码汇总排名。"
-    : "单人游玩：十一款游戏随便挑，分数记在右上角。";
+    : "单人游玩：十二款游戏随便挑，分数记在右上角。";
   $("#heroBubble").textContent = state.mode === "multi"
     ? "同屏多人开局啦！先给每位玩家起个昵称、选个颜色，再挑游戏对战。"
     : state.mode === "invite"
@@ -1658,7 +1745,9 @@ function renderHome(){
   var grid = $("#gameGrid"); grid.innerHTML = "";
   GAMES.forEach(function(g){
     var card = document.createElement("article"); card.className = "card";
-    card.innerHTML = '<div class="card-scene"><img src="'+g.img+'" alt="'+esc(g.alt)+'" loading="lazy" />'
+    card.innerHTML = '<div class="card-scene">'
+      + (g.emoji ? '<div class="who-card-scene" aria-hidden="true">' + g.emoji + '</div>'
+                 : '<img src="'+g.img+'" alt="'+esc(g.alt)+'" loading="lazy" />')
       + '<span class="who">'+esc(g.who)+'</span></div>'
       + '<div class="card-body"><h3>'+esc(g.name)+'</h3><p>'+esc(g.desc)+'</p>'
       + (state.mode==="multi" ? '<p class="mp-rule">多人规则：'+esc(MP_RULES[g.id])+'</p>' : '')
@@ -1682,19 +1771,21 @@ function openGame(g){
   $("#gameView").classList.remove("hidden");
   $("#gameTitle").textContent = g.name;
   if(state.mode === "multi") startPlayers();
-  $("#gamePackTag").textContent = state.pack.name + " · " + state.pack.items.length + " 条"
+  $("#gamePackTag").textContent = g.id === "whoami"
+    ? "独立派对游戏 · 不使用知识包"
+    : state.pack.name + " · " + state.pack.items.length + " 条"
     + (state.mode === "multi" ? " · 同屏 " + state.players.length + " 人" : "");
   window.scrollTo(0,0);
   if(state.mode === "multi"){
     ({ balloon:gameBalloonMP, match:gameMatchMP, spot:gameSpotMP,
        memory:gameMemoryMP, race:gameRaceMP, escape:gameEscapeMP,
        guandan:gameGuandanMP, mahjong:gameMahjongMP, pet:gamePetMP,
-       uno:gameUnoMP, werewolf:gameWerewolfMP })[g.id]();
+       uno:gameUnoMP, werewolf:gameWerewolfMP, whoami:gameWhoAmIMP })[g.id]();
   } else {
     ({ balloon:gameBalloon, match:gameMatch, spot:gameSpot,
        memory:gameMemory, race:gameRace, escape:gameEscape,
        guandan:gameGuandan, mahjong:gameMahjong, pet:gamePet,
-       uno:gameUno, werewolf:gameWerewolf })[g.id]();
+       uno:gameUno, werewolf:gameWerewolf, whoami:gameWhoAmI })[g.id]();
   }
 }
 function goHome(){
@@ -2511,7 +2602,8 @@ var MP_RULES = {
   mahjong:"四人一桌摸打碰杠：2 人各带两位电脑牌友，3 人加一位，4 人全真人。轮到谁谁接手看牌，胡牌者夺冠。",
   pet:"大家轮流照顾同一只小伙伴，每人轮流行动，谁让它涨分多谁贡献大，最后一起看养成结局。",
   uno:"四人一桌：2–4 位真人加电脑补位，轮到谁谁接手看牌。剩一张喊 UNO，忘喊罚摸两张，先出完的夺冠。",
-  werewolf:"真人加电脑玩家一起玩：每位真人轮流接手看身份、夜里行动和投票，电脑玩家会发言推理。屠边规则，终局身份全公开。"
+  werewolf:"真人加电脑玩家一起玩：每位真人轮流接手看身份、夜里行动和投票，电脑玩家会发言推理。屠边规则，终局身份全公开。",
+  whoami:"2–4 人轮流交接设备：每人头顶一张自己看不见的动物牌，轮到谁谁提问或猜，交接时有遮挡屏防偷看。"
 };
 function pInitial(name){ name = String(name || "").trim(); return name ? name.charAt(0) : "玩"; }
 function avatarHTML(name, colorHex){
@@ -7147,6 +7239,7 @@ function gameById(id){ for(var i=0;i<GAMES.length;i++) if(GAMES[i].id===id) retu
 function packByKey(k){ for(var i=0;i<PACKS.length;i++) if(PACKS[i].key===k) return PACKS[i]; return null; }
 function inviteDesc(cfg){
   var g = gameById(cfg.g), p = packByKey(cfg.p);
+  if(cfg.g === "whoami") return "猜猜我是谁 · 独立派对游戏（不使用知识包）";
   var s = (g ? g.name : cfg.g) + " · " + (p ? p.name : cfg.p) + "包";
   if(cfg.g === "escape") s += " · " + ESCAPE_THEMES[cfg.t||0].name + " · " + ESCAPE_LEVELS[cfg.l||0].name + "档";
   if(cfg.g === "memory") s += " · " + MEM_LEVELS[cfg.m||0].name;
@@ -7216,10 +7309,17 @@ function renderInviteSetup(){
   c.appendChild(chipRow(GAMES.map(function(g){ return {label:g.name}; }),
     GAMES.findIndex(function(g){ return g.id === invDraft.game; }),
     function(i){ invDraft.game = GAMES[i].id; invDraft.code = ""; invDraft.cfg = null; renderInviteSetup(); }));
+  if(invDraft.game === "whoami"){
+    label("知识包");
+    var wp = document.createElement("p"); wp.className = "hint";
+    wp.textContent = "🎭 猜猜我是谁是独立派对游戏，不使用知识包；它需要大家同桌实时轮流，邀请码异步不支持——请用单人、同屏，或「联机房间 · 真同步」开房一起玩。";
+    c.appendChild(wp);
+  } else {
   label("选知识包");
   c.appendChild(chipRow(PACKS.map(function(p){ return {label:p.name, sub:p.tagline}; }),
     Math.max(0, PACKS.findIndex(function(p){ return p.key === invDraft.pack; })),
     function(i){ invDraft.pack = PACKS[i].key; invDraft.code = ""; invDraft.cfg = null; renderInviteSetup(); }));
+  }
   if(invDraft.game === "escape"){
     label("选密室主题");
     c.appendChild(chipRow(ESCAPE_THEMES.map(function(t){ return {label:t.name}; }), invDraft.theme,
@@ -7240,7 +7340,9 @@ function renderInviteSetup(){
       function(i){ invDraft.wwSize = i; invDraft.code = ""; invDraft.cfg = null; renderInviteSetup(); }));
   }
   var genRow = document.createElement("div"); genRow.className = "row-btns";
-  genRow.innerHTML = '<button class="btn rose" id="invGen">生成邀请码</button>';
+  genRow.innerHTML = invDraft.game === "whoami"
+    ? '<button class="btn rose" id="invGen" disabled>邀请码异步不支持这款</button>'
+    : '<button class="btn rose" id="invGen">生成邀请码</button>';
   c.appendChild(genRow);
   $("#invGen").onclick = function(){
     var cfg = { g:invDraft.game, p:invDraft.pack, t:invDraft.theme, l:invDraft.level,
@@ -11022,9 +11124,523 @@ ParkTable.werewolf = function(ctx){
 
 })();
 
+/* ================= 猜猜我是谁（独立派对游戏，不使用知识包） =================
+   每位玩家头顶一张自己看不见、其他人能看见的动物牌（24 种候选、不重复）。
+   轮到自己二选一：提是非问题（系统按真实属性回答并记日志）或直接猜。
+   猜对完成计分，猜错扣 15 分且本轮结束；每人最多 15 个回合，超限揭晓。
+   联机走同桌协议：房主权威 + 种子发牌 + 动作日志重演，断线可恢复；
+   自己身份绝不渲染进 DOM（候选板含全部动物名属正常玩法信息）。
+   电脑决策只用自己的问答记录 + 能看见的他人身份，不读自己头顶牌。 */
+(function(root){
+"use strict";
+root.ParkTable = root.ParkTable || {};
+
+/* 属性：mammal哺乳 bird鸟 insect昆虫 fly会飞 wings有翅膀 swim会游泳
+   water主要生活在水里 legs4四条腿 legs2两条腿 noLegs没腿 horns有角/鹿角
+   tail有尾巴 big体型大 small体型小 carn食肉 herb食草 omni杂食 land陆地生活
+   beak有喙 longEars长耳朵 stripes条纹 spots斑点 shell有壳 hibernate冬眠
+   bw黑白配色 mane鬃毛 pouch育儿袋 */
+var ANIMALS = [
+  { id:"rabbit",  name:"兔子",   emoji:"🐰", a:{mammal:1,legs4:1,tail:1,small:1,herb:1,land:1,longEars:1} },
+  { id:"hippo",   name:"河马",   emoji:"🦛", a:{mammal:1,swim:1,water:1,legs4:1,tail:1,big:1,herb:1} },
+  { id:"koala",   name:"考拉",   emoji:"🐨", a:{mammal:1,legs4:1,small:1,herb:1,land:1,pouch:1} },
+  { id:"snail",   name:"蜗牛",   emoji:"🐌", a:{noLegs:1,small:1,herb:1,land:1,shell:1} },
+  { id:"lion",    name:"狮子",   emoji:"🦁", a:{mammal:1,legs4:1,tail:1,big:1,carn:1,land:1,mane:1} },
+  { id:"ladybug", name:"瓢虫",   emoji:"🐞", a:{insect:1,fly:1,wings:1,small:1,carn:1,land:1,spots:1,shell:1} },
+  { id:"spider",  name:"蜘蛛",   emoji:"🕷️", a:{small:1,carn:1,land:1} },
+  { id:"deer",    name:"驯鹿",   emoji:"🦌", a:{mammal:1,legs4:1,tail:1,big:1,herb:1,land:1,horns:1} },
+  { id:"croc",    name:"鳄鱼",   emoji:"🐊", a:{swim:1,water:1,legs4:1,tail:1,big:1,carn:1} },
+  { id:"rhino",   name:"犀牛",   emoji:"🦏", a:{mammal:1,legs4:1,tail:1,big:1,herb:1,land:1,horns:1,noseHorn:1} },
+  { id:"mouse",   name:"老鼠",   emoji:"🐭", a:{mammal:1,legs4:1,tail:1,small:1,omni:1,land:1} },
+  { id:"zebra",   name:"斑马",   emoji:"🦓", a:{mammal:1,legs4:1,tail:1,big:1,herb:1,land:1,stripes:1,bw:1,mane:1} },
+  { id:"bee",     name:"蜜蜂",   emoji:"🐝", a:{insect:1,fly:1,wings:1,small:1,herb:1,land:1,stripes:1} },
+  { id:"ostrich", name:"鸵鸟",   emoji:"🐦", a:{bird:1,legs2:1,tail:1,big:1,omni:1,land:1,beak:1,wings:1} },
+  { id:"peacock", name:"孔雀",   emoji:"🦚", a:{bird:1,fly:1,wings:1,legs2:1,tail:1,omni:1,land:1,beak:1} },
+  { id:"chicken", name:"鸡",     emoji:"🐔", a:{bird:1,wings:1,legs2:1,tail:1,small:1,omni:1,land:1,beak:1} },
+  { id:"owl",     name:"猫头鹰", emoji:"🦉", a:{bird:1,fly:1,wings:1,legs2:1,tail:1,small:1,carn:1,land:1,beak:1} },
+  { id:"gorilla", name:"大猩猩", emoji:"🦍", a:{mammal:1,legs2:1,big:1,herb:1,land:1} },
+  { id:"seahorse",name:"海马",   emoji:"🐴", a:{swim:1,water:1,noLegs:1,tail:1,small:1,carn:1} },
+  { id:"pig",     name:"猪",     emoji:"🐷", a:{mammal:1,legs4:1,tail:1,omni:1,land:1} },
+  { id:"bear",    name:"熊",     emoji:"🐻", a:{mammal:1,legs4:1,tail:1,big:1,omni:1,land:1,hibernate:1} },
+  { id:"jelly",   name:"水母",   emoji:"🪼", a:{swim:1,water:1,noLegs:1,small:1,carn:1} },
+  { id:"cow",     name:"奶牛",   emoji:"🐄", a:{mammal:1,legs4:1,tail:1,big:1,herb:1,land:1,horns:1,spots:1,bw:1} },
+  { id:"panda",   name:"大熊猫", emoji:"🐼", a:{mammal:1,legs4:1,tail:1,big:1,herb:1,land:1,bw:1} }
+];
+var QUESTIONS = [
+  { key:"mammal", text:"我是哺乳动物吗？" },
+  { key:"bird", text:"我是鸟类吗？" },
+  { key:"insect", text:"我是昆虫吗？" },
+  { key:"fly", text:"我会飞吗？" },
+  { key:"wings", text:"我有翅膀吗？" },
+  { key:"swim", text:"我会游泳吗？" },
+  { key:"water", text:"我主要生活在水里吗？" },
+  { key:"land", text:"我主要在陆地上生活吗？" },
+  { key:"legs4", text:"我有四条腿吗？" },
+  { key:"legs2", text:"我有两条腿吗？" },
+  { key:"noLegs", text:"我没有腿吗？" },
+  { key:"horns", text:"我头上有角或鹿角吗？" },
+  { key:"noseHorn", text:"我的角长在鼻子上吗？" },
+  { key:"tail", text:"我有尾巴吗？" },
+  { key:"big", text:"我的体型很大吗？" },
+  { key:"small", text:"我的体型很小吗？" },
+  { key:"carn", text:"我是肉食动物吗？" },
+  { key:"herb", text:"我是草食动物吗？" },
+  { key:"omni", text:"我是杂食动物吗？" },
+  { key:"beak", text:"我有喙（尖嘴）吗？" },
+  { key:"longEars", text:"我有长长的耳朵吗？" },
+  { key:"stripes", text:"我身上有条纹吗？" },
+  { key:"spots", text:"我身上有斑点吗？" },
+  { key:"shell", text:"我有壳吗？" },
+  { key:"hibernate", text:"我会冬眠吗？" },
+  { key:"bw", text:"我是黑白配色的吗？" },
+  { key:"mane", text:"我有鬃毛吗？" },
+  { key:"pouch", text:"我有育儿袋吗？" }
+];
+function animalById(id){ for(var i=0;i<ANIMALS.length;i++) if(ANIMALS[i].id===id) return ANIMALS[i]; return null; }
+function questionByKey(k){ for(var i=0;i<QUESTIONS.length;i++) if(QUESTIONS[i].key===k) return QUESTIONS[i]; return null; }
+function mulberry32(seed){
+  var a = seed >>> 0;
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function escFn(s){
+  if(typeof esc === "function") return esc(s);
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function sound(kind){
+  try{
+    if(localStorage.getItem("park-celebrate-muted") === "1") return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    var ctx = sound._ctx || (sound._ctx = new AC());
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    var f = kind === "good" ? [660,880,990] : kind === "bad" ? [220,180] : [520];
+    o.type = "sine";
+    f.forEach(function(fr,i){ o.frequency.setValueAtTime(fr, ctx.currentTime + i*0.09); });
+    g.gain.setValueAtTime(0.08, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + f.length*0.09 + 0.05);
+    o.start(); o.stop(ctx.currentTime + f.length*0.09 + 0.08);
+  }catch(e){}
+}
+var MAX_TURNS = 15;
+
+function createEngine(ctx){
+  ctx = ctx || {};
+  var seats = (ctx.seats || []).map(function(s,i){
+    return { name:String(s.name || ("玩家"+(i+1))), human:!!s.human,
+             id:s.id == null ? null : s.id };
+  });
+  var n = seats.length;
+  var mySeat = (typeof ctx.mySeat === "number" && ctx.mySeat >= 0 && ctx.mySeat < n)
+    ? Math.floor(ctx.mySeat) : -1;
+  var cfg = ctx.cfg || {};
+  var turnSec = [0,30,60,90].indexOf(cfg.whoSec|0) >= 0 ? (cfg.whoSec|0) : 60;
+  var rng = mulberry32((ctx.seed >>> 0) || 1);
+  var deck = ANIMALS.map(function(a){ return a.id; });
+  for(var i = deck.length - 1; i > 0; i--){
+    var j = Math.floor(rng() * (i + 1)), t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+  }
+  var identity = deck.slice(0, n); /* seat -> animal id，不重复 */
+  var st = seats.map(function(){ return {
+    done:false, gaveUp:false, rank:0, questions:0, wrong:0, turns:0,
+    asked:{}, qa:[], wrongGuesses:{}, score:0
+  }; });
+  var current = 0, finishedCount = 0, over = false, log = [];
+  var deadline = 0, local = { crossed:{}, guessPick:null, notesOpen:false,
+    zoom:false, handover:false, reactFx:null, boardMode:"cross" };
+  /* crossed 按视角座位分别存（同屏每人一份笔记） */
+  var crossedBy = seats.map(function(){ return {}; });
+  function viewSeat(){ return cfg.sameScreen ? current : mySeat; }
+  function armTimer(){ deadline = turnSec > 0 && !over ? Date.now() + turnSec*1000 : 0; }
+  armTimer();
+  function nextSeat(from){
+    for(var k = 1; k <= n; k++){
+      var s = (from + k) % n;
+      if(!st[s].done) return s;
+    }
+    return -1;
+  }
+  function finishSeat(seat, correct){
+    st[seat].done = true;
+    st[seat].gaveUp = !correct;
+    finishedCount++;
+    if(correct){
+      st[seat].rank = finishedCount;
+      var rankBonus = [30,20,10,5,0,0][finishedCount-1] || 0;
+      st[seat].score = Math.max(20, 120 - st[seat].questions*10
+        - st[seat].wrong*15) + rankBonus;
+    } else {
+      st[seat].score = Math.max(0, 30 - st[seat].wrong*15);
+    }
+    if(finishedCount >= n){ over = true; current = -1; deadline = 0; }
+    else { current = nextSeat(seat); armTimer(); }
+    local.guessPick = null;
+    if(cfg.sameScreen && !over && seats[current].human) local.handover = true;
+  }
+  function passTurn(seat){
+    st[seat].turns++;
+    if(st[seat].turns >= MAX_TURNS){
+      log.push({ seat:seat, kind:"giveup",
+        text:seats[seat].name + " 用完 " + MAX_TURNS + " 个回合，揭晓！" });
+      finishSeat(seat, false);
+      return;
+    }
+    current = nextSeat(seat);
+    armTimer();
+    local.guessPick = null;
+    if(cfg.sameScreen && !over && seats[current].human) local.handover = true;
+  }
+  function apply(action){
+    if(over || !action || action.seat !== current) return false;
+    var seat = action.seat, s = st[seat];
+    if(action.t === "ask"){
+      var q = questionByKey(action.q);
+      if(!q || s.asked[action.q]) return false;
+      s.asked[action.q] = 1; s.questions++;
+      var ans = !!animalById(identity[seat]).a[action.q];
+      s.qa.push({ q:action.q, text:q.text, ans:ans });
+      log.push({ seat:seat, kind:"ask",
+        text:seats[seat].name + " 问：「" + q.text + "」→ " + (ans ? "是 ✅" : "不是 ❌") });
+      sound(ans ? "good" : "bad");
+      passTurn(seat);
+      return true;
+    }
+    if(action.t === "guess"){
+      var g = animalById(action.animal);
+      if(!g || s.wrongGuesses[action.animal]) return false;
+      if(action.animal === identity[seat]){
+        log.push({ seat:seat, kind:"win",
+          text:"🎉 " + seats[seat].name + " 猜对了，就是「" + g.name + "」！" });
+        sound("good");
+        finishSeat(seat, true);
+      } else {
+        s.wrong++; s.wrongGuesses[action.animal] = 1;
+        log.push({ seat:seat, kind:"wrong",
+          text:seats[seat].name + " 猜「" + g.name + "」……不对，扣 15 分。" });
+        sound("bad");
+        passTurn(seat);
+      }
+      return true;
+    }
+    if(action.t === "timeout"){
+      log.push({ seat:seat, kind:"timeout",
+        text:"⏰ " + seats[seat].name + " 超时，跳过这一回合。" });
+      passTurn(seat);
+      return true;
+    }
+    return false;
+  }
+  /* 电脑候选集：只用自己的问答 + 看得见的他人身份 + 猜错记录 */
+  function candidates(seat){
+    var s = st[seat];
+    return ANIMALS.filter(function(a){
+      if(s.wrongGuesses[a.id]) return false;
+      for(var i = 0; i < n; i++)
+        if(i !== seat && identity[i] === a.id) return false;
+      return s.qa.every(function(r){ return !!a.a[r.q] === r.ans; });
+    });
+  }
+  function aiAction(){
+    if(over || current < 0) return null;
+    var seat = current, s = st[seat], cands = candidates(seat);
+    if(!cands.length) return { t:"ask", seat:seat, q:"mammal" };
+    if(cands.length === 1 || (cands.length === 2 && s.questions >= 5)
+        || s.turns >= MAX_TURNS - 1)
+      return { t:"guess", seat:seat, animal:cands[0].id };
+    var best = null, bestScore = -1;
+    QUESTIONS.forEach(function(q){
+      if(s.asked[q.key]) return;
+      var yes = cands.filter(function(a){ return a.a[q.key]; }).length;
+      if(yes === 0 || yes === cands.length) return;
+      var score = Math.min(yes, cands.length - yes);
+      if(score > bestScore){ bestScore = score; best = q; }
+    });
+    if(!best) return { t:"guess", seat:seat, animal:cands[0].id };
+    return { t:"ask", seat:seat, q:best.key };
+  }
+  function done(){
+    if(!over) return null;
+    var order = seats.map(function(_,i){ return i; }).sort(function(a,b){
+      return st[b].score - st[a].score || st[a].questions - st[b].questions;
+    });
+    var lines = order.map(function(seat,i){
+      var a = animalById(identity[seat]);
+      return "第 " + (i+1) + " 名 " + seats[seat].name + "：头顶是 "
+        + a.emoji + "「" + a.name + "」· 提问 " + st[seat].questions
+        + " 次 · 猜错 " + st[seat].wrong + " 次 · ★" + st[seat].score
+        + (st[seat].gaveUp ? "（未猜出）" : "");
+    });
+    return { title:"🎭 猜猜我是谁 · 结算",
+      scores:st.map(function(s){ return s.score; }), lines:lines };
+  }
+  /* ---------- 渲染 ---------- */
+  var lastPanel = null, lastSend = null, tickTimer = null;
+  function seatCard(seat){
+    var vs = viewSeat(), a = animalById(identity[seat]), s = st[seat];
+    var isMe = seat === vs, hide = isMe && !s.done && !over;
+    var card = hide
+      ? '<div class="who-forehead unknown" aria-label="你头顶的动物牌，未知">❓</div>'
+        + '<div class="who-seat-animal">？？？</div>'
+      : '<div class="who-forehead">' + a.emoji + '</div>'
+        + '<div class="who-seat-animal">' + escFn(a.name) + '</div>';
+    return '<div class="who-seat' + (seat === current && !over ? " now" : "")
+      + (s.done ? " done" : "") + '" data-who-seat="' + seat + '">'
+      + card
+      + '<div class="who-seat-name">' + escFn(seats[seat].name)
+      + (isMe ? "（我）" : "") + (seats[seat].human ? "" : " 🤖") + '</div>'
+      + '<div class="who-seat-meta">'
+      + (s.done ? (s.gaveUp ? "未猜出" : "已猜对 🏆") + " · ★" + s.score
+                : "提问 " + s.questions + " · 猜错 " + s.wrong)
+      + '</div></div>';
+  }
+  function render(el, sendAction){
+    lastPanel = el; lastSend = sendAction;
+    var vs = viewSeat();
+    var myTurn = !over && current >= 0 && seats[current].human
+      && (cfg.sameScreen || current === mySeat) && !local.handover;
+    var remain = deadline ? Math.max(0, Math.ceil((deadline - Date.now())/1000)) : null;
+    var crossed = crossedBy[vs >= 0 ? vs : 0] || {};
+    var remainCount = ANIMALS.filter(function(a){ return !crossed[a.id]; }).length;
+    var board = ANIMALS.map(function(a){
+      var off = !!crossed[a.id];
+      return '<button type="button" class="who-tile' + (off ? " off" : "")
+        + (local.guessPick === a.id ? " pick" : "") + '" data-who-tile="' + a.id
+        + '" aria-pressed="' + (off ? "true" : "false") + '">'
+        + '<span class="who-tile-emoji">' + a.emoji + '</span>'
+        + '<span>' + escFn(a.name) + '</span></button>';
+    }).join("");
+    var askBtns = QUESTIONS.filter(function(q){
+      return vs >= 0 && !st[vs].asked[q.key];
+    }).map(function(q){
+      return '<button type="button" class="who-q" data-who-ask="' + q.key + '"'
+        + (myTurn ? "" : " disabled") + '>' + escFn(q.text) + '</button>';
+    }).join("");
+    var myQa = vs >= 0 ? st[vs].qa.map(function(r){
+      return '<div class="who-qa-row"><span>' + escFn(r.text) + '</span><b class="'
+        + (r.ans ? "yes" : "no") + '">' + (r.ans ? "是 ✅" : "不是 ❌") + '</b></div>';
+    }).join("") : "";
+    var logHtml = log.slice(-8).map(function(l){
+      return '<div class="who-log-row">' + escFn(l.text) + '</div>';
+    }).join("");
+    el.innerHTML =
+      '<div class="who-wrap">'
+      + '<div class="who-top"><span class="who-turn">'
+      + (over ? "🏁 本局结束"
+          : "🎭 " + escFn(seats[current].name) + " 正在"
+            + (seats[current].human ? "提问 / 猜测" : "思考…"))
+      + '</span>'
+      + (remain != null && !over
+          ? '<span class="who-clock' + (remain <= 10 ? " low" : "")
+            + '" data-who-clock>' + remain + ' 秒</span>' : "")
+      + '<span class="who-sub">独立派对游戏 · 不使用知识包</span></div>'
+      + (local.reactFx ? '<div class="who-react-fx">' + escFn(local.reactFx) + '</div>' : "")
+      + '<div class="who-seats">' + seats.map(function(_,i){ return seatCard(i); }).join("") + '</div>'
+      + '<div class="who-board-head"><b>候选动物牌</b>'
+      + '<span>剩余候选 ' + remainCount + ' / 24 · 点牌划掉/恢复（个人笔记）</span>'
+      + '<span class="who-tools">'
+      + '<button type="button" class="btn ghost sm" data-who-mode="cross" aria-pressed="'
+      + (local.boardMode === "cross") + '">✏️ 划掉模式</button>'
+      + '<button type="button" class="btn ghost sm" data-who-mode="guess" aria-pressed="'
+      + (local.boardMode === "guess") + '">🎯 猜测模式</button>'
+      + '<button type="button" class="btn ghost sm" data-who-notes>📝 笔记</button>'
+      + '<button type="button" class="btn ghost sm" data-who-zoom>🔍 放大看牌</button>'
+      + '</span></div>'
+      + '<div class="who-board">' + board + '</div>'
+      + (local.notesOpen
+          ? '<div class="who-notes"><h4>📝 我的问答笔记</h4>'
+            + (myQa || '<p class="hint">还没提过问题。</p>')
+            + '<h4>牌桌动态</h4>' + (logHtml || '<p class="hint">暂无。</p>') + '</div>'
+          : '<div class="who-log">' + logHtml + '</div>')
+      + '<div class="who-actions">'
+      + (over ? '<p class="hint">结算中…</p>'
+        : myTurn
+          ? '<div class="who-act-head">轮到你了：提一个是非问题，或直接猜你是谁</div>'
+            + '<div class="who-qs">' + askBtns + '</div>'
+            + '<div class="who-guess-row">'
+            + '<span>' + (local.guessPick
+                ? "已选「" + escFn(animalById(local.guessPick).name) + "」"
+                : "切到🎯猜测模式点候选牌选中，再点猜测") + '</span>'
+            + '<button type="button" class="btn rose" data-who-guess'
+            + (local.guessPick ? "" : " disabled") + '>🎯 猜我就是它</button></div>'
+            + '<p class="hint">猜对按提问数计分（问得越少分越高），猜错扣 15 分并轮到下一位；每人最多 ' + MAX_TURNS + ' 个回合。</p>'
+          : '<p class="hint">' + (current >= 0
+              ? "等 " + escFn(seats[current].name) + " 行动…你可以先划掉候选牌做笔记。"
+              : "") + '</p>')
+      + '<div class="who-reacts"><span>表情</span>'
+      + ["😂","👏","🤔","🎉","😱"].map(function(e){
+          return '<button type="button" class="who-react" data-who-react="'
+            + e + '" aria-label="发送表情 ' + e + '">' + e + '</button>';
+        }).join("") + '</div>'
+      + '</div>'
+      + (local.zoom
+          ? '<div class="who-zoom-mask" data-who-zoom-close><div class="who-zoom">'
+            + '<h3>候选动物牌（点任意处关闭）</h3><div class="who-board big">' + board
+            + '</div></div></div>' : "")
+      + (local.handover && !over
+          ? '<div class="who-handover"><div class="who-handover-card">'
+            + '<div class="who-handover-emoji">🎭</div>'
+            + '<h3>请把设备传给 ' + escFn(seats[current].name) + '</h3>'
+            + '<p>其他人请不要偷看哦——你的动物牌只有别人能看见。</p>'
+            + '<button type="button" class="btn rose" data-who-ready>我是 '
+            + escFn(seats[current].name) + '，开始</button></div></div>' : "")
+      + '</div>';
+    bind(el, sendAction);
+    startTick(el, sendAction);
+  }
+  function bind(el, sendAction){
+    el.querySelectorAll("[data-who-tile]").forEach(function(b){
+      b.onclick = function(){
+        var vs = viewSeat(); if(vs < 0) return;
+        var id = b.dataset.whoTile;
+        if(local.boardMode === "guess"){
+          local.guessPick = local.guessPick === id ? null : id;
+        } else {
+          crossedBy[vs][id] = !crossedBy[vs][id];
+          if(!crossedBy[vs][id]) delete crossedBy[vs][id];
+          if(local.guessPick === id && crossedBy[vs][id]) local.guessPick = null;
+        }
+        render(el, sendAction);
+      };
+    });
+    el.querySelectorAll("[data-who-ask]").forEach(function(b){
+      b.onclick = function(){ sendAction({ t:"ask", seat:current, q:b.dataset.whoAsk }); };
+    });
+    var gb = el.querySelector("[data-who-guess]");
+    if(gb) gb.onclick = function(){
+      if(local.guessPick)
+        sendAction({ t:"guess", seat:current, animal:local.guessPick });
+    };
+    el.querySelectorAll("[data-who-mode]").forEach(function(b){
+      b.onclick = function(){ local.boardMode = b.dataset.whoMode; render(el, sendAction); };
+    });
+    var nb = el.querySelector("[data-who-notes]");
+    if(nb) nb.onclick = function(){ local.notesOpen = !local.notesOpen; render(el, sendAction); };
+    var zb = el.querySelector("[data-who-zoom]");
+    if(zb) zb.onclick = function(){ local.zoom = true; render(el, sendAction); };
+    var zm = el.querySelector("[data-who-zoom-close]");
+    if(zm) zm.onclick = function(){ local.zoom = false; render(el, sendAction); };
+    var rb = el.querySelector("[data-who-ready]");
+    if(rb) rb.onclick = function(){
+      local.handover = false; armTimer(); render(el, sendAction);
+    };
+    el.querySelectorAll("[data-who-react]").forEach(function(b){
+      b.onclick = function(){
+        var e = b.dataset.whoReact;
+        showReact((viewSeat() >= 0 ? seats[viewSeat()].name : "观众") + " " + e);
+        if(cfg.onReact) cfg.onReact(e);
+      };
+    });
+  }
+  function showReact(text){
+    local.reactFx = text;
+    if(lastPanel && lastSend) render(lastPanel, lastSend);
+    setTimeout(function(){
+      local.reactFx = null;
+      if(lastPanel && lastSend && document.body.contains(lastPanel))
+        render(lastPanel, lastSend);
+    }, 1800);
+  }
+  function startTick(el, sendAction){
+    if(tickTimer) clearInterval(tickTimer);
+    if(over || !deadline) return;
+    tickTimer = setInterval(function(){
+      if(!document.body.contains(el)){ clearInterval(tickTimer); return; }
+      var remain = Math.max(0, Math.ceil((deadline - Date.now())/1000));
+      var clock = el.querySelector("[data-who-clock]");
+      if(clock){
+        clock.textContent = remain + " 秒";
+        clock.classList.toggle("low", remain <= 10);
+      }
+      if(remain <= 0 && !over && current >= 0 && !local.handover){
+        clearInterval(tickTimer);
+        if(cfg.onTimeout) cfg.onTimeout(current);
+      }
+    }, 250);
+  }
+  if(cfg.sameScreen && seats[0].human) local.handover = true;
+  return {
+    apply: apply,
+    actor: function(){ return over ? -1 : current; },
+    aiAction: aiAction,
+    done: done,
+    progressText: function(){
+      return "已猜对 " + st.filter(function(s){ return s.done && !s.gaveUp; }).length
+        + "/" + n + " 人";
+    },
+    myScore: function(){ return mySeat >= 0 ? st[mySeat].score : 0; },
+    render: render,
+    showReact: showReact,
+    /* 测试/调试用（不渲染到 UI） */
+    _state: function(){
+      return { identity:identity.slice(), current:current, over:over,
+        st:st.map(function(s){ return { done:s.done, gaveUp:s.gaveUp,
+          questions:s.questions, wrong:s.wrong, turns:s.turns, score:s.score,
+          qa:s.qa.slice() }; }),
+        candidates:function(seat){
+          return candidates(seat).map(function(a){ return a.id; });
+        } };
+    }
+  };
+}
+root.ParkTable.whoami = createEngine;
+root.ParkWhoAmI = { ANIMALS:ANIMALS, QUESTIONS:QUESTIONS,
+  animalById:animalById, create:createEngine };
+
+/* ---------- 本地模式：单人（你+3电脑）/ 同屏（2-4真人轮流交接） ---------- */
+function startLocal(mp){
+  var panel = document.querySelector("#gamePanel");
+  var seats, mySeat = 0, sameScreen = false;
+  if(mp){
+    sameScreen = true;
+    seats = (window.state && state.players && state.players.length
+      ? state.players : [{name:"玩家1"},{name:"玩家2"}])
+      .map(function(p){ return { name:p.name, human:true, id:null }; });
+  } else {
+    var aiNames = ["兔子·跳跳","熊猫·圆圆","浣熊·阿浣"];
+    seats = [{ name:(window.state && state.myName) || "我", human:true, id:null }]
+      .concat(aiNames.map(function(nm){ return { name:nm + "（电脑）", human:false, id:null }; }));
+  }
+  var engine = createEngine({ seed:Math.floor(Math.random()*4294967295),
+    seats:seats, mySeat:mySeat,
+    cfg:{ sameScreen:sameScreen, whoSec:60,
+      onTimeout:function(seat){ act({ t:"timeout", seat:seat }); } } });
+  function act(action){
+    if(!engine.apply(action)) return;
+    engine.render(panel, act);
+    var d = engine.done();
+    if(d){
+      if(typeof showResult === "function")
+        showResult(panel, d.title, d.scores[mySeat] || 0, d.lines,
+          function(){ startLocal(mp); });
+      return;
+    }
+    maybeAI();
+  }
+  function maybeAI(){
+    var actor = engine.actor();
+    if(actor < 0 || seats[actor].human) return;
+    setTimeout(function(){
+      if(!document.body.contains(panel)) return;
+      var a = engine.aiAction();
+      if(a) act(a);
+    }, 900);
+  }
+  engine.render(panel, act);
+  maybeAI();
+}
+root.gameWhoAmI = function(){ startLocal(false); };
+root.gameWhoAmIMP = function(){ startLocal(true); };
+})(window);
+
 
 /* ================= 联机房间（真同步，Supabase Realtime） =================
-   十一款游戏都能自由创建房间：房主选游戏与设置生成房间码+邀请链接，
+   十二款游戏都能自由创建房间：房主选游戏与设置生成房间码+邀请链接，
    朋友各自设备打开链接加入大厅，准备后房主开始。
    开局复用邀请码局的种子机制（launchInvite）：同一颗种子 = 同一套题/
    同一布局/同一副牌/同一身份，各玩各的、互不干扰；右上角进度窗通过
@@ -11036,7 +11652,7 @@ ParkTable.werewolf = function(ctx){
 var CFG = window.PARK_SUPABASE || {};
 var MAX_PLAYERS = 9;
 var CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-var TABLE_GAMES = { guandan:1, mahjong:1, uno:1, werewolf:1 };
+var TABLE_GAMES = { guandan:1, mahjong:1, uno:1, werewolf:1, whoami:1 };
 
 function rid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); }
 function makeRoomCode(){
@@ -11248,7 +11864,7 @@ RoomClient.prototype.onMsg = function(m){
   } else if(m.t === "playing"){
     this.cfg = m.cfg; this.seats = m.seats || null;
     if(this.hooks.onCfg) this.hooks.onCfg(m.cfg, true, m.seats || null);
-  } else if(m.t === "act" || m.t === "applied" || m.t === "sync-req" || m.t === "sync" || m.t === "quiz-clock" || m.t === "taunt"){
+  } else if(m.t === "act" || m.t === "applied" || m.t === "sync-req" || m.t === "sync" || m.t === "quiz-clock" || m.t === "taunt" || m.t === "react"){
     if(this.hooks.onTableMsg) this.hooks.onTableMsg(m);
   } else if(m.t === "prog"){
     if(m.p && m.p.id) this.prog[m.p.id] = m.p;
@@ -11265,7 +11881,8 @@ RoomClient.prototype.leave = function(){
 
 /* ---------- UI 状态 ---------- */
 var room = null;           /* 当前 RoomClient */
-var roomDraft = { game:"escape", pack:null, theme:0, level:1, memLevel:2, wwSize:1, gdQuiz:0 };
+var roomDraft = { game:"escape", pack:null, theme:0, level:1, memLevel:2, wwSize:1, gdQuiz:0,
+  whoN:4, whoFill:1, whoSec:60 };
 var joinCodeDraft = "";
 var progInterval = null;
 var countdownTimer = null;
@@ -11273,7 +11890,9 @@ var countdownTimer = null;
 function draftCfg(seed){
   return { g:roomDraft.game, p:roomDraft.pack || state.pack.key,
     t:roomDraft.theme, l:roomDraft.level, m:roomDraft.memLevel,
-    ww:roomDraft.wwSize, qz:roomDraft.gdQuiz|0, h:cleanName(state.myName),
+    ww:roomDraft.wwSize, qz:roomDraft.gdQuiz|0,
+    whoN:roomDraft.whoN|0, whoFill:roomDraft.whoFill|0, whoSec:roomDraft.whoSec|0,
+    h:cleanName(state.myName),
     s: seed != null ? seed : Math.floor(realRandom() * 4294967295) };
 }
 function inviteLink(code){
@@ -11282,12 +11901,14 @@ function inviteLink(code){
 function honestNote(gameId){
   if(gameId === "guandan" && roomDraft.gdQuiz)
     return "知识答题掼蛋：真人同桌同一局，每单局每人最多答 3 道题，游戏中随机时机出题（30 秒倒计时），答对直接出牌，答错或超时自动【不要】轮到下一位，答满 3 道后正常出牌不再答题；空位电脑补齐，电脑同样最多 3 道、约七成答对。";
+  if(gameId === "whoami") return "独立派对游戏，不使用知识包：每人头顶一张自己看不见的动物牌，轮流提是非问题或直接猜，实时同步同一局。";
   if(TABLE_GAMES[gameId]) return "真人同桌同一局：同一副牌轮流出牌，彼此实时看到对方动作；空位由电脑补齐，手牌/身份只自己能看。";
   if(gameId === "pet") return "大家同种子各自照顾小伙伴七天，右上角进度窗实时同步成长进度比一比。";
   return "大家同一套题目、同一布局各玩各的，右上角进度窗实时同步进度和排名。";
 }
 function seatCountFor(cfg){
   if(cfg.g === "werewolf") return cfg.ww === 0 ? 6 : 9;
+  if(cfg.g === "whoami") return Math.min(6, Math.max(2, cfg.whoN|0 || 4));
   return 4;
 }
 var AI_NAMES = ["兔子·跳跳","熊猫·圆圆","浣熊·阿浣","红熊猫·阿红","青蛙·呱呱","猫头鹰·博士","狐狸·阿狐","小驰"];
@@ -11297,6 +11918,9 @@ function buildSeats(cfg, players){
   function ai(k){ return { name:AI_NAMES[k % AI_NAMES.length] + "（电脑）", human:false, id:null }; }
   if(cfg.g === "guandan" && humans.length === 2){
     seats = [humans[0], ai(0), humans[1], ai(1)]; /* 两位真人组队对家 */
+  } else if(cfg.g === "whoami"){
+    seats = humans.slice(0, 6);
+    if(cfg.whoFill) while(seats.length < n) seats.push(ai(seats.length));
   } else if(cfg.g === "werewolf"){
     seats = humans.slice();
     while(seats.length < n) seats.push(ai(seats.length));
@@ -11321,7 +11945,7 @@ function renderRoomSetup(){
   box.innerHTML = '<div class="setup inv-setup">'
     + '<div class="inv-name"><label for="roomName">我的昵称</label>'
     + '<input id="roomName" maxlength="8" placeholder="比如：小满" value="' + esc(state.myName || "") + '">'
-    + '<span class="hint">十一款游戏都能开房间：选好游戏创建房间，把邀请链接发给朋友，大家各自设备进同一个大厅，准备好一起开始。</span></div>'
+    + '<span class="hint">十二款游戏都能开房间：选好游戏创建房间，把邀请链接发给朋友，大家各自设备进同一个大厅，准备好一起开始。</span></div>'
     + '<div class="inv-cols">'
     + '<div class="inv-card"><h3>创建房间</h3><div id="roomCreate"></div></div>'
     + '<div class="inv-card"><h3>加入朋友的房间</h3>'
@@ -11340,10 +11964,28 @@ function renderRoomSetup(){
   c.appendChild(chipRow(GAMES.map(function(g){ return {label:g.name}; }),
     GAMES.findIndex(function(g){ return g.id === roomDraft.game; }),
     function(i){ roomDraft.game = GAMES[i].id; renderRoomSetup(); }));
+  if(roomDraft.game === "whoami"){
+    label("知识包");
+    var np = document.createElement("p"); np.className = "hint";
+    np.textContent = "🎭 猜猜我是谁是独立派对游戏，不使用任何知识包。";
+    c.appendChild(np);
+    label("总人数（含电脑）");
+    c.appendChild(chipRow([2,3,4,5,6].map(function(n){ return {label:n + " 人"}; }),
+      roomDraft.whoN - 2, function(i){ roomDraft.whoN = i + 2; renderRoomSetup(); }));
+    label("空位补电脑");
+    c.appendChild(chipRow([{label:"补电脑", sub:"真人不够电脑凑"}, {label:"只真人", sub:"至少 2 位真人"}],
+      roomDraft.whoFill ? 0 : 1,
+      function(i){ roomDraft.whoFill = i === 0 ? 1 : 0; renderRoomSetup(); }));
+    label("每回合时限");
+    c.appendChild(chipRow([{label:"30 秒"},{label:"60 秒"},{label:"90 秒"},{label:"不限时"}],
+      [30,60,90,0].indexOf(roomDraft.whoSec),
+      function(i){ roomDraft.whoSec = [30,60,90,0][i]; renderRoomSetup(); }));
+  } else {
   label("选知识包");
   c.appendChild(chipRow(PACKS.map(function(p){ return {label:p.name, sub:p.tagline}; }),
     Math.max(0, PACKS.findIndex(function(p){ return p.key === roomDraft.pack; })),
     function(i){ roomDraft.pack = PACKS[i].key; renderRoomSetup(); }));
+  }
   if(roomDraft.game === "escape"){
     label("选密室主题");
     c.appendChild(chipRow(ESCAPE_THEMES.map(function(t){ return {label:t.name}; }), roomDraft.theme,
@@ -11434,6 +12076,10 @@ function renderLobby(){
     var sb = $("#roomStartBtn");
     if(sb) sb.onclick = function(){
       var cfg = draftCfg();
+      if(cfg.g === "whoami" && !cfg.whoFill && room.players.length < 2){
+        toast("「猜猜我是谁」只真人模式至少要 2 位真人，或打开补电脑");
+        return;
+      }
       if(TABLE_GAMES[cfg.g] && room.players.length > seatCountFor(cfg)){
         toast("「" + gameById(cfg.g).name + "」最多 " + seatCountFor(cfg) + " 位真人同桌，现在 " + room.players.length + " 人，请换游戏或有人先离开");
         return;
@@ -11455,10 +12101,28 @@ function renderHostCfg(c){
   c.appendChild(chipRow(GAMES.map(function(g){ return {label:g.name}; }),
     GAMES.findIndex(function(g){ return g.id === roomDraft.game; }),
     function(i){ roomDraft.game = GAMES[i].id; sync(); }));
+  if(roomDraft.game === "whoami"){
+    label("知识包");
+    var np2 = document.createElement("p"); np2.className = "hint";
+    np2.textContent = "🎭 独立派对游戏，不使用任何知识包。";
+    c.appendChild(np2);
+    label("总人数（含电脑）");
+    c.appendChild(chipRow([2,3,4,5,6].map(function(n){ return {label:n + " 人"}; }),
+      roomDraft.whoN - 2, function(i){ roomDraft.whoN = i + 2; sync(); }));
+    label("空位补电脑");
+    c.appendChild(chipRow([{label:"补电脑"}, {label:"只真人"}],
+      roomDraft.whoFill ? 0 : 1,
+      function(i){ roomDraft.whoFill = i === 0 ? 1 : 0; sync(); }));
+    label("每回合时限");
+    c.appendChild(chipRow([{label:"30 秒"},{label:"60 秒"},{label:"90 秒"},{label:"不限时"}],
+      [30,60,90,0].indexOf(roomDraft.whoSec),
+      function(i){ roomDraft.whoSec = [30,60,90,0][i]; sync(); }));
+  } else {
   label("换知识包");
   c.appendChild(chipRow(PACKS.map(function(p){ return {label:p.name}; }),
     Math.max(0, PACKS.findIndex(function(p){ return p.key === roomDraft.pack; })),
     function(i){ roomDraft.pack = PACKS[i].key; sync(); }));
+  }
   if(roomDraft.game === "escape"){
     label("密室主题");
     c.appendChild(chipRow(ESCAPE_THEMES.map(function(t){ return {label:t.name}; }), roomDraft.theme,
@@ -11504,6 +12168,8 @@ function makeHooks(){
         roomDraft.theme = cfg.t|0; roomDraft.level = cfg.l|0;
         roomDraft.memLevel = cfg.m|0; roomDraft.wwSize = cfg.ww|0;
         roomDraft.gdQuiz = cfg.qz|0;
+        roomDraft.whoN = cfg.whoN|0 || 4; roomDraft.whoFill = cfg.whoFill|0;
+        roomDraft.whoSec = cfg.whoSec|0;
       }
       if(playing) toast("这一局已经开始了，等房主下一局或回大厅");
       if(state.mode === "room" && room && room.phase === "lobby" &&
@@ -11751,6 +12417,24 @@ function gdFxCfg(cfg){
     }
   };
 }
+function tableEngineCfg(cfg, hostSeat){
+  var base = Object.assign({}, cfg, { hostSeat: hostSeat >= 0 ? hostSeat : 0,
+    quiz: cfg.g === "guandan" && cfg.qz ? 1 : 0,
+    quizRule: cfg.qr === "light3" ? "light3" : "every",
+    questions: cfg.g === "guandan" && cfg.qz ? buildQuizQuestions(cfg) : null },
+    gdFxCfg(cfg));
+  if(cfg.g === "whoami"){
+    base.onTimeout = function(seat){
+      if(room && room.isHost() && tableSession && !tableSession.finished)
+        hostApply(seat, { t:"timeout", seat:seat });
+    };
+    base.onReact = function(emoji){
+      if(!tableSession || !room) return;
+      room.send({ t:"react", seat:tableSession.mySeat, emoji:emoji, at:Date.now() });
+    };
+  }
+  return base;
+}
 function launchTableGame(cfg, seats){
   clearTimers();
   state.mode = "room";
@@ -11762,8 +12446,10 @@ function launchTableGame(cfg, seats){
   $("#homeView").classList.add("hidden");
   $("#gameView").classList.remove("hidden");
   $("#gameTitle").textContent = gameById(cfg.g).name;
-  $("#gamePackTag").textContent = state.pack.name + "包 · 联机房间 " + room.code + " · 真人同桌"
-    + (cfg.g === "guandan" && cfg.qz ? " · 知识答题掼蛋" : "");
+  $("#gamePackTag").textContent = cfg.g === "whoami"
+    ? "独立派对游戏 · 不使用知识包 · 联机房间 " + room.code + " · 真人同桌"
+    : state.pack.name + "包 · 联机房间 " + room.code + " · 真人同桌"
+      + (cfg.g === "guandan" && cfg.qz ? " · 知识答题掼蛋" : "");
   window.scrollTo(0,0);
   var mySeat = -1;
   seats.forEach(function(s, i){ if(s.id && room.me && s.id === room.me.id) mySeat = i; });
@@ -11777,11 +12463,7 @@ function launchTableGame(cfg, seats){
     });
   }
   var hostSeat = seats.findIndex(function(s){ return s.id && s.id === room.hostId(); });
-  var engineCfg = Object.assign({}, cfg, { hostSeat: hostSeat >= 0 ? hostSeat : 0,
-    quiz: cfg.g === "guandan" && cfg.qz ? 1 : 0,
-    quizRule: cfg.qr === "light3" ? "light3" : "every",
-    questions: cfg.g === "guandan" && cfg.qz ? buildQuizQuestions(cfg) : null },
-    gdFxCfg(cfg));
+  var engineCfg = tableEngineCfg(cfg, hostSeat);
   var engine = window.ParkTable[cfg.g]({ seed:cfg.s, seats:seats, mySeat:mySeat, cfg:engineCfg });
   if(tableSession){ clearTimeout(tableSession.aiTimer);
     clearTimeout(tableSession.quizTimer); clearInterval(tableSession.quizTick); }
@@ -11918,7 +12600,8 @@ function maybeAI(){
   if(actor < 0 || ts.seats[actor].human) return;
   clearTimeout(ts.aiTimer);
   var quizInfo = ts.engine.quizInfo && ts.engine.quizInfo();
-  var delay = quizInfo ? 1400 + Math.random() * 2200 : 800;
+  var delay = quizInfo ? 1400 + Math.random() * 2200
+    : (ts.cfg.g === "whoami" ? 1200 : 800);
   ts.aiTimer = setTimeout(function(){
     if(tableSession !== ts || ts.finished) return;
     var action = ts.engine.aiAction();
@@ -11950,11 +12633,7 @@ function onTableMsg(m){
     /* 从头重演日志恢复牌局 */
     var hs = ts.seats.findIndex(function(s){ return s.id && s.id === room.hostId(); });
     ts.engine = window.ParkTable[ts.cfg.g]({ seed:ts.cfg.s, seats:ts.seats,
-      mySeat:ts.mySeat, cfg:Object.assign({}, ts.cfg, { hostSeat: hs >= 0 ? hs : 0,
-        quiz: ts.cfg.g === "guandan" && ts.cfg.qz ? 1 : 0,
-        quizRule: ts.cfg.qr === "light3" ? "light3" : "every",
-        questions: ts.cfg.g === "guandan" && ts.cfg.qz ? buildQuizQuestions(ts.cfg) : null },
-        gdFxCfg(ts.cfg)) });
+      mySeat:ts.mySeat, cfg:tableEngineCfg(ts.cfg, hs) });
     ts.log = []; ts.seq = 0; ts.finished = false;
     clearTimeout(ts.quizTimer); clearInterval(ts.quizTick); ts.quizTick = null;
     ts.quizClock = m.quizClock || null;
@@ -12011,6 +12690,23 @@ function onTableMsg(m){
       } });
     return;
   }
+  if(m.t === "react"){
+    if(tableSession.cfg.g !== "whoami") return;
+    if(["😂","👏","🤔","🎉","😱"].indexOf(m.emoji) < 0) return;
+    if(typeof m.at !== "number" || Math.abs(Date.now() - m.at) > 20000) return;
+    var rSeat = m.seat | 0;
+    if(rSeat < 0 || rSeat >= tableSession.seats.length) return;
+    if(tableSession.seats[rSeat].id !== m.from){
+      var rSender = room.players.filter(function(pl){ return pl.id === m.from; })[0];
+      var rPresent = {};
+      room.players.forEach(function(pl){ rPresent[pl.id] = 1; });
+      if(!(rSender && rSender.name === tableSession.seats[rSeat].name
+          && !rPresent[tableSession.seats[rSeat].id])) return;
+    }
+    if(tableSession.engine.showReact)
+      tableSession.engine.showReact(tableSession.seats[rSeat].name + " " + m.emoji);
+    return;
+  }
   if(m.t === "act"){
     if(!room.isHost()) return;
     var seat = m.seat;
@@ -12041,7 +12737,7 @@ var origRenderHome = renderHome;
 renderHome = function(){
   origRenderHome();
   if(state.mode === "room"){
-    $("#modeDesc").textContent = "联机房间：十一款游戏都能开房间，朋友各自设备进同一个大厅，准备好一起开始，右上角实时看全员进度排名。";
+    $("#modeDesc").textContent = "联机房间：十二款游戏都能开房间，朋友各自设备进同一个大厅，准备好一起开始，右上角实时看全员进度排名。";
     $("#heroBubble").textContent = "联机房间开啦！选一款游戏创建房间，把邀请链接发给朋友吧。";
     renderRoomSetup();
     document.querySelectorAll("#gameGrid .card").forEach(function(card, i){
@@ -12183,12 +12879,12 @@ window.__parkRoom = { RoomClient:RoomClient, fakeBus:fakeBus,
    纯展示，不动玩法与协议。分类与参考图一致：冒险/益智/学习/创意/运动/更多。 */
 (function(){
   "use strict";
-  var ORDER = ["balloon","match","spot","memory","race","escape","guandan","mahjong","pet","uno","werewolf"];
+  var ORDER = ["balloon","match","spot","memory","race","escape","guandan","mahjong","pet","uno","werewolf","whoami"];
   var CATS = {
     adventure: ["escape","race","werewolf"],
-    puzzle:    ["match","spot","memory"],
+    puzzle:    ["match","spot","memory","whoami"],
     learning:  ["balloon","guandan","mahjong"],
-    creative:  ["pet","uno","match"],
+    creative:  ["pet","uno","match","whoami"],
     sports:    ["race","balloon","guandan"],
     all:       ORDER.slice()
   };
