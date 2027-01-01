@@ -586,6 +586,7 @@ who_patch(
     """  genRow.innerHTML = invDraft.game === "whoami"
     ? '<button class="btn rose" id="invGen" disabled>邀请码异步不支持这款</button>'
     : '<button class="btn rose" id="invGen">生成邀请码</button>';""")
+html = html.replace("单人游玩：十一款游戏随便挑", "单人游玩：十二款游戏随便挑")
 print("whoami patch ok")
 
 # 3) 注入 CSS / 配置 / 房间层
